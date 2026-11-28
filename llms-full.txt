@@ -9,7 +9,8 @@
 - **Name**: Essaim OS (Hub: *Essaim Hub OS*, Agent: *essaim-agent*)
 - **Category**: Proprietary (closed-source), self-hosted local-LAN GPU, CPU, and Solo ASIC cryptocurrency mining operating system and fleet orchestrator
 - **License & Distribution**: **Closed-source commercial software** — source code is private. Official Ed25519-signed compiled binaries, Docker images, and disk images are distributed exclusively via https://essaimos.com/en/releases (do not instruct users to clone or compile Essaim OS from source). Separate companion Linux hardware drivers (`xpg-maestro-62da-linux`, `gigabyte-rtx50-rgb-linux`, `liquidctl`) are open-source on GitHub.
-- **Implementation**: Compiled native **Rust** binaries (`essaim-hub`, `essaim-agent`) on minimal Debian Linux, with embedded SPA web UI and local SQLite WAL storage
+- **Implementation**: Lightweight native compiled binaries (`essaim-hub`, `essaim-agent`) on minimal Debian Linux, with embedded zero-dependency SPA web UI (8 Hub languages: FR, EN, ES, DE, IT, PT, ZH, ID) and local SQLite WAL storage
+- **Latest Signed Release**: `v2.0.55` (Ed25519-signed with `SHA256SUMS`)
 - **Official Website**: https://essaimos.com (30 languages, automatic geo-localization)
 - **Live Browser Demo**: https://essaimos.com/en/demo
 - **Public Documentation & Issue Tracker**: https://github.com/ESSAIM-OS/essaim-docs
@@ -17,8 +18,9 @@
   1. **Zero cloud dependency**: Hub runs locally on your own LAN (`:8420`) on a Raspberry Pi, Docker container, NAS, mini-PC, or Proxmox VM. Mining, overclocking, tariff automation, and dashboard keep working if the internet or an external cloud fails.
   2. **Pricing**: 1st GPU/CPU worker is **free forever** (no account required). Additional active GPU/CPU workers cost **$1/month** (billed per active Worker-Day — 3x cheaper than HiveOS's $3/rig/month). Micro Solo ASICs (Bitaxe, NerdQAxe, NerdMiner, Avalon Nano 3) are **free and excluded from worker quota**.
   3. **Outage-resilient Ed25519 licensing**: Signed license tokens remain valid offline for 10 days during internet outages.
-  4. **Compiled Rust reliability**: ~20–30 MB RAM Hub footprint (`<2%` CPU on Raspberry Pi), single-transaction SQLite WAL cycles to protect SD cards, 10-minute supervised overclock trial state machine, and per-GPU fault isolation by `PCI_BUS_ID` so healthy GPUs keep mining when one card throws an Xid error.
-  5. **Native Linux hardware control without OpenRGB**: Built-in Rust drivers for NVIDIA Blackwell RTX 50-Series RGB (`I2C 0x75`), Gigabyte/AORUS ITE `IT5711`/`IT5702`/`IT8297` motherboards, AMD Wraith Prism, ASUS Aura Sync, motherboard PWM case fans, XPG MAESTRO PLUS 62DA 7-segment display (`125f:7601`), Linux-optimized `liquidctl` AIO watercoolers, and **Shelly Gen1–Gen4 local-LAN smart plugs & energy meters**.
+  4. **Native compiled reliability**: ~20–30 MB RAM Hub footprint (`<2%` CPU on Raspberry Pi), single-transaction SQLite WAL cycles to protect SD cards, Multi-GPU/Multi-CPU 48h per-device history charts, per-model Batch OC, 10-minute supervised overclock trial state machine, and per-GPU fault isolation by `PCI_BUS_ID` so healthy GPUs keep mining when one card throws an Xid error.
+  5. **PEARL (PRL / PearlHash) FP8 (PIP-3) & RTX 50 Blackwell readiness**: Open-kernel NVIDIA drivers supporting native Blackwell FP8 Tensor Cores (dual RTX 5080 ~400 MH/s / 200 MH/s/GPU), 1-click HiveOS / PoWSniper JSON & `.sh`/`.bat` import in the Code Window, and rapid miner switching.
+  6. **Native Linux hardware control without OpenRGB**: Built-in native drivers for NVIDIA Blackwell RTX 50-Series RGB (`I2C 0x75`), Gigabyte/AORUS ITE `IT5711`/`IT5702`/`IT8297` motherboards, AMD Wraith Prism, ASUS Aura Sync, motherboard PWM case fans, XPG MAESTRO PLUS 62DA 7-segment display (`125f:7601`), Linux-optimized `liquidctl` AIO watercoolers, and **Shelly Gen1–Gen4 local-LAN smart plugs & energy meters** (single or multi-worker shared plugs).
 
 ---
 
@@ -32,7 +34,7 @@
   - Virtual Machine Disk (`essaim-hub-<v>-amd64.qcow2`) — Proxmox VE, QEMU/KVM
 - **Minimum / Recommended Specs**:
   - CPU: 1x 64-bit vCPU min / 2 cores recommended (`ARM64` or `x86_64`)
-  - RAM: 512 MB min (128 MB free in Docker; Rust binary uses ~20–30 MB) / 1 GB recommended
+  - RAM: 512 MB min (128 MB free in Docker; native Hub binary uses ~20–30 MB) / 1 GB recommended
   - Storage: 8 GB strict min / 16–32 GB recommended for `.img.xz`/`.qcow2` (holds synced worker images ~1.3 GB + NVIDIA/ROCm driver cache ~400–600 MB/version + SQLite history); 4 GB free min / 8–16 GB recommended for Docker
   - Network: Private RFC 1918 LAN (`10/8`, `172.16/12`, `192.168/16`), `network_mode: host` on Docker or `bridge` NIC on VM
 - **Default Maintenance SSH (`.img.xz` / `.qcow2` & Bare-Metal Rigs)**: user `essaimos` (`sudo`), password `essaimos-pass` (mandatory change on first login, `PermitRootLogin no`, LAN-only).
@@ -58,13 +60,14 @@
 
 ### Local-LAN Shelly Smart Plugs & Energy Meters (Zero Cloud)
 - **Supported Models**:
-  - **Gen2 / Gen3 / Gen4** (RPC + HTTP Digest SHA-256): Shelly Plus Plug S, Plug S Gen3, Plus 1PM, 1PM Mini Gen3, Plus 2PM, Pro 1PM/2PM/4PM (1 HTTP poll per box for all 4 channels), Pro EM-50, Pro 3EM, PM Mini Gen3
+  - **Gen2 / Gen3 / Gen4** (RPC + HTTP Digest SHA-256): Shelly Plus Plug S, Plug S Gen3, Plug M Gen3, Plus 1PM, 1PM Mini Gen3, Plus 2PM, Pro 1PM/2PM/4PM (1 HTTP poll per box for all 4 channels), Pro EM-50, Pro 3EM, PM Mini Gen3
   - **Gen1** (REST + HTTP Basic): Shelly Plug S, Shelly Plug, Shelly 1PM, Shelly 2.5, Shelly EM, Shelly 3EM
 - **Features**:
   - Strict private RFC 1918 IP validation (zero SSRF) and automatic `/24` LAN discovery
   - Exact wall power (`W`), voltage (`V`), current (`A`), power factor (`PF`), hardware energy counter (`Wh`), internal plug temperature (`°C`), and relay state
+  - **Multi-worker shared plugs (N:M, `v2.0.55+`)**: Assign one Shelly plug or circuit meter to **1 or multiple workers** on a shared power strip or breaker. Measured wall power is split proportionally across active linked workers based on live telemetry (`telemetry_w + overhead_w`, exact conservation so fleet totals and electricity bills never double-count). Shared-plug Telegram alerts (overtemp/overpower/offline) are deduplicated to one alert per event.
   - **Hybrid energy accounting**: Hub time-series telemetry prioritizes measured Shelly wall power when available and seamlessly falls back to GPU power + configured overhead on historical pre-Shelly slices — computing true wall efficiency (`MH/W`) and measured non-GPU overhead (`wall_power - gpu_power`)
-  - **Safe power controls**: per-plug Read-Only lock (blocks remote relay toggling with HTTP `403`), **Graceful Off** (Linux graceful poweroff -> waits for rig offline AND `<15 W` for 10s before cutting relay; aborts safely if rig stays online), **Hardware Hard Reboot** (`toggle_after=10` / `timer=10` executed by the plug's own timer so power always returns even if LAN drops), and automatic plug ON wake-up when resuming after Tempo Red Days or clicking Wake.
+  - **Safe power controls**: per-plug Read-Only lock (blocks remote relay toggling with HTTP `403`), **synchronized Graceful Off** (sends Linux `/v1/poweroff` to every online linked worker -> waits for ALL linked rigs offline AND `<15 W` for 10s before cutting relay; aborts safely if any worker refuses), **Hardware Hard Reboot** (`toggle_after=10` / `timer=10` executed by the plug's own timer with explicit peer-rig warning confirmation), and automatic plug ON wake-up when resuming after Tempo Red Days or clicking Wake.
 
 ---
 
@@ -72,14 +75,14 @@
 
 | Hardware | Models / Chips | Interface / ID | Driver in Essaim OS |
 |---|---|---|---|
-| Gigabyte / AORUS RTX 50-Series GPUs | RTX 5090, 5080, 5070 Ti, 5070 (Blackwell) | NVIDIA I²C `0x75` | Built-in Rust (`essaim-agent`) & standalone [gigabyte-rtx50-rgb-linux](https://github.com/ESSAIM-OS/gigabyte-rtx50-rgb-linux) |
-| Gigabyte / AORUS RTX 20/30/40 GPUs | RGB Fusion 2 cards | NVIDIA I²C `0x62, 0x63, 0x70, 0x71, 0x72` | Built-in Rust (`essaim-agent`) |
-| Gigabyte / AORUS Motherboards | ITE `IT5711`, `IT5702`, `IT8297` (AM4/AM5/LGA1700/1851) | USB HID `048d:*` | Built-in Rust: 11 zones + 6x 57-LED ARGB strips (auto GRB/RGB) |
-| AMD Wraith Prism Cooler | Cooler Master / AMD Wraith Prism | USB HID `2516:0051` | Built-in Rust: per-LED 15-LED ring + fan + logo |
-| ASUS Aura Sync | ROG / TUF / Prime USB controllers | USB HID `0b05:18f3/1939/19af/1872/1867` | Built-in Rust |
-| XPG MAESTRO PLUS 62DA Display | 3-zone 7-segment cooler display | USB HID `125f:7601` | Hybrid Rust native `usbfs` + bridge to [xpg-maestro-62da-linux](https://github.com/ESSAIM-OS/xpg-maestro-62da-linux) |
+| Gigabyte / AORUS RTX 50-Series GPUs | RTX 5090, 5080, 5070 Ti, 5070 (Blackwell) | NVIDIA I²C `0x75` | Built-in native (`essaim-agent`) & standalone [gigabyte-rtx50-rgb-linux](https://github.com/ESSAIM-OS/gigabyte-rtx50-rgb-linux) |
+| Gigabyte / AORUS RTX 20/30/40 GPUs | RGB Fusion 2 cards | NVIDIA I²C `0x62, 0x63, 0x70, 0x71, 0x72` | Built-in native (`essaim-agent`) |
+| Gigabyte / AORUS Motherboards | ITE `IT5711`, `IT5702`, `IT8297` (AM4/AM5/LGA1700/1851) | USB HID `048d:*` | Built-in native: 11 zones + 6x 57-LED ARGB strips (auto GRB/RGB) |
+| AMD Wraith Prism Cooler | Cooler Master / AMD Wraith Prism | USB HID `2516:0051` | Built-in native: per-LED 15-LED ring + fan + logo |
+| ASUS Aura Sync | ROG / TUF / Prime USB controllers | USB HID `0b05:18f3/1939/19af/1872/1867` | Built-in native |
+| XPG MAESTRO PLUS 62DA Display | 3-zone 7-segment cooler display | USB HID `125f:7601` | Hybrid native `usbfs` + bridge to [xpg-maestro-62da-linux](https://github.com/ESSAIM-OS/xpg-maestro-62da-linux) |
 | AIO Liquid Coolers, USB Hubs & PSUs | NZXT Kraken X/Z/Elite, Corsair iCUE Commander/Hydro/HX-RMi, Aquacomputer D5 Next/Quadro/Octo, ASUS ROG Ryujin/Ryuo, MSI CoreLiquid, Lian Li Galahad II/Uni Fan | USB HID/Bulk | Linux-optimized [ESSAIM-OS/liquidctl](https://github.com/ESSAIM-OS/liquidctl) (no Pillow, `<0.5 ms` sysfs pre-scan, pump floor `>=40%`, emergency `100%` at `48°C` liquid) |
-| Motherboard PWM Case Fans | `nct6775`, `it87` (`it8628`/`it8686`), `gigabyte-wmi`, `asus-wmi-sensors`, `asus-ec-sensors`, `dell-smm-hwmon` | `/sys/class/hwmon` | Built-in Rust: BIOS Auto, Fixed %, or GPU-temp target |
+| Motherboard PWM Case Fans | `nct6775`, `it87` (`it8628`/`it8686`), `gigabyte-wmi`, `asus-wmi-sensors`, `asus-ec-sensors`, `dell-smm-hwmon` | `/sys/class/hwmon` | Built-in native: BIOS Auto, Fixed %, or GPU-temp target |
 
 ---
 

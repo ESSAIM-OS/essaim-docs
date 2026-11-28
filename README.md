@@ -2,8 +2,8 @@
   <img src="assets/icon.png" alt="Essaim OS" width="120" height="120" />
   <h1>Essaim OS</h1>
   <p>
-    <strong>Self-hosted GPU, CPU &amp; Solo ASIC mining OS and local-LAN fleet hub (Rust)</strong><br />
-    <em>Raspberry Pi · Docker · Bare-Metal Linux USB · Proxmox VM · Windows WSL2 · Bitaxe / NerdQAxe · Shelly Smart Plugs · Android &amp; Telegram</em>
+    <strong>Self-hosted GPU, CPU &amp; Solo ASIC mining OS and local-LAN fleet hub (Native Compiled)</strong><br />
+    <em>Raspberry Pi · Docker · Bare-Metal Linux USB · Proxmox VM · Windows WSL2 · Bitaxe / NerdQAxe · Shared Shelly Smart Plugs · Android &amp; Telegram</em>
   </p>
   <p>
     <a href="https://essaimos.com/en"><img src="https://img.shields.io/badge/Website-essaimos.com-f5a623?style=flat-square" alt="Website essaimos.com" /></a>
@@ -27,19 +27,19 @@
 
 ---
 
-**Essaim OS** is a **self-hosted, proprietary (closed-source)** local-LAN cryptocurrency mining operating system and fleet hub written in **Rust** — a zero-cloud, privacy-first alternative to HiveOS, RaveOS, minerstat, and SimpleMining for **NVIDIA/AMD GPU rigs**, **CPU miners**, **Windows WSL2 PCs**, and **Bitaxe / NerdQAxe / Avalon Nano 3 Solo ASICs**. Official compiled binaries and disk images are distributed exclusively as Ed25519-signed releases via [**essaimos.com**](https://essaimos.com).
+**Essaim OS** is a **self-hosted, proprietary (closed-source)** local-LAN cryptocurrency mining operating system and fleet hub delivered as lightweight **native compiled binaries** — a zero-cloud, privacy-first alternative to HiveOS, RaveOS, minerstat, and SimpleMining for **NVIDIA/AMD GPU rigs**, **CPU miners**, **Windows WSL2 PCs**, and **Bitaxe / NerdQAxe / Avalon Nano 3 Solo ASICs**. Official compiled binaries and disk images are distributed exclusively as Ed25519-signed releases via [**essaimos.com**](https://essaimos.com).
 
-*(FR : **Essaim OS** est un OS de minage GPU, CPU et ASIC Solo **propriétaire (source fermé)** et 100 % auto-hébergé en réseau local écrit en Rust — alternative sans cloud à HiveOS avec 1re travailleuse gratuite à vie, tarifs EDF Tempo / Spot mondiaux, prises connectées Shelly LAN, RGB/écrans/AIO Linux natifs et appli Android Tailscale. Les binaires et images signés sont distribués exclusivement via [essaimos.com](https://essaimos.com).)*
+*(FR : **Essaim OS** est un OS de minage GPU, CPU et ASIC Solo **propriétaire (source fermé)** et 100 % auto-hébergé en réseau local, compilé nativement — alternative sans cloud à HiveOS avec 1re travailleuse gratuite à vie, tarifs EDF Tempo / Spot mondiaux, prises connectées Shelly LAN (simples ou partagées multi-rigs), RGB/écrans/AIO Linux natifs et appli Android Tailscale. Les binaires et images signés sont distribués exclusivement via [essaimos.com](https://essaimos.com).)*
 
 ---
 
 ## Why Essaim OS?
 
-* **100% Local Fleet Control (Rust)** — Run the Hub (`~20–30 MB` RAM) on a **Raspberry Pi**, **Docker**, a dedicated **x86 bare-metal USB/SSD** (`img.xz`), or a **Proxmox / QEMU VM** (`qcow2`). Zero cloud dependency: your farm keeps mining and stays manageable if the internet goes down.
+* **100% Local Fleet Control (Native Compiled, 8 Hub UI Languages)** — Run the Hub (`~20–30 MB` RAM) on a **Raspberry Pi**, **Docker**, a dedicated **x86 bare-metal USB/SSD** (`img.xz`), or a **Proxmox / QEMU VM** (`qcow2`), with Hub UI in **FR, EN, ES, DE, IT, PT, ZH, ID**. Zero cloud dependency: your farm keeps mining and stays manageable if the internet goes down.
 * **Plug-and-Play Workers + Free Solo ASICs** — Boot rigs from a **Linux USB stick** (`essaim.img.xz`), run inside **Windows WSL2** (`essaim-agent.exe` + `essaim-wsl.tar.gz`) without wiping Windows, and monitor/tune **Bitaxe, NerdQAxe, NerdMiner & Avalon Nano 3** Solo ASICs directly on your LAN (**free and excluded from worker quota**).
-* **Live GPU Auto-Tune, Per-GPU Xid Isolation & Sandboxing** — Live NVML/AMD hardware OC probing (including **NVIDIA RTX 5090 / 5080 / 5070 Ti / 5060 Blackwell**), 10-minute supervised overclock trials with per-`PCI_BUS_ID` rollback, chained GPU Auto-Tune, hot NVIDIA/ROCm driver switching, and Linux namespace + `nftables` sandboxing for custom miners.
-* **Global Electricity Tariffs (9 Currencies) & Local Shelly Smart Plugs** — Fixed kWh, 2/3-tier TOU presets (**France EDF Tempo** Blue/White/Red & HC/HP, Spain 2.0TD, UK Economy 7 & Octopus Go, US/CA/AU/CH), live Spot APIs (`Octopus Agile`, `REE PVPC`, `aWATTar DE/AT`, `Tibber`), plus **local-LAN Shelly Gen1–Gen4 smart plugs & meters** (`Plug S`, `Plus 1PM`, `Pro 4PM`, `Pro 3EM`) for exact wall-power kWh profitability, Graceful Off, and hardware Hard Reboot (`toggle_after=10`).
-* **Native Linux RGB, Cooler Displays & AIO Control (Zero OpenRGB)** — Built-in Rust drivers for Gigabyte/AORUS **RTX 50 Blackwell (`I²C 0x75`)** and ITE `IT5711` motherboards, AMD Wraith Prism, ASUS Aura, PWM case fans, **XPG MAESTRO PLUS 62DA (`125f:7601`)** cooler displays, and Linux-optimized **`liquidctl`** AIO watercoolers.
+* **PEARL FP8 (PIP-3), Multi-GPU Batch OC, Auto-Tune & Sandboxing** — Live NVML/AMD hardware OC probing (including **NVIDIA RTX 5090 / 5080 / 5070 Ti / 5060 Blackwell**, dual RTX 5080 ~400 MH/s / 200 MH/s/GPU on PEARL FP8), Multi-GPU/Multi-CPU 48h per-device history charts, per-model Batch OC, 10-minute supervised overclock trials with per-`PCI_BUS_ID` rollback, chained GPU Auto-Tune, hot NVIDIA/ROCm driver switching, and Linux namespace + `nftables` sandboxing for custom miners.
+* **Global Electricity Tariffs (9 Currencies) & Shared Local Shelly Smart Plugs** — Fixed kWh, 2/3-tier TOU presets (**France EDF Tempo** Blue/White/Red & HC/HP, Spain 2.0TD, UK Economy 7 & Octopus Go, US/CA/AU/CH), live Spot APIs (`Octopus Agile`, `REE PVPC`, `aWATTar DE/AT`, `Tibber`), plus **local-LAN Shelly Gen1–Gen4 smart plugs & meters** (`Plug S`, `Plug M Gen3`, `Plus 1PM`, `Pro 4PM`, `Pro 3EM`) with **multi-worker sharing (N:M)** (proportional wall-power split with zero double-counting, synchronized Graceful Off across all linked workers, deduplicated Telegram alerts, and hardware Hard Reboot `toggle_after=10`).
+* **Native Linux RGB, Cooler Displays & AIO Control (Zero OpenRGB)** — Built-in native drivers for Gigabyte/AORUS **RTX 50 Blackwell (`I²C 0x75`)** and ITE `IT5711` motherboards, AMD Wraith Prism, ASUS Aura, PWM case fans, **XPG MAESTRO PLUS 62DA (`125f:7601`)** cooler displays, and Linux-optimized **`liquidctl`** AIO watercoolers.
 * **Mobile App & Private Telegram Bot (0 Open Ports)** — Monitor and control your fleet from Wi-Fi or 4G/5G via the Android app with embedded **Tailscale (`tsnet`)** or private outbound-only Telegram bot alerts (GPU/CPU temps, Xids, Solo blocks, Shelly overtemp/overpower).
 * **Simple, Outage-Resilient Pricing** — **1st GPU/CPU worker FREE forever** (no account required) + **free micro Solo ASICs**, then **$1 / month per additional active rig** (billed per active Worker-Day, 3× cheaper than HiveOS), backed by offline-resilient **Ed25519** tokens ([essaimos.com/en/tarifs](https://essaimos.com/en/tarifs)).
 
@@ -49,10 +49,10 @@
 
 | Guide | Purpose |
 |---|---|
-| [`docs/FAQ.md`](docs/FAQ.md) | Direct answers on pricing, HiveOS migration, Windows WSL2, RTX 50 Blackwell, Solo ASICs, Shelly plugs & tariffs |
+| [`docs/FAQ.md`](docs/FAQ.md) | Direct answers on pricing, HiveOS migration, Windows WSL2, RTX 50 Blackwell & PEARL FP8, Solo ASICs, shared Shelly plugs & tariffs |
 | [`docs/COMPARE.md`](docs/COMPARE.md) | Side-by-side comparison vs HiveOS, RaveOS, minerstat & SimpleMining + fleet cost table (1–25 rigs) |
 | [`docs/HARDWARE.md`](docs/HARDWARE.md) | Complete hardware compatibility list (GPUs, CPUs, Solo ASICs, Shelly Gen1–4, RGB, XPG 62DA, `liquidctl` AIOs, PWM) |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Technical architecture: Rust Hub `:8420`, Rust Agent `:8421`, SQLite WAL, Ed25519 licensing, Tailscale & sandbox |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Technical architecture: Native Hub `:8420`, Agent `:8421`, SQLite WAL, Ed25519 licensing, Tailscale & `nftables` sandbox |
 | [`SECURITY.md`](SECURITY.md) | Local RFC 1918 threat model, SSRF protection, signed OTA verification & vulnerability disclosure |
 | [`llms.txt`](llms.txt) · [`llms-full.txt`](llms-full.txt) | Machine-readable specifications for LLMs, AI search engines, and coding assistants (`llmstxt.org`) |
 
@@ -77,16 +77,16 @@ While **Essaim OS** itself is **closed-source commercial software**, our team pu
 
 ---
 
-## Official Downloads & Verification (`v2.0.38`)
+## Official Downloads & Verification (`v2.0.55`)
 
 Download verified installers and disk images from [**essaimos.com/en/releases**](https://essaimos.com/en/releases):
 
 | Artifact | Target | How to Run |
 |---|---|---|
-| `essaim-hub-2.0.38-docker-arm64.tar` | Raspberry Pi / ARM64 SBC | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.38/docker-compose.yml) |
-| `essaim-hub-2.0.38-docker-amd64.tar` | x86_64 Server / NAS / Docker | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.38/docker-compose.yml) |
-| `essaim-hub-2.0.38-amd64.img.xz` | Dedicated Mini-PC / Bare-Metal (UEFI & BIOS) | Flash with Rufus / balenaEtcher / Raspberry Pi Imager |
-| `essaim-hub-2.0.38-amd64.qcow2` | QEMU / Proxmox VE | Import VM disk (`bridge` network to reach local rigs) |
+| `essaim-hub-2.0.55-docker-arm64.tar` | Raspberry Pi / ARM64 SBC | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.55/docker-compose.yml) |
+| `essaim-hub-2.0.55-docker-amd64.tar` | x86_64 Server / NAS / Docker | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.55/docker-compose.yml) |
+| `essaim-hub-2.0.55-amd64.img.xz` | Dedicated Mini-PC / Bare-Metal (UEFI & BIOS) | Flash with Rufus / balenaEtcher / Raspberry Pi Imager |
+| `essaim-hub-2.0.55-amd64.qcow2` | QEMU / Proxmox VE | Import VM disk (`bridge` network to reach local rigs) |
 
 Every release bundle includes the Linux worker image (`essaim.img.xz`), Windows WSL2 launcher (`essaim-agent.exe` + `essaim-wsl.tar.gz`), and Android companion APK (`essaim-mobile.apk`) served locally by your Hub once started (`http://<hub-ip>:8420`).
 
@@ -95,7 +95,7 @@ Every release bundle includes the Linux worker image (`essaim.img.xz`), Windows 
 | Resource | Minimum | Recommended | Notes |
 |---|---|---|---|
 | **CPU** | 1× 64-bit vCPU (`ARM64` or `x86_64`) | 2 cores | Raspberry Pi 3/4/5, Orange Pi, NAS, mini-PC, or Proxmox/QEMU VM (`< 2%` CPU usage in daily operation). |
-| **RAM** | **512 MB** (128 MB free in Docker) | **1 GB** (dedicated mini-PC / VM) | The compiled Rust Hub process itself uses only **~20–30 MB** RAM (runs cleanly under Docker `--memory 96m`). |
+| **RAM** | **512 MB** (128 MB free in Docker) | **1 GB** (dedicated mini-PC / VM) | The compiled native Hub process itself uses only **~20–30 MB** RAM (runs cleanly under Docker `--memory 96m`). |
 | **Storage — Disk Image / VM (`.img.xz` / `.qcow2`)** | **8 GB** (strict minimum) | **16 GB** (32 GB comfortable) | ~1.7 GB used on first boot, plus headroom for 1-click worker image sync (`essaim.img.xz` ~1.15 GB + WSL/APK ~150 MB), NVIDIA/ROCm GPU driver cache (~400–600 MB per version), and SQLite history. VM resize: `qemu-img resize essaim-hub-<version>-amd64.qcow2 +12G`. |
 | **Storage — Docker (Raspberry Pi / NAS / Linux)** | **4 GB free** (strict minimum) | **8–16 GB free** | ~1.3 GB `.tar` archive (removable after `docker load`), ~1.4 GB loaded Docker image, plus the `essaim-hub-data` volume (~1.3 GB synced worker images + ~0.5–1.5 GB GPU driver cache + temporary `.part` download headroom). |
 | **Network** | Private LAN (TCP `8420`) | Wired Ethernet | Same LAN as workers (`network_mode: host` in Docker, `bridge` NIC on Proxmox/QEMU VMs). |
@@ -108,7 +108,7 @@ Every release bundle includes the Linux worker image (`essaim.img.xz`), Windows 
 
 ### Supported Native RGB & Case Fan Hardware (Bare-Metal Linux)
 
-Bare-metal workers include built-in Rust hardware control for RGB lighting and motherboard PWM case fans (zero OpenRGB or third-party daemon required). Under Windows WSL2, Windows keeps control of case fans and LEDs.
+Bare-metal workers include built-in native hardware control for RGB lighting and motherboard PWM case fans (zero OpenRGB or third-party daemon required). Under Windows WSL2, Windows keeps control of case fans and LEDs.
 
 | Category | Supported Models & Chipsets | Bus / IDs | Capabilities |
 |---|---|---|---|
@@ -117,7 +117,7 @@ Bare-metal workers include built-in Rust hardware control for RGB lighting and m
 | **Gigabyte / AORUS RTX 20 / 30 / 40 GPUs** | Gaming / Master / Vision / Eagle cards with RGB Fusion 2 | NVIDIA I²C (`0x62`, `0x63`, `0x70`, `0x71`, `0x72`) | Static color, Night blackout, GPU temp gauge & hive alert status |
 | **AMD Wraith Prism CPU Cooler** | Cooler Master / AMD Wraith Prism (via internal USB header cable) | USB HID (`2516:0051`) | Per-LED control of the 15-LED ring, fan blade LEDs, and AMD logo |
 | **ASUS Aura Sync Motherboards & Hubs** | ASUS ROG / TUF / Prime USB Aura & addressable controllers | USB HID (`0B05:18F3`, `1939`, `19AF`, `1872`, `1867`) | Static color, Night blackout, GPU temp gauge & hive status |
-| **XPG Cooler Display** | XPG MAESTRO PLUS 62DA 3-zone 7-segment display | USB HID (`125F:7601`) | Auto GPU/CPU, CPU, GPU, Hybrid, 5 s Cycle, Custom 3-zone, °C/°F, Night Mode (hybrid Rust `usbfs` + [`xpg-maestro-62da-linux`](https://github.com/ESSAIM-OS/xpg-maestro-62da-linux)) |
+| **XPG Cooler Display** | XPG MAESTRO PLUS 62DA 3-zone 7-segment display | USB HID (`125F:7601`) | Auto GPU/CPU, CPU, GPU, Hybrid, 5 s Cycle, Custom 3-zone, °C/°F, Night Mode (hybrid native `usbfs` + [`xpg-maestro-62da-linux`](https://github.com/ESSAIM-OS/xpg-maestro-62da-linux)) |
 | **AIO Coolers, USB Hubs & PSUs** | NZXT Kraken X/Z/Elite, Corsair iCUE Commander/Hydro/HX-RMi, Aquacomputer D5 Next/Quadro/Octo, ASUS ROG Ryujin/Ryuo, MSI CoreLiquid, Lian Li Galahad II/Uni Fan | USB HID / Bulk ([`ESSAIM-OS/liquidctl`](https://github.com/ESSAIM-OS/liquidctl)) | Liquid temp, pump/fan RPM, PSU W, pump safety floor `>=40%`, `100%` emergency at `48 °C` liquid, RGB sync, 0 Python processes if no AIO attached |
 | **Generic Linux Kernel LEDs** | Any RGB / multicolor LED exposed by the Linux kernel (`*rgb*`, `*multicolor*`, `*aura*`, `*aorus*`, or `multi_intensity`) | `/sys/class/leds` | RGB color / brightness control & Night blackout |
 
@@ -127,9 +127,10 @@ Bare-metal workers include built-in Rust hardware control for RGB lighting and m
 
 ### Checksums & Manifests
 
-* [`releases/2.0.38/SHA256SUMS`](releases/2.0.38/SHA256SUMS) — Checksums for release `2.0.38`
-* [`releases/2.0.38/VERSIONS.txt`](releases/2.0.38/VERSIONS.txt) — Component versions bundled in `2.0.38`
-* Detached Ed25519 signature (`SHA256SUMS.sig`) and verification instructions are published on [**essaimos.com/en/releases**](https://essaimos.com/en/releases).
+* [`releases/2.0.55/SHA256SUMS`](releases/2.0.55/SHA256SUMS) — Checksums for release `2.0.55`
+* [`releases/2.0.55/SHA256SUMS.sig`](releases/2.0.55/SHA256SUMS.sig) — Detached Ed25519 signature for `2.0.55`
+* [`releases/2.0.55/VERSIONS.txt`](releases/2.0.55/VERSIONS.txt) — Component versions bundled in `2.0.55`
+* Full release history and verification instructions are published on [**essaimos.com/en/releases**](https://essaimos.com/en/releases).
 
 ```bash
 sha256sum -c SHA256SUMS

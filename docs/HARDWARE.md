@@ -39,18 +39,18 @@ Complete hardware compatibility reference for **Essaim OS** (Hub, GPU/CPU worker
 
 | Generation | Supported Models | Protocol & Auth | Capabilities |
 |---|---|---|---|
-| **Gen2 / Gen3 / Gen4** | Shelly Plus Plug S, Plug S Gen3, Plus 1PM, 1PM Mini Gen3, Plus 2PM, **Pro 1PM / 2PM / 4PM** (multi-channel), Pro EM-50, **Pro 3EM**, PM Mini Gen3 | Local HTTP RPC (`/shelly`, `/rpc/Shelly.GetStatus`, `/rpc/Switch.Set`) + **HTTP Digest SHA-256** | Exact wall `W`, `V`, `A`, `PF`, `Wh`, internal `°C`, relay ON/OFF, Read-Only mode, Graceful Off (`<15 W`), Hardware Hard Reboot (`toggle_after=10`), 1 HTTP request per multi-channel device |
-| **Gen1** | Shelly Plug S, Shelly Plug, Shelly 1PM, Shelly 2.5, Shelly EM, Shelly 3EM | Local HTTP REST (`/shelly`, `/status`, `/relay/<ch>`) + **HTTP Basic** | Wall `W`, `Wh` (`W·min/60` & `emeters`), `°C`, relay ON/OFF, Read-Only mode, Graceful Off, Hardware Hard Reboot (`timer=10`) |
+| **Gen2 / Gen3 / Gen4** | Shelly Plus Plug S, Plug S Gen3, Plug M Gen3, Plus 1PM, 1PM Mini Gen3, Plus 2PM, **Pro 1PM / 2PM / 4PM** (multi-channel), Pro EM-50, **Pro 3EM**, PM Mini Gen3 | Local HTTP RPC (`/shelly`, `/rpc/Shelly.GetStatus`, `/rpc/Switch.Set`) + **HTTP Digest SHA-256** | Exact wall `W`, `V`, `A`, `PF`, `Wh`, internal `°C`, relay ON/OFF, Read-Only mode, **multi-worker shared plug assignment (N:M)** with proportional wall-watt allocation (zero double-counting), synchronized Graceful Off (`<15 W`), Hardware Hard Reboot (`toggle_after=10`), 1 HTTP request per multi-channel device |
+| **Gen1** | Shelly Plug S, Shelly Plug, Shelly 1PM, Shelly 2.5, Shelly EM, Shelly 3EM | Local HTTP REST (`/shelly`, `/status`, `/relay/<ch>`) + **HTTP Basic** | Wall `W`, `Wh` (`W·min/60` & `emeters`), `°C`, relay ON/OFF, Read-Only mode, **multi-worker shared plug assignment (N:M)**, synchronized Graceful Off, Hardware Hard Reboot (`timer=10`) |
 
 ---
 
 ## 5. Native RGB Lighting, Cooler Displays, AIOs & PWM Case Fans (Bare-Metal Linux)
 
-Zero OpenRGB or Qt daemon required — direct Rust hardware drivers + Linux-optimized `liquidctl` bridge:
+Zero OpenRGB or Qt daemon required — direct native hardware drivers + Linux-optimized `liquidctl` bridge:
 
 | Category | Models & Chips | Interface / ID | Capabilities |
 |---|---|---|---|
-| **XPG Cooler Display** | XPG MAESTRO PLUS 62DA (3-zone 7-segment display) | USB HID (`125F:7601`) | Hybrid native Rust `usbfs` + bridge to [ESSAIM-OS/xpg-maestro-62da-linux](https://github.com/ESSAIM-OS/xpg-maestro-62da-linux) (Auto GPU/CPU, CPU, GPU, Hybrid, 5s Cycle, Custom 3-zone, °C/°F, Night Mode) |
+| **XPG Cooler Display** | XPG MAESTRO PLUS 62DA (3-zone 7-segment display) | USB HID (`125F:7601`) | Hybrid native `usbfs` driver + bridge to [ESSAIM-OS/xpg-maestro-62da-linux](https://github.com/ESSAIM-OS/xpg-maestro-62da-linux) (Auto GPU/CPU, CPU, GPU, Hybrid, 5s Cycle, Custom 3-zone, °C/°F, Night Mode) |
 | **AIO Liquid Coolers, USB Hubs & PSUs** | NZXT Kraken X/Z/Elite & Smart Device, Corsair iCUE Commander / Hydro / HX-RMi, Aquacomputer D5 Next / Quadro / Octo, ASUS ROG Ryujin / Ryuo, MSI CoreLiquid, Lian Li Galahad II / Uni Fan | USB HID / Bulk ([ESSAIM-OS/liquidctl](https://github.com/ESSAIM-OS/liquidctl)) | Liquid temp, pump & radiator RPM, PSU watts, pump control (safety floor `>=40%`, `100%` emergency at `>=48°C` liquid), RGB sync, `<0.5 ms` sysfs pre-scan (0 Python processes if no AIO attached, no Pillow) |
 | **Gigabyte / AORUS RTX 50-Series GPUs** | NVIDIA Blackwell RTX 5090 / 5080 / 5070 Ti / 5070 | NVIDIA I²C (`0x75`) | 6 zones, static, Night blackout, GPU temp gauge, animations (standalone: [ESSAIM-OS/gigabyte-rtx50-rgb-linux](https://github.com/ESSAIM-OS/gigabyte-rtx50-rgb-linux)) |
 | **Gigabyte / AORUS RTX 20/30/40 GPUs** | Gaming / Master / Vision / Eagle RGB Fusion 2 | NVIDIA I²C (`0x62, 0x63, 0x70, 0x71, 0x72`) | Static color, Night blackout, GPU temp gauge, hive status |

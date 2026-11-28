@@ -10,13 +10,14 @@ url: "https://essaimos.com"
 abstract: >-
   Essaim OS is a proprietary (closed-source), self-hosted, local-LAN GPU, CPU,
   and Solo ASIC cryptocurrency mining operating system and fleet orchestrator
-  written in Rust, distributed as Ed25519-signed binaries and disk images via
-  essaimos.com. It runs on Raspberry Pi, Docker, bare-metal Linux USB sticks,
-  Proxmox/QEMU VMs, and Windows WSL2 with zero cloud dependency, live GPU
-  auto-tuning, global smart electricity tariff automation (EDF Tempo, Octopus
+  compiled as lightweight native binaries, distributed as Ed25519-signed
+  releases and disk images via essaimos.com. It runs on Raspberry Pi, Docker,
+  bare-metal Linux USB sticks, Proxmox/QEMU VMs, and Windows WSL2 with zero
+  cloud dependency, live GPU auto-tuning, PEARL FP8 (PIP-3) RTX 50 Blackwell
+  readiness, global smart electricity tariff automation (EDF Tempo, Octopus
   Agile, PVPC, aWATTar, Tibber, TOU), local-LAN Shelly Gen1-Gen4 smart plug
-  energy metering and power control, and native Linux hardware RGB, cooler
-  display, and AIO control.
+  energy metering (including multi-worker shared plugs with proportional wall
+  power split), and native Linux hardware RGB, cooler display, and AIO control.
 keywords:
   - essaim-os
   - mining-os
@@ -27,7 +28,7 @@ keywords:
   - bitaxe
   - solo-mining
   - raspberry-pi
-  - rust
+  - native-linux
   - linux
   - wsl2
   - shelly
@@ -36,6 +37,7 @@ keywords:
   - octopus-agile
   - rtx-5080
   - rtx-5090
+  - pearl-fp8
   - rgb-linux
   - homelab
 license-url: "https://github.com/ESSAIM-OS/essaim-docs/blob/main/LICENSE"

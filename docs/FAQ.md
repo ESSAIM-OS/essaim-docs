@@ -7,7 +7,7 @@ Direct technical answers about **Essaim OS**, self-hosted GPU/CPU/ASIC mining, p
 ## General & Pricing
 
 ### What is Essaim OS?
-**Essaim OS** is a proprietary (closed-source), self-hosted cryptocurrency mining operating system and local-LAN fleet hub written in **Rust**. It manages bare-metal Linux USB rigs, Windows WSL2 PCs, and Solo/CGMiner ASICs from a lightweight local Hub running on a Raspberry Pi, Docker, mini-PC, or Proxmox VM — with zero cloud dependency.
+**Essaim OS** is a proprietary (closed-source), self-hosted cryptocurrency mining operating system and local-LAN fleet hub delivered as lightweight native compiled binaries. It manages bare-metal Linux USB rigs, Windows WSL2 PCs, and Solo/CGMiner ASICs from a local Hub running on a Raspberry Pi, Docker, mini-PC, or Proxmox VM — with zero cloud dependency (Hub web UI in 8 languages: FR, EN, ES, DE, IT, PT, ZH, ID).
 
 ### Is Essaim OS open-source?
 **No.** Essaim OS (`essaim-hub`, `essaim-agent`, disk images, and mobile app) is **proprietary, closed-source commercial software** distributed exclusively as Ed25519-signed compiled binaries and disk images at [essaimos.com/en/releases](https://essaimos.com/en/releases) (1st GPU/CPU worker and micro Solo ASICs free forever; $1/month per additional active rig).
@@ -31,8 +31,9 @@ Yes. Essaim OS includes a dedicated **Windows WSL2 launcher** (`essaim-agent.exe
 
 ### Does Essaim OS support NVIDIA RTX 5090, RTX 5080, RTX 5070 Ti, and RTX 5060 (Blackwell)?
 Yes. Bare-metal Linux workers include:
+- **PEARL (PRL / PearlHash) FP8 (PIP-3) readiness** on native NVIDIA Blackwell FP8 Tensor Cores (dual RTX 5080 ~400 MH/s / 200 MH/s per GPU), with 1-click HiveOS / PoWSniper JSON & `.sh`/`.bat` import in the Code Window and rapid miner switching.
 - **Live NVML hardware OC limit probing** (clocks, offsets, and power limits work immediately on new Blackwell cards without requiring a pre-hardcoded table or prior autotune).
-- **Chained per-GPU Auto-Tune** (`balanced`, `eco`, `max`) and 10-minute supervised overclock trials with per-GPU `PCI_BUS_ID` Xid fault isolation.
+- **Per-model Batch OC, chained per-GPU Auto-Tune** (`balanced`, `eco`, `max`), 48h per-device GPU/CPU history charts, and 10-minute supervised overclock trials with per-GPU `PCI_BUS_ID` Xid fault isolation.
 - **Hot NVIDIA open-kernel driver switching** via [ESSAIM-OS/essaim-drivers](https://github.com/ESSAIM-OS/essaim-drivers) with automatic rollback.
 - **Native Gigabyte / AORUS RTX 50-Series RGB control** over NVIDIA I²C `0x75` (also released standalone at [ESSAIM-OS/gigabyte-rtx50-rgb-linux](https://github.com/ESSAIM-OS/gigabyte-rtx50-rgb-linux)).
 
@@ -56,20 +57,21 @@ Essaim Hub supports **9 currencies** and:
 - Configurable price-cap auto-pause and automatic resume when rates drop.
 
 ### How do Shelly smart plugs and energy meters work in Essaim OS?
-Essaim Hub talks **100% locally over LAN HTTP** (no Shelly Cloud) to **Gen1** (`Plug S`, `1PM`, `2.5`, `EM`, `3EM`) and **Gen2/Gen3/Gen4** (`Plus Plug S`, `Plug S Gen3`, `Plus 1PM/2PM`, `Pro 1PM/2PM/4PM`, `Pro EM`, `Pro 3EM`, `PM Mini`) with Basic and SHA-256 Digest auth:
+Essaim Hub talks **100% locally over LAN HTTP** (no Shelly Cloud) to **Gen1** (`Plug S`, `1PM`, `2.5`, `EM`, `3EM`) and **Gen2/Gen3/Gen4** (`Plus Plug S`, `Plug S Gen3`, `Plug M Gen3`, `Plus 1PM/2PM`, `Pro 1PM/2PM/4PM`, `Pro EM`, `Pro 3EM`, `PM Mini`) with Basic and SHA-256 Digest auth:
 - Replaces manual non-GPU overhead estimates with exact **wall power (`W`)**, voltage (`V`), current (`A`), power factor (`PF`), plug temperature (`°C`), and cumulative energy (`kWh`).
-- Supports **Read-Only mode** (blocks accidental power cuts), **Graceful Off** (Linux `/v1/poweroff` → waits for rig offline and `<15 W` for 10 s → cuts relay), and **Hardware Hard Reboot** (`toggle_after=10` / `timer=10` run by the plug's internal timer so power always restores even if the network drops).
+- **Multi-worker shared plugs (N:M, `v2.0.55+`)**: Assign one Shelly plug or circuit meter to **multiple rigs on the same power strip or breaker** — Essaim Hub splits the measured wall wattage proportionally across active linked workers (with **zero double-counting** in fleet totals and electricity bills), deduplicates Telegram alerts, and displays explicit warnings listing every linked worker before power actions.
+- Supports **Read-Only mode** (blocks accidental power cuts), **synchronized Graceful Off** (sends Linux `/v1/poweroff` to every linked worker → waits for all linked rigs offline and `<15 W` for 10 s → cuts relay; aborts safely if any worker refuses), and **Hardware Hard Reboot** (`toggle_after=10` / `timer=10` run by the plug's internal timer so power always restores even if the network drops).
 
 ---
 
 ## Hardware RGB, Cooler Displays & Liquid Cooling
 
 ### Can I turn off or control Gigabyte RTX 5080/5090 and motherboard RGB on Linux without OpenRGB?
-Yes. Bare-metal Essaim OS agents include a built-in Rust driver (zero OpenRGB, zero Qt) supporting Gigabyte/AORUS Blackwell GPUs (`I2C 0x75`), RTX 20/30/40 GPUs, Gigabyte ITE motherboards (`IT5711`, `IT5702`, `IT8297`), AMD Wraith Prism (`2516:0051`), ASUS Aura Sync, and `/sys/class/leds` — with 1-click Night Blackout, live GPU temperature gauge, and 22 lighting effects. For non-Essaim Linux systems, use our standalone open-source driver [ESSAIM-OS/gigabyte-rtx50-rgb-linux](https://github.com/ESSAIM-OS/gigabyte-rtx50-rgb-linux).
+Yes. Bare-metal Essaim OS agents include a built-in native hardware driver (zero OpenRGB, zero Qt) supporting Gigabyte/AORUS Blackwell GPUs (`I2C 0x75`), RTX 20/30/40 GPUs, Gigabyte ITE motherboards (`IT5711`, `IT5702`, `IT8297`), AMD Wraith Prism (`2516:0051`), ASUS Aura Sync, and `/sys/class/leds` — with 1-click Night Blackout, live GPU temperature gauge, and 22 lighting effects. For non-Essaim Linux systems, use our standalone open-source driver [ESSAIM-OS/gigabyte-rtx50-rgb-linux](https://github.com/ESSAIM-OS/gigabyte-rtx50-rgb-linux).
 
 ### Are XPG MAESTRO PLUS 62DA cooler displays and AIO liquid coolers supported?
 Yes:
-- **XPG MAESTRO PLUS 62DA (`125f:7601`)**: hybrid native Rust `usbfs` driver + atomic `/run/essaim/display.json` bridge for [ESSAIM-OS/xpg-maestro-62da-linux](https://github.com/ESSAIM-OS/xpg-maestro-62da-linux) (modes: Auto GPU/CPU, CPU, GPU, Hybrid, 5s Cycle, Custom 3-zone, °C/°F, Night Mode).
+- **XPG MAESTRO PLUS 62DA (`125f:7601`)**: hybrid native Linux `usbfs` driver + atomic `/run/essaim/display.json` bridge for [ESSAIM-OS/xpg-maestro-62da-linux](https://github.com/ESSAIM-OS/xpg-maestro-62da-linux) (modes: Auto GPU/CPU, CPU, GPU, Hybrid, 5s Cycle, Custom 3-zone, °C/°F, Night Mode).
 - **AIO Liquid Coolers, USB Fan Hubs & USB PSUs**: powered by our Linux-optimized [ESSAIM-OS/liquidctl](https://github.com/ESSAIM-OS/liquidctl) fork (no Pillow, `<0.5 ms` sysfs pre-scan, 0 Python processes spawned when no AIO is attached, enforced pump safety floor `>=40%`, and `100%` emergency cooling at `>=48°C` liquid temp).
 
 ---

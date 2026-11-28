@@ -8,7 +8,7 @@ An objective technical and cost comparison between **Essaim OS** and major cloud
 
 | Feature | **Essaim OS** | **HiveOS** | **RaveOS** | **minerstat** | **SimpleMining (SMOS)** |
 |---|---|---|---|---|---|
-| **Architecture** | **100% Self-Hosted LAN Hub (Rust)** | Cloud-dependent SaaS | Cloud-dependent SaaS | Cloud-dependent SaaS | Cloud-dependent SaaS |
+| **Architecture** | **100% Self-Hosted LAN Hub (Native Compiled)** | Cloud-dependent SaaS | Cloud-dependent SaaS | Cloud-dependent SaaS | Cloud-dependent SaaS |
 | **License / Distribution** | **Closed-source (proprietary)**, signed local binaries (`essaimos.com`) | Closed-source SaaS | Closed-source SaaS | Closed-source SaaS | Closed-source SaaS |
 | **Works if Cloud / Internet is Down** | **Yes** (LAN Hub + 10-day offline Ed25519 token) | Partial (no dashboard / control) | Partial (no dashboard / control) | Partial (no dashboard / control) | Partial (no dashboard / control) |
 | **Hub Footprint** | ~20–30 MB RAM (Raspberry Pi, Docker, NAS, VM) | Cloud only | Cloud only | Cloud only | Cloud only |
@@ -16,11 +16,12 @@ An objective technical and cost comparison between **Essaim OS** and major cloud
 | **Paid Cost per Rig / Month** | **$1 / month** (billed per active Worker-Day) | $3 / month | $2 / month | ~$2 / month | $2 / month |
 | **Windows Mining (No Dual-Boot)** | **Yes (native WSL2 launcher)** | No (Linux USB only) | No (Linux USB only) | Yes (Windows client) | No (Linux USB only) |
 | **Per-GPU Xid Fault Isolation** | **Yes** (per `PCI_BUS_ID`, healthy GPUs keep mining) | Rig-wide watchdog reboot | Rig-wide watchdog reboot | Rig-wide actions | Rig-wide reboot |
-| **Supervised OC Trial & Auto-Tune** | **Yes** (10-min trial + chained per-GPU Auto-Tune) | Manual / external scripts | Manual | Manual / ClockTune | Manual |
+| **Supervised OC Trial, Batch OC & Auto-Tune** | **Yes** (10-min trial, per-model Batch OC & chained per-GPU Auto-Tune) | Manual / external scripts | Manual | Manual / ClockTune | Manual |
+| **PEARL FP8 (PIP-3) & RTX 50 Blackwell** | **Native open-kernel NVIDIA** (dual RTX 5080 ~400 MH/s / 200 MH/s/GPU, 1-click HiveOS/PoWSniper import) | Partial / manual | Partial | Partial | Partial |
 | **Global Smart Electricity Tariffs** | **Native** (EDF Tempo, HC/HP, TOU, Octopus Agile, PVPC, aWATTar, Tibber + auto-pause/WoL) | Manual flat kWh rate | Manual flat kWh rate | Basic electricity cost | None |
-| **Local Shelly Smart Plugs (Gen1–4)** | **Native LAN** (exact wall W/kWh, Graceful Off, Hardware Hard Reboot) | Third-party / manual | No | No | No |
+| **Local Shelly Smart Plugs (Gen1–4)** | **Native LAN** (single or multi-worker shared prorata wall W/kWh, synchronized Graceful Off, Hardware Hard Reboot) | Third-party / manual | No | No | No |
 | **Solo Micro ASICs (Bitaxe / NerdQAxe / Avalon Nano 3)** | **Native LAN** (free, AxeOS tuning, Best Diff, Block alerts) | Limited / ASIC Hub | No | Limited | No |
-| **Native Linux RGB, Displays & AIOs** | **Built-in Rust** (RTX 50 Blackwell `0x75`, Gigabyte IT5711, Wraith Prism, XPG 62DA, `liquidctl`) | No | No | No | No |
+| **Native Linux RGB, Displays & AIOs** | **Built-in Native** (RTX 50 Blackwell `0x75`, Gigabyte IT5711, Wraith Prism, XPG 62DA, `liquidctl`) | No | No | No | No |
 | **Zero-Port Remote Access** | **Embedded Tailscale Android App + Private Telegram Bot** | Cloud web / app | Cloud web / app | Cloud web / app | Cloud web |
 | **Custom Miner Sandboxing** | **Yes** (Linux namespaces + `nftables` LAN isolation) | Runs as root | Runs as root | Standard process | Runs as root |
 

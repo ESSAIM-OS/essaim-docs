@@ -1,6 +1,6 @@
 # System Architecture — Essaim OS
 
-Technical overview of how **Essaim Hub**, **Essaim Agent**, **SQLite WAL storage**, **Ed25519 licensing**, and **remote access** work together on a local network. *(Essaim OS is proprietary, closed-source compiled Rust software distributed as Ed25519-signed binaries and disk images via [essaimos.com](https://essaimos.com).)*
+Technical overview of how **Essaim Hub**, **Essaim Agent**, **SQLite WAL storage**, **Ed25519 licensing**, and **remote access** work together on a local network. *(Essaim OS is proprietary, closed-source native compiled software distributed as Ed25519-signed binaries and disk images via [essaimos.com](https://essaimos.com).)*
 
 ---
 
@@ -9,11 +9,11 @@ Technical overview of how **Essaim Hub**, **Essaim Agent**, **SQLite WAL storage
 ```mermaid
 flowchart LR
     subgraph LAN["Private Local Network (RFC 1918)"]
-        Hub["essaim-hub (Rust · :8420)\nSQLite WAL · Poller · Tariffs · Telegram"]
-        Rig1["Bare-Metal Linux USB Rig\nessaim-agent (Rust · :8421)\nNVML · AMD · RGB · 62DA · liquidctl"]
+        Hub["essaim-hub (Native · :8420)\nSQLite WAL · Poller · Tariffs · Telegram"]
+        Rig1["Bare-Metal Linux USB Rig\nessaim-agent (Native · :8421)\nNVML · AMD · RGB · 62DA · liquidctl"]
         Rig2["Windows PC (WSL2)\nessaim-agent.exe + essaim-agent"]
         Asic["Solo / CGMiner ASIC\nBitaxe · NerdQAxe · Avalon Nano 3"]
-        Shelly["Shelly Smart Plug / Meter\nGen1 REST · Gen2/3/4 RPC"]
+        Shelly["Shelly Smart Plug / Meter\nGen1 REST · Gen2/3/4 RPC\n(1:1 or N:M shared rigs)"]
         Hub <-->|"Bearer Auth JSON"| Rig1
         Hub <-->|"Bearer Auth JSON"| Rig2
         Hub <-->|"HTTP / CGMiner TCP"| Asic
@@ -27,20 +27,21 @@ flowchart LR
 
 ## Core Components
 
-### 1. `essaim-hub` (Local Fleet Orchestrator, Rust + Axum + SQLite WAL)
-- **Single compiled binary** serving both the REST API (`/api/*`) and the embedded zero-dependency SPA web interface on TCP `:8420`.
-- **SD-Card-Friendly SQLite WAL**: Every polling cycle batches all worker metrics, Shelly wall-power readings, workload histories, and events into **one single SQLite transaction**, with gapless 5-minute rollups (90-day retention) and 1-click full `.db` backup & verified restore.
+### 1. `essaim-hub` (Local Fleet Orchestrator, Native Compiled + SQLite WAL)
+- **Single compiled binary** serving both the REST API (`/api/*`) and the embedded zero-dependency SPA web interface on TCP `:8420` (available in 8 languages: FR, EN, ES, DE, IT, PT, ZH, ID).
+- **SD-Card-Friendly SQLite WAL**: Every polling cycle batches all worker metrics, per-device 48h GPU/CPU histories, Shelly wall-power readings (including exact proportional N:M shared-plug allocation with zero double-counting), workload histories, and events into **one single SQLite transaction**, with gapless 5-minute rollups (90-day retention) and 1-click full `.db` backup & verified restore.
 - **Smart Energy Engine**: Evaluates fixed rates, HC/HP, global 2/3-tier TOU, France EDF Tempo, and live Spot APIs (`Octopus Agile`, `REE PVPC`, `aWATTar`, `Tibber`) hour-by-hour against recorded wall/GPU energy, triggering automatic pause, Wake-on-LAN, or Shelly relay wake-up.
+- **Multi-Worker Shelly Safety & Alert Dedup**: A single Shelly plug or circuit meter can be assigned to multiple rigs (`shelly_plug_rigs` N:M join table). Graceful Off sends `/v1/poweroff` to every online linked worker and waits for all of them to go offline and drop below the cutoff threshold before switching the relay off; Telegram alerts for shared plugs are deduplicated to one notification per event.
 - **Zero-Touch Reflash Relink**: Recognizes reflashed USB worker keys by IP or MAC and lets operators re-associate them without losing historical charts, overclock profiles, schedules, or Shelly bindings.
 
-### 2. `essaim-agent` (Worker Daemon, Rust)
+### 2. `essaim-agent` (Worker Daemon, Native Compiled)
 - Runs on bare-metal minimal Debian USB rigs (`:8421`) and Windows WSL2 workers.
-- **Multi-Workload Profiles**: Up to 4 concurrent workloads per rig (GPU dual/split mining + CPU mining), indexed consistently by `CUDA_DEVICE_ORDER=PCI_BUS_ID`.
+- **Multi-Workload Profiles & Per-Model Batch OC**: Up to 4 concurrent workloads per rig (GPU dual/split mining + CPU mining), indexed consistently by `CUDA_DEVICE_ORDER=PCI_BUS_ID`, with per-device 48h charts and grouped per-model overclocking.
 - **10-Minute Supervised OC Trial & Per-GPU Rollback**: When tuning changes only card OC settings, a failing card (NVIDIA Xid, stuck GPU, miner crash, or >10% hashrate loss) rolls back individually while healthy GPUs continue mining uninterrupted.
 - **Chained GPU Auto-Tune**: Automatically sweeps core clocks, offsets, and power limits card-by-card for `balanced`, `eco`, or `max` objectives and saves named OC profiles directly to the Hub.
 - **Hot GPU Driver Switching**: Dedicated systemd unit (`essaim-driver-switch`) swaps precompiled NVIDIA open kernel modules or AMD ROCm OpenCL packages fetched and SHA-256-verified by the Hub, with 10-minute stability validation and automatic rollback.
 - **Custom Miner Sandbox**: Third-party miners run in isolated Linux namespaces with `nftables` blocking private LAN and loopback targets.
-- **Native Hardware Chassis Loop**: Direct Rust control of PWM case fans, RGB controllers (Gigabyte/AORUS RTX 50 `I2C 0x75`, ITE `IT5711`, Wraith Prism, ASUS Aura, `/sys/class/leds`), XPG 62DA displays (`125f:7601`), and zero-overhead sysfs-gated `liquidctl` AIO bridge.
+- **Native Hardware Chassis Loop**: Direct built-in native control of PWM case fans, RGB controllers (Gigabyte/AORUS RTX 50 `I2C 0x75`, ITE `IT5711`, Wraith Prism, ASUS Aura, `/sys/class/leds`), XPG 62DA displays (`125f:7601`), and zero-overhead sysfs-gated `liquidctl` AIO bridge.
 
 ### 3. Resilient Ed25519 Licensing & Signed OTA
 - The 1st GPU/CPU worker per Hub and micro Solo ASICs run free with no account.
