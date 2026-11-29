@@ -77,16 +77,16 @@ While **Essaim OS** itself is **closed-source commercial software**, our team pu
 
 ---
 
-## Official Downloads & Verification (`v2.0.55`)
+## Official Downloads & Verification (`v2.0.56`)
 
 Download verified installers and disk images from [**essaimos.com/en/releases**](https://essaimos.com/en/releases):
 
 | Artifact | Target | How to Run |
 |---|---|---|
-| `essaim-hub-2.0.55-docker-arm64.tar` | Raspberry Pi / ARM64 SBC | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.55/docker-compose.yml) |
-| `essaim-hub-2.0.55-docker-amd64.tar` | x86_64 Server / NAS / Docker | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.55/docker-compose.yml) |
-| `essaim-hub-2.0.55-amd64.img.xz` | Dedicated Mini-PC / Bare-Metal (UEFI & BIOS) | Flash with Rufus / balenaEtcher / Raspberry Pi Imager |
-| `essaim-hub-2.0.55-amd64.qcow2` | QEMU / Proxmox VE | Import VM disk (`bridge` network to reach local rigs) |
+| `essaim-hub-2.0.56-docker-arm64.tar` | Raspberry Pi / ARM64 SBC | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.56/docker-compose.yml) |
+| `essaim-hub-2.0.56-docker-amd64.tar` | x86_64 Server / NAS / Docker | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.56/docker-compose.yml) |
+| `essaim-hub-2.0.56-amd64.img.xz` | Dedicated Mini-PC / Bare-Metal (UEFI & BIOS) | Flash with Rufus / balenaEtcher / Raspberry Pi Imager |
+| `essaim-hub-2.0.56-amd64.qcow2` | QEMU / Proxmox VE | Import VM disk (`bridge` network to reach local rigs) |
 
 Every release bundle includes the Linux worker image (`essaim.img.xz`), Windows WSL2 launcher (`essaim-agent.exe` + `essaim-wsl.tar.gz`), and Android companion APK (`essaim-mobile.apk`) served locally by your Hub once started (`http://<hub-ip>:8420`).
 
@@ -106,30 +106,31 @@ Every release bundle includes the Linux worker image (`essaim.img.xz`), Windows 
 * **Default password**: `essaimos-pass` (**mandatory change on first login** via console or SSH)
 * **Security**: SSH is restricted to the local LAN (and Tailscale) and direct `root` SSH login is disabled (`PermitRootLogin no`). Daily management stays in the browser (`http://essaim-hub.local:8420`). On Docker installs, SSH belongs to the host OS.
 
-### Supported Native RGB & Case Fan Hardware (Bare-Metal Linux)
+### Supported Native RGB, Cooler Displays, AIOs & Case Fan Hardware (Bare-Metal Linux)
 
-Bare-metal workers include built-in native hardware control for RGB lighting and motherboard PWM case fans (zero OpenRGB or third-party daemon required). Under Windows WSL2, Windows keeps control of case fans and LEDs.
+Bare-metal workers include built-in native hardware control for RGB lighting, cooler displays, AIO watercoolers, and motherboard PWM case fans (zero OpenRGB or heavy daemon required). Under Windows WSL2, Windows keeps control of case fans and LEDs.
 
 | Category | Supported Models & Chipsets | Bus / IDs | Capabilities |
 |---|---|---|---|
-| **Gigabyte / AORUS Motherboards** | ITE `IT8297`, `IT5702`, `IT5711` (AORUS / Gaming / Ultra Durable AM4, AM5, LGA1700/1851 — e.g. B850M AORUS ELITE, B650, X670/X870, Z690/Z790) | USB HID (`048D:*`) | Up to 11 onboard zones + 6 addressable 5 V ARGB headers per-LED (57 LEDs/strip, automatic GRB/RGB calibration) |
-| **Gigabyte / AORUS RTX 50-Series GPUs** | NVIDIA Blackwell **RTX 5090 / 5080 / 5070 Ti / 5070** (RGB Fusion 2 Blackwell) | NVIDIA I²C (`0x75`) | Static color, 1-click Night blackout, live GPU temp gauge & synced animations |
-| **Gigabyte / AORUS RTX 20 / 30 / 40 GPUs** | Gaming / Master / Vision / Eagle cards with RGB Fusion 2 | NVIDIA I²C (`0x62`, `0x63`, `0x70`, `0x71`, `0x72`) | Static color, Night blackout, GPU temp gauge & hive alert status |
+| **Cooler Digital Displays** | **XPG MAESTRO PLUS 62DA** (3-zone 7-segment) & **DeepCool Digital** (AK400/AK500/AK620/AG/LS/LT Digital) | USB (`125F:7601`), HID (`3633:*`) | Live GPU/CPU temps, load % & RAM (Auto, CPU, GPU, Hybrid, 5 s Cycle, Custom, °C/°F, Night Mode; hybrid native `usbfs`/HID + [`xpg-maestro-62da-linux`](https://github.com/ESSAIM-OS/xpg-maestro-62da-linux)) |
+| **AIO Coolers, USB Hubs & PSUs** | NZXT Kraken X/Z/Elite, Corsair iCUE Commander/Hydro/HX-RMi-AXi, Aquacomputer D5 Next/Quadro/Octo, ASUS ROG Ryujin/Ryuo, MSI CoreLiquid, Lian Li Galahad II/Uni Fan, Asetek/EVGA | USB HID / Bulk ([`ESSAIM-OS/liquidctl`](https://github.com/ESSAIM-OS/liquidctl), 60+ IDs) | Liquid temp, pump/fan RPM, PSU W, pump safety floor `>=40%`, `100%` emergency at `48 °C` liquid, RGB sync, 0 Python processes if no AIO attached |
+| **Gigabyte / AORUS Motherboards** | ITE `IT8297`, `IT5702`, `IT5711` (AORUS / Gaming / Ultra Durable AM4, AM5, LGA1700/1851 — e.g. B850M AORUS ELITE, B650 EAGLE, X670/X870, Z690/Z790) | USB HID (`048D:*`) | Up to 11 onboard zones + 6 addressable 5 V ARGB headers per-LED (57 LEDs/strip, automatic GRB/RGB calibration) |
+| **ASUS Aura Sync Motherboards & Hubs** | ASUS ROG / TUF / Prime USB Aura & addressable controllers (AM4, AM5, LGA1700/1851) | USB HID (`0B05:18F3`, `1939`, `19AF`, `1872`, `1867`, `193B`, `19B6`, `1A52`, `1A53`, `1AA6`, `1B11`, `1B7C`, `1B8F`, `1B9A`…) | Static color, Night blackout, GPU temp gauge & hive status |
+| **MSI Mystic Light Motherboards** | MSI AM4 / AM5 / Intel boards (B550, B650, X670, B850, X870, Z690/Z790/Z890) | USB HID (`1462:*`, `0DB0:*`) | Onboard, JRGB, JRAINBOW & JCORSAIR zones: static color, Night blackout, GPU temp gauge & hive status (zero EEPROM wear) |
+| **ASRock Polychrome Motherboards** | Steel Legend, Taichi, Pro RS, Phantom Gaming | USB HID (`26CE:01A2`) | 8 onboard & ARGB zones: static color, Night blackout, GPU temp gauge & hive status |
+| **NVIDIA GPU I²C RGB** | **Gigabyte / AORUS RTX 50-Series** (`5090 / 5080 / 5070 Ti / 5070 / 5060 Ti / 5060 / 5050`), **RTX 20/30/40**, **ASUS ROG/TUF Aura**, **MSI Mystic Light** | NVIDIA I²C (`0x75`, `0x62–0x72`, `0x29`/`0x49`/`0x67`, `0x68`) | Static color, 1-click Night blackout, live GPU temp gauge & effects (PCI subsystem-verified) |
 | **AMD Wraith Prism CPU Cooler** | Cooler Master / AMD Wraith Prism (via internal USB header cable) | USB HID (`2516:0051`) | Per-LED control of the 15-LED ring, fan blade LEDs, and AMD logo |
-| **ASUS Aura Sync Motherboards & Hubs** | ASUS ROG / TUF / Prime USB Aura & addressable controllers | USB HID (`0B05:18F3`, `1939`, `19AF`, `1872`, `1867`) | Static color, Night blackout, GPU temp gauge & hive status |
-| **XPG Cooler Display** | XPG MAESTRO PLUS 62DA 3-zone 7-segment display | USB HID (`125F:7601`) | Auto GPU/CPU, CPU, GPU, Hybrid, 5 s Cycle, Custom 3-zone, °C/°F, Night Mode (hybrid native `usbfs` + [`xpg-maestro-62da-linux`](https://github.com/ESSAIM-OS/xpg-maestro-62da-linux)) |
-| **AIO Coolers, USB Hubs & PSUs** | NZXT Kraken X/Z/Elite, Corsair iCUE Commander/Hydro/HX-RMi, Aquacomputer D5 Next/Quadro/Octo, ASUS ROG Ryujin/Ryuo, MSI CoreLiquid, Lian Li Galahad II/Uni Fan | USB HID / Bulk ([`ESSAIM-OS/liquidctl`](https://github.com/ESSAIM-OS/liquidctl)) | Liquid temp, pump/fan RPM, PSU W, pump safety floor `>=40%`, `100%` emergency at `48 °C` liquid, RGB sync, 0 Python processes if no AIO attached |
 | **Generic Linux Kernel LEDs** | Any RGB / multicolor LED exposed by the Linux kernel (`*rgb*`, `*multicolor*`, `*aura*`, `*aorus*`, or `multi_intensity`) | `/sys/class/leds` | RGB color / brightness control & Night blackout |
 
-* **Motherboard PWM case fans (`/sys/class/hwmon`)**: auto-loads `nct6775` (Nuvoton), `it87` (ITE `it8628`/`it8686`), `gigabyte-wmi`, `asus-wmi-sensors`, `asus-ec-sensors`, and `dell-smm-hwmon` — supports BIOS Auto, Fixed % while mining, and **GPU-temp target** mode.
+* **Motherboard & USB PWM case fans (`/sys/class/hwmon`)**: auto-loads `nct6775` (Nuvoton), **`nct6683` (MSI AM4/AM5/Intel)**, `it87` (ITE `it8628`/`it8686`), `f71882fg`, `w83627ehf`, `gigabyte-wmi`, `asus-wmi-sensors`, `asus-ec-sensors`, `dell-smm-hwmon`, `corsair-cpro`, `nzxt-kraken2/smart2`, `aquacomputer_d5next`, and `gigabyte_waterforce` — supports BIOS Auto, Fixed % while mining, and **GPU-temp target** mode.
 * **22 built-in lighting modes**: Stock, 1-click Night Blackout, Static Color, GPU Temp Gauge (green/gold/red), Hive Status, EDF Tempo Indicator, plus 16 smooth animations (Swarm Pulse, Cyber Bee, Plasma Reactor, Aurora Ice, Magma Forge, Heartbeat, Caterpillar, K2000 Scanner, Meteor Chase, Dual Vortex, Police Strobe, Lightning Storm, Beacon Flash, Starlight Twinkle, Matrix Rain, Party Disco).
 * Want another RGB controller added? [Open an issue](../../issues/new/choose) with your `lsusb` and `i2cdetect -l` output.
 
 ### Checksums & Manifests
 
-* [`releases/2.0.55/SHA256SUMS`](releases/2.0.55/SHA256SUMS) — Checksums for release `2.0.55`
-* [`releases/2.0.55/SHA256SUMS.sig`](releases/2.0.55/SHA256SUMS.sig) — Detached Ed25519 signature for `2.0.55`
-* [`releases/2.0.55/VERSIONS.txt`](releases/2.0.55/VERSIONS.txt) — Component versions bundled in `2.0.55`
+* [`releases/2.0.56/SHA256SUMS`](releases/2.0.56/SHA256SUMS) — Checksums for release `2.0.56`
+* [`releases/2.0.56/SHA256SUMS.sig`](releases/2.0.56/SHA256SUMS.sig) — Detached Ed25519 signature for `2.0.56`
+* [`releases/2.0.56/VERSIONS.txt`](releases/2.0.56/VERSIONS.txt) — Component versions bundled in `2.0.56`
 * Full release history and verification instructions are published on [**essaimos.com/en/releases**](https://essaimos.com/en/releases).
 
 ```bash
