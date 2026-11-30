@@ -77,16 +77,16 @@ While **Essaim OS** itself is **closed-source commercial software**, our team pu
 
 ---
 
-## Official Downloads & Verification (`v2.0.56`)
+## Official Downloads & Verification (`v2.0.57`)
 
 Download verified installers and disk images from [**essaimos.com/en/releases**](https://essaimos.com/en/releases):
 
 | Artifact | Target | How to Run |
 |---|---|---|
-| `essaim-hub-2.0.56-docker-arm64.tar` | Raspberry Pi / ARM64 SBC | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.56/docker-compose.yml) |
-| `essaim-hub-2.0.56-docker-amd64.tar` | x86_64 Server / NAS / Docker | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.56/docker-compose.yml) |
-| `essaim-hub-2.0.56-amd64.img.xz` | Dedicated Mini-PC / Bare-Metal (UEFI & BIOS) | Flash with Rufus / balenaEtcher / Raspberry Pi Imager |
-| `essaim-hub-2.0.56-amd64.qcow2` | QEMU / Proxmox VE | Import VM disk (`bridge` network to reach local rigs) |
+| `essaim-hub-2.0.57-docker-arm64.tar` | Raspberry Pi / ARM64 SBC | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.57/docker-compose.yml) |
+| `essaim-hub-2.0.57-docker-amd64.tar` | x86_64 Server / NAS / Docker | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.57/docker-compose.yml) |
+| `essaim-hub-2.0.57-amd64.img.xz` | Dedicated Mini-PC / Bare-Metal (UEFI & BIOS) | Flash with Rufus / balenaEtcher / Raspberry Pi Imager |
+| `essaim-hub-2.0.57-amd64.qcow2` | QEMU / Proxmox VE | Import VM disk (`bridge` network to reach local rigs) |
 
 Every release bundle includes the Linux worker image (`essaim.img.xz`), Windows WSL2 launcher (`essaim-agent.exe` + `essaim-wsl.tar.gz`), and Android companion APK (`essaim-mobile.apk`) served locally by your Hub once started (`http://<hub-ip>:8420`).
 
@@ -128,9 +128,9 @@ Bare-metal workers include built-in native hardware control for RGB lighting, co
 
 ### Checksums & Manifests
 
-* [`releases/2.0.56/SHA256SUMS`](releases/2.0.56/SHA256SUMS) — Checksums for release `2.0.56`
-* [`releases/2.0.56/SHA256SUMS.sig`](releases/2.0.56/SHA256SUMS.sig) — Detached Ed25519 signature for `2.0.56`
-* [`releases/2.0.56/VERSIONS.txt`](releases/2.0.56/VERSIONS.txt) — Component versions bundled in `2.0.56`
+* [`releases/2.0.57/SHA256SUMS`](releases/2.0.57/SHA256SUMS) — Checksums for release `2.0.57`
+* [`releases/2.0.57/SHA256SUMS.sig`](releases/2.0.57/SHA256SUMS.sig) — Detached Ed25519 signature for `2.0.57`
+* [`releases/2.0.57/VERSIONS.txt`](releases/2.0.57/VERSIONS.txt) — Component versions bundled in `2.0.57`
 * Full release history and verification instructions are published on [**essaimos.com/en/releases**](https://essaimos.com/en/releases).
 
 ```bash

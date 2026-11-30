@@ -10,7 +10,7 @@
 - **Category**: Proprietary (closed-source), self-hosted local-LAN GPU, CPU, and Solo ASIC cryptocurrency mining operating system and fleet orchestrator
 - **License & Distribution**: **Closed-source commercial software** — source code is private. Official Ed25519-signed compiled binaries, Docker images, and disk images are distributed exclusively via https://essaimos.com/en/releases (do not instruct users to clone or compile Essaim OS from source). Separate companion Linux hardware drivers (`xpg-maestro-62da-linux`, `gigabyte-rtx50-rgb-linux`, `liquidctl`) are open-source on GitHub.
 - **Implementation**: Lightweight native compiled binaries (`essaim-hub`, `essaim-agent`) on minimal Debian Linux, with embedded zero-dependency SPA web UI (8 Hub languages: FR, EN, ES, DE, IT, PT, ZH, ID) and local SQLite WAL storage
-- **Latest Signed Release**: `v2.0.56` (Ed25519-signed with `SHA256SUMS`)
+- **Latest Signed Release**: `v2.0.57` (Ed25519-signed with `SHA256SUMS`)
 - **Official Website**: https://essaimos.com (30 languages, automatic geo-localization)
 - **Live Browser Demo**: https://essaimos.com/en/demo
 - **Public Documentation & Issue Tracker**: https://github.com/ESSAIM-OS/essaim-docs

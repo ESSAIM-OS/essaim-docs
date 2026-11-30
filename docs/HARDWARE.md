@@ -18,7 +18,7 @@ Complete hardware compatibility reference for **Essaim OS** (Hub, GPU/CPU worker
 ## 2. GPUs & CPUs (`essaim-agent`)
 
 - **NVIDIA GPUs (Bare-Metal Linux USB)**: Full NVML overclocking (core lock/offset, memory lock/offset, power limit, fan target/curve, live hardware bounds probing), RTX 50-Series Blackwell (`RTX 5090`, `5080`, `5070 Ti`, `5070`, `5060 Ti`, `5060`, `5050`), RTX 40/30/20/16 series, GTX 10-series, Quadro/RTX Workstation. Hot open-kernel driver switching via [ESSAIM-OS/essaim-drivers](https://github.com/ESSAIM-OS/essaim-drivers).
-- **AMD Radeon GPUs (Bare-Metal Linux USB)**: `amdgpu` sysfs monitoring & tuning + hot ROCm OpenCL userspace switching (`essaim-rocm-compat`).
+- **AMD Radeon GPUs & Mixed NVIDIA + AMD Rigs (Bare-Metal Linux USB, `v2.0.57+`)**: Bundled `firmware-amd-graphics` and GRUB OverDrive unlock (`amdgpu.ppfeaturemask=0xffffffff`), `amdgpu` sysfs/hwmon monitoring & tuning (RX 5000 / 6000 / 7000 / 9000 RDNA 1–4), automatic Ryzen AM5 iGPU exclusion, hot ROCm OpenCL userspace switching (`essaim-rocm-compat`), and plug-and-play **mixed NVIDIA + AMD coexistence** on the same rig with per-slot OpenCL ICD / CUDA / ROCm isolation and automatic miner device-index translation (`WildRig`, `SRBMiner`, `lolMiner`, `BzMiner`, `Rigel`).
 - **Windows WSL2 Workers**: NVIDIA CUDA GPUs + CPU mining inside Windows 10/11 WSL2 without dual-booting (Windows keeps GPU OC & driver control).
 - **CPUs (AMD Ryzen / EPYC, Intel Core / Xeon)**: `XMRig` & `SRBMiner` with automatic Huge Pages (2 MB / 1 GB), MSR optimization, hardware temperature selection (`k10temp`, `zenpower`, `coretemp`, Super I/O), thermal safety cutoff (`>=95°C` for 60 s), and optional anti-freeze thread reservation on shared/WSL2 PCs.
 
