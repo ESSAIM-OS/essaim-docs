@@ -83,3 +83,36 @@ No. The Android app embeds **Tailscale (`tsnet`)** directly inside the app (no s
 
 ### What are the default SSH credentials for Hub disk images and bare-metal rigs?
 Username `essaimos` (with `sudo`), default password `essaimos-pass` (forced change on first login). Direct `root` SSH is disabled and SSH is restricted to the local LAN.
+
+---
+
+## Troubleshooting: Boot, USB & Multi-GPU Stability
+
+### My rig freezes at boot on `xhci_hcd 0000:xx:00.0: can't setup: -19` / `init fail, -19`
+This error comes from a **USB 3.x host controller (`xhci_hcd`)** returning `-ENODEV` (`-19`) during PCIe resource allocation (commonly seen on AM5 B650/B850 motherboards when populating multiple GPU slots). If your Essaim OS USB boot stick is plugged into a port driven by that controller, Linux loses access to the root filesystem (`LABEL=ESSAIMROOT`) and boot stalls.
+- **Immediate fix**: Move the Essaim OS USB stick to a **black USB 2.0 port** or a **CPU-direct rear USB port** (top I/O cluster), away from chipset USB 3.2 ports.
+- **BIOS settings**: Set `XHCI Hand-off = Enabled`, `Above 4G Decoding = Enabled`, `Re-Size BAR Support = Disabled`, `IOMMU = Disabled`, and `PCIe ASPM = Disabled`.
+- **Inspect hidden boot logs**: At the GRUB menu, press `e`, remove `quiet` from the `linux` line, and press `F10` to see every kernel message live.
+
+### One of my GPUs disappeared after boot or during mining (`Xid 79` / `Xid 154` / `Xid 13`)
+When a GPU vanishes from the Hub (or a miner drops to `0 H/s`), check the Xid counters on the rig card:
+- **`Xid 79` (*GPU has fallen off the bus*) + `Xid 154` (*Node Reset Required*)**: A GPU lost PCIe communication or power. A soft software reboot often **will not** bring it back — perform a **full cold power cycle** (shut down and cut AC power for 15–30 seconds, or run a Shelly Hardware Hard Reboot).
+- **`Xid 13` / `Xid 43` (*Graphics Engine Exception* / *GPU stopped processing*)**: Unstable overclock (very common on mixed GPU models in the same rig — e.g. applying an RTX 5060's `+500 MHz` core offset to an RTX 5050). Reset OC to stock or set separate per-card OC profiles / run Auto-Tune per card.
+- **Multi-GPU BIOS checklist (especially AM5 Gigabyte B650 / B850)**:
+  - `Above 4G Decoding = Enabled` (mandatory for multi-GPU / 16 GB+ VRAM cards)
+  - `Re-Size BAR Support = Disabled` (prevents 64-bit MMIO exhaustion in multi-GPU rigs)
+  - Force **secondary / chipset PCIe slots to `Gen2`** (for `x1` slots or risers) or `Gen3` (dedicated `x4` slots), keeping primary `PCIEX16` on `Auto` (or `Gen4` on a riser)
+  - `PCIe ASPM = Disabled`, `IOMMU = Disabled`, `AC BACK = Always On`
+  - Double-check riser USB cables and dedicated PCIe power lines. See the detailed board-by-board table in [HARDWARE.md — Multi-GPU BIOS Stability Guide](HARDWARE.md#6-multi-gpu-bios-stability-guide-am5--nvidia-rtx-50-series-blackwell).
+- **Adding an AMD GPU**: Bare-metal USB images **`v2.0.57+`** include `firmware-amd-graphics` and `amdgpu.ppfeaturemask=0xffffffff` out of the box (older USB sticks `< v2.0.57` must be reflashed to detect modern Radeon cards). Then install **ROCm** in 1 click from `Settings → Drivers` in Essaim Hub.
+
+### Can NVIDIA and AMD GPUs coexist on the same rig?
+Yes, starting with **`v2.0.57`** on Bare-Metal Linux USB rigs (not supported on Windows WSL2, where `/sys/class/drm` does not expose AMD GPUs):
+- Essaim OS bundles `firmware-amd-graphics`, unlocks AMD OverDrive in GRUB (`amdgpu.ppfeaturemask=0xffffffff`), automatically filters out Ryzen AM5 integrated iGPUs, and isolates OpenCL ICD / CUDA / ROCm per miner slot while translating GPU indexes automatically for `WildRig`, `SRBMiner`, `lolMiner`, `BzMiner`, and `Rigel`.
+- **Recommended setup**: Install **ROCm** from `Settings → Drivers`, then create **2 workloads** in your profile (Slot 1 assigned to your NVIDIA GPUs, Slot 2 assigned to your AMD GPUs) for accurate per-card hashrates, OC, and Auto-Tune.
+
+### My rig refuses to boot the Essaim OS USB stick after a BIOS update
+Motherboard BIOS updates (for example Gigabyte AM5 `F37+`) often reset settings to defaults and re-enable **Secure Boot**. Enter UEFI BIOS, set `Secure Boot = Disabled`, re-apply `Above 4G Decoding = Enabled` / `Re-Size BAR = Disabled` / `AC BACK = Always On`, and reboot.
+
+### Why did a remote reboot hang after a GPU crashed (`Xid 79`)?
+When a GPU drops completely off the PCIe bus (`Xid 79`), the Linux kernel can wait indefinitely while unloading the driver during shutdown. Bare-metal images **`v2.0.56+`** configure a **45-second systemd shutdown/reboot watchdog** (`ShutdownWatchdogSec=45s` / `RebootWatchdogSec=45s`), and pairing the rig with a local **Shelly smart plug** lets you trigger an autonomous hardware Hard Reboot (`toggle_after=10`) when a cold AC power cycle is required.
