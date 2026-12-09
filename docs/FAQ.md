@@ -33,9 +33,16 @@ Yes. Essaim OS includes a dedicated **Windows WSL2 launcher** (`essaim-agent.exe
 Yes. Bare-metal Linux workers include:
 - **PEARL (PRL / PearlHash) FP8 (PIP-3) readiness** on native NVIDIA Blackwell FP8 Tensor Cores (dual RTX 5080 ~400 MH/s / 200 MH/s per GPU), with 1-click HiveOS / PoWSniper JSON & `.sh`/`.bat` import in the Code Window and rapid miner switching.
 - **Live NVML hardware OC limit probing** (clocks, offsets, and power limits work immediately on new Blackwell cards without requiring a pre-hardcoded table or prior autotune).
-- **Per-model Batch OC, chained per-GPU Auto-Tune** (`balanced`, `eco`, `max`), 48h per-device GPU/CPU history charts, and 10-minute supervised overclock trials with per-GPU `PCI_BUS_ID` Xid fault isolation.
+- **Per-model Batch OC, algorithm-adaptive Auto-Tune v2.1** (`balanced`, `eco`, `max`), 48h per-device GPU/CPU history charts, and 10-minute supervised overclock trials with per-GPU `PCI_BUS_ID` Xid fault isolation.
 - **Hot NVIDIA open-kernel driver switching** via [ESSAIM-OS/essaim-drivers](https://github.com/ESSAIM-OS/essaim-drivers) with automatic rollback.
 - **Native Gigabyte / AORUS RTX 50-Series RGB control** over NVIDIA I²C `0x75` (also released standalone at [ESSAIM-OS/gigabyte-rtx50-rgb-linux](https://github.com/ESSAIM-OS/gigabyte-rtx50-rgb-linux)).
+
+### How does algorithm-adaptive Auto-Tune v2.1 work?
+Starting with **`v2.0.58`**, chained per-GPU Auto-Tune automatically classifies the active mining algorithm and adapts its sweep strategy accordingly:
+- **`CoreBound` algorithms** (`pearlhash`, `alephium`, `radiant`, `sha3x`, `pyrinhash`, `blake3`, etc.): automatically pre-locks NVIDIA VRAM to **`810 MHz`** live *before* the sweep so power and thermal readings match production, then saves `mem_clock: 810` in the resulting OC profile.
+- **`MemoryBound` DAG algorithms** (`kawpow`, `firopow`, `autolykos2`, `etchash`, `ethash`, `fishhash`, `karlsenhashv2`, `octopus`, etc.): never locks memory low; sweeps `+mem_offset` carefully while continuously monitoring VRAM temperature.
+- **`Hybrid` / custom algorithms** (`nexapow`, `flux`, `xelishashv3`, etc.): leaves memory untouched and optimizes core lock + core offset only.
+- **Stable convergence**: adaptive moving-average convergence waits for slow-averaging miners (such as `WildRig`) to stabilize after large clock jumps, paired with an anti-false-plateau guard requiring **2 consecutive non-gaining steps** before stopping.
 
 ### Does Essaim OS support Bitaxe, NerdQAxe, NerdMiner, and Avalon Nano 3?
 Yes. Essaim Hub polls Solo and CGMiner ASICs directly over your local LAN:
@@ -52,9 +59,16 @@ Essaim Hub supports **9 currencies** and:
 - Fixed kWh rate
 - Simple Off-Peak / Peak (HC/HP)
 - Global 2-tier and 3-tier Time-of-Use (TOU) presets (France, Spain `2.0TD`, UK Economy 7 / Octopus Go, US, Canada, Australia, Switzerland)
-- **EDF Tempo** (France Blue / White / Red days) with automatic Red-Day shutdown and Wake-on-LAN or Shelly wake-up
+- **EDF Tempo** (France Blue / White / Red days) with automatic Red-Day stop/shutdown, verified Wake-on-LAN or Shelly wake-up, and optional per-rig **`Force power off (no WoL)`** (`v2.0.59+`) for Wi-Fi / non-WoL Linux rigs
 - Live Spot APIs: **Octopus Agile** (UK), **REE PVPC** (Spain), **aWATTar** (DE/AT), and **Tibber**
 - Configurable price-cap auto-pause and automatic resume when rates drop.
+
+### Can Tariff Guard / Red Days shut down a Linux rig without Wake-on-LAN (e.g. Wi-Fi)?
+Yes, starting with **`v2.0.59`**, *Red Days & Tariff Guard* adds a per-rig **`Force power off (no WoL)`** (`poweroff_force`) option for Linux rigs on Wi-Fi, non-WoL NICs, or untested BIOS WoL:
+- Runs a **pure software shutdown** (`/v1/poweroff` with `require_wake: false`) — it **never uses or switches Shelly smart plugs** (neither on shutdown nor on resume).
+- Still schedules the motherboard **RTC wake alarm** (`/sys/class/rtc/rtc0/wakealarm`) whenever supported by hardware.
+- Still protects active overclock trials (the agent refuses shutdown with HTTP `409` while an OC `trial` is running).
+- The default **`Power off machine`** action preserves mandatory verified WoL so unattended rigs are never powered off without a verified wake path.
 
 ### How do Shelly smart plugs and energy meters work in Essaim OS?
 Essaim Hub talks **100% locally over LAN HTTP** (no Shelly Cloud) to **Gen1** (`Plug S`, `1PM`, `2.5`, `EM`, `3EM`) and **Gen2/Gen3/Gen4** (`Plus Plug S`, `Plug S Gen3`, `Plug M Gen3`, `Plus 1PM/2PM`, `Pro 1PM/2PM/4PM`, `Pro EM`, `Pro 3EM`, `PM Mini`) with Basic and SHA-256 Digest auth:
@@ -92,7 +106,15 @@ Username `essaimos` (with `sudo`), default password `essaimos-pass` (forced chan
 This error comes from a **USB 3.x host controller (`xhci_hcd`)** returning `-ENODEV` (`-19`) during PCIe resource allocation (commonly seen on AM5 B650/B850 motherboards when populating multiple GPU slots). If your Essaim OS USB boot stick is plugged into a port driven by that controller, Linux loses access to the root filesystem (`LABEL=ESSAIMROOT`) and boot stalls.
 - **Immediate fix**: Move the Essaim OS USB stick to a **black USB 2.0 port** or a **CPU-direct rear USB port** (top I/O cluster), away from chipset USB 3.2 ports.
 - **BIOS settings**: Set `XHCI Hand-off = Enabled`, `Above 4G Decoding = Enabled`, `Re-Size BAR Support = Disabled`, `IOMMU = Disabled`, and `PCIe ASPM = Disabled`.
-- **Inspect hidden boot logs**: At the GRUB menu, press `e`, remove `quiet` from the `linux` line, and press `F10` to see every kernel message live.
+- **Inspect hidden boot logs**: On USB images **`v2.0.58+`**, select **Verbose Boot Mode** directly from the GRUB menu (or on older sticks, press `e`, remove `quiet` from the `linux` line, and press `F10` to see every kernel message live).
+
+### How do I test RAM or recover an unstable multi-GPU rig directly from the USB stick?
+Bare-metal USB images **`v2.0.58+`** bundle built-in hardware diagnostics and recovery modes directly in the GRUB boot menu (no second USB stick needed):
+- **Memtest86+ 7.20**: UEFI memory testing directly at boot.
+- **Diagnostic Mode (`essaim.diag=1`)**: runs `essaim-diag` automatically on console and SSH (PCIe topology, NVIDIA/AMD GPUs, USB controllers/xHCI, NVMe SMART, sensors, network, and memory) without starting miners.
+- **Safe Rescue Mode (`essaim.safe=1`)**: boots cleanly to SSH without loading NVIDIA/AMD GPU drivers or starting miners — ideal for recovering an unstable multi-GPU rig.
+- **Verbose Boot Mode**: full kernel and `systemd` console logs.
+- **`v2.0.58+` GPU boot hardening** also adds a transient early-boot NVML retry cache, `nvidia-modprobe` before sandbox launch, PCIe ASPM disabled, and deferred mining during active driver switches.
 
 ### One of my GPUs disappeared after boot or during mining (`Xid 79` / `Xid 154` / `Xid 13`)
 When a GPU vanishes from the Hub (or a miner drops to `0 H/s`), check the Xid counters on the rig card:

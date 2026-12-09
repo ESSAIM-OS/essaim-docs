@@ -17,8 +17,9 @@ Complete hardware compatibility reference for **Essaim OS** (Hub, GPU/CPU worker
 
 ## 2. GPUs & CPUs (`essaim-agent`)
 
-- **NVIDIA GPUs (Bare-Metal Linux USB)**: Full NVML overclocking (core lock/offset, memory lock/offset, power limit, fan target/curve, live hardware bounds probing), RTX 50-Series Blackwell (`RTX 5090`, `5080`, `5070 Ti`, `5070`, `5060 Ti`, `5060`, `5050`), RTX 40/30/20/16 series, GTX 10-series, Quadro/RTX Workstation. Hot open-kernel driver switching via [ESSAIM-OS/essaim-drivers](https://github.com/ESSAIM-OS/essaim-drivers).
+- **NVIDIA GPUs (Bare-Metal Linux USB)**: Full NVML overclocking (core lock/offset, memory lock/offset, power limit, fan target/curve, live hardware bounds probing), algorithm-adaptive **Auto-Tune v2.1** (`CoreBound` auto-`810 MHz` VRAM lock, `MemoryBound` DAG `+mem_offset` sweep, `Hybrid` core tuning), RTX 50-Series Blackwell (`RTX 5090`, `5080`, `5070 Ti`, `5070`, `5060 Ti`, `5060`, `5050`), RTX 40/30/20/16 series, GTX 10-series, Quadro/RTX Workstation. Hot open-kernel driver switching via [ESSAIM-OS/essaim-drivers](https://github.com/ESSAIM-OS/essaim-drivers).
 - **AMD Radeon GPUs & Mixed NVIDIA + AMD Rigs (Bare-Metal Linux USB, `v2.0.57+`)**: Bundled `firmware-amd-graphics` and GRUB OverDrive unlock (`amdgpu.ppfeaturemask=0xffffffff`), `amdgpu` sysfs/hwmon monitoring & tuning (RX 5000 / 6000 / 7000 / 9000 RDNA 1–4), automatic Ryzen AM5 iGPU exclusion, hot ROCm OpenCL userspace switching (`essaim-rocm-compat`), and plug-and-play **mixed NVIDIA + AMD coexistence** on the same rig with per-slot OpenCL ICD / CUDA / ROCm isolation and automatic miner device-index translation (`WildRig`, `SRBMiner`, `lolMiner`, `BzMiner`, `Rigel`).
+- **GPU Boot Hardening (`v2.0.58+`)**: Transient early-boot NVML retry cache, `nvidia-modprobe` before custom-miner sandbox launch, PCIe ASPM disabled, and deferred mining during active GPU driver switches.
 - **Windows WSL2 Workers**: NVIDIA CUDA GPUs + CPU mining inside Windows 10/11 WSL2 without dual-booting (Windows keeps GPU OC & driver control).
 - **CPUs (AMD Ryzen / EPYC, Intel Core / Xeon)**: `XMRig` & `SRBMiner` with automatic Huge Pages (2 MB / 1 GB), MSR optimization, hardware temperature selection (`k10temp`, `zenpower`, `coretemp`, Super I/O), thermal safety cutoff (`>=95°C` for 60 s), and optional anti-freeze thread reservation on shared/WSL2 PCs.
 
@@ -74,4 +75,17 @@ If a secondary GPU on a chipset slot or PCIe riser triggers `Xid 79 (GPU has fal
 
 > **USB Boot Tip (AM5 `xhci_hcd ... init fail, -19`)**: If boot stalls on `xhci_hcd 0000:xx:00.0: can't setup: -19` (`-ENODEV`) after adding GPUs, move the Essaim OS USB stick to a **black USB 2.0** or **CPU-direct top rear USB port**, enable `XHCI Hand-off`, and disable `IOMMU` + `PCIe ASPM`. After an `Xid 79` / `Xid 154` bus drop, perform a **full cold AC power cycle** (15–30 s off) so the missing GPU re-enumerates cleanly.
 >
-> **Built-in OS Safety (`v2.0.56+`)**: Bare-metal worker images configure a 45-second systemd shutdown/reboot watchdog (`ShutdownWatchdogSec=45s`) so a GPU that drops off PCIe (`Xid 79`) can never hang a remote reboot indefinitely.
+> **Built-in OS Safety (`v2.0.56+` / `v2.0.58+`)**: Bare-metal worker images configure a 45-second systemd shutdown/reboot watchdog (`ShutdownWatchdogSec=45s`) so a GPU that drops off PCIe (`Xid 79`) can never hang a remote reboot indefinitely, plus `v2.0.58+` GPU boot hardening (transient early-boot NVML retry cache, `nvidia-modprobe` before sandbox, PCIe ASPM disabled, and deferred mining during active driver switches).
+
+---
+
+## 7. Built-in USB Hardware Diagnostics & Rescue Modes (`v2.0.58+`)
+
+Bare-metal Linux USB images (`essaim.img.xz`, `v2.0.58+`) include hardware diagnostic and recovery entries directly in the GRUB boot menu — zero extra USB stick required:
+
+| GRUB Boot Entry | Kernel Parameter / Tool | What It Does |
+|---|---|---|
+| **Memtest86+ 7.20** | UEFI memory tester | Tests system RAM directly at boot before Linux loads (no second USB stick needed). |
+| **Diagnostic Mode** | `essaim.diag=1` (`essaim-diag`) | Runs `essaim-diag` automatically on console and SSH — inspects PCIe topology, NVIDIA/AMD GPUs, USB controllers/xHCI, NVMe SMART, hardware sensors, network, and memory without starting miners. |
+| **Safe Rescue Mode** | `essaim.safe=1` | Boots cleanly to SSH without loading NVIDIA/AMD GPU drivers or starting miners — ideal for recovering an unstable multi-GPU rig. |
+| **Verbose Boot Mode** | Full console logs | Displays complete kernel and `systemd` boot output directly on screen to troubleshoot PCIe/USB initialization issues. |

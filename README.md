@@ -36,9 +36,9 @@
 ## Why Essaim OS?
 
 * **100% Local Fleet Control (Native Compiled, 8 Hub UI Languages)** — Run the Hub (`~20–30 MB` RAM) on a **Raspberry Pi**, **Docker**, a dedicated **x86 bare-metal USB/SSD** (`img.xz`), or a **Proxmox / QEMU VM** (`qcow2`), with Hub UI in **FR, EN, ES, DE, IT, PT, ZH, ID**. Zero cloud dependency: your farm keeps mining and stays manageable if the internet goes down.
-* **Plug-and-Play Workers + Free Solo ASICs** — Boot rigs from a **Linux USB stick** (`essaim.img.xz`), run inside **Windows WSL2** (`essaim-agent.exe` + `essaim-wsl.tar.gz`) without wiping Windows, and monitor/tune **Bitaxe, NerdQAxe, NerdMiner & Avalon Nano 3** Solo ASICs directly on your LAN (**free and excluded from worker quota**).
-* **PEARL FP8 (PIP-3), Multi-GPU Batch OC, Auto-Tune & Sandboxing** — Live NVML/AMD hardware OC probing (including **NVIDIA RTX 5090 / 5080 / 5070 Ti / 5060 Blackwell**, dual RTX 5080 ~400 MH/s / 200 MH/s/GPU on PEARL FP8), Multi-GPU/Multi-CPU 48h per-device history charts, per-model Batch OC, 10-minute supervised overclock trials with per-`PCI_BUS_ID` rollback, chained GPU Auto-Tune, hot NVIDIA/ROCm driver switching, and Linux namespace + `nftables` sandboxing for custom miners.
-* **Global Electricity Tariffs (9 Currencies) & Shared Local Shelly Smart Plugs** — Fixed kWh, 2/3-tier TOU presets (**France EDF Tempo** Blue/White/Red & HC/HP, Spain 2.0TD, UK Economy 7 & Octopus Go, US/CA/AU/CH), live Spot APIs (`Octopus Agile`, `REE PVPC`, `aWATTar DE/AT`, `Tibber`), plus **local-LAN Shelly Gen1–Gen4 smart plugs & meters** (`Plug S`, `Plug M Gen3`, `Plus 1PM`, `Pro 4PM`, `Pro 3EM`) with **multi-worker sharing (N:M)** (proportional wall-power split with zero double-counting, synchronized Graceful Off across all linked workers, deduplicated Telegram alerts, and hardware Hard Reboot `toggle_after=10`).
+* **Plug-and-Play Workers, Built-in Boot Diagnostics & Free Solo ASICs** — Boot rigs from a **Linux USB stick** (`essaim.img.xz`) with built-in GRUB hardware diagnostics (**Memtest86+ 7.20** UEFI RAM test, **Diagnostic Mode** `essaim-diag`, **Safe Rescue Mode** without GPU drivers, and **Verbose Boot**), run inside **Windows WSL2** (`essaim-agent.exe` + `essaim-wsl.tar.gz`) without wiping Windows, and monitor/tune **Bitaxe, NerdQAxe, NerdMiner & Avalon Nano 3** Solo ASICs directly on your LAN (**free and excluded from worker quota**).
+* **PEARL FP8 (PIP-3), Multi-GPU Batch OC, Auto-Tune v2.1 & Sandboxing** — Live NVML/AMD hardware OC probing (including **NVIDIA RTX 5090 / 5080 / 5070 Ti / 5060 Blackwell**, dual RTX 5080 ~400 MH/s / 200 MH/s/GPU on PEARL FP8), Multi-GPU/Multi-CPU 48h per-device history charts, per-model Batch OC, 10-minute supervised overclock trials with per-`PCI_BUS_ID` rollback, **algorithm-adaptive GPU Auto-Tune v2.1** (`CoreBound` auto-`810 MHz` VRAM lock, `MemoryBound` DAG `+mem_offset` sweep, `Hybrid` core tuning, adaptive moving-average convergence & anti-false-plateau guard), GPU boot hardening, hot NVIDIA/ROCm driver switching, and Linux namespace + `nftables` sandboxing for custom miners.
+* **Global Electricity Tariffs (9 Currencies) & Shared Local Shelly Smart Plugs** — Fixed kWh, 2/3-tier TOU presets (**France EDF Tempo** Blue/White/Red & HC/HP, Spain 2.0TD, UK Economy 7 & Octopus Go, US/CA/AU/CH), live Spot APIs (`Octopus Agile`, `REE PVPC`, `aWATTar DE/AT`, `Tibber`), per-rig Tariff Guard **`Force power off (no WoL)`** software shutdown with RTC wake alarm for Wi-Fi / non-WoL Linux rigs (never touches Shelly plugs), plus **local-LAN Shelly Gen1–Gen4 smart plugs & meters** (`Plug S`, `Plug M Gen3`, `Plus 1PM`, `Pro 4PM`, `Pro 3EM`) with **multi-worker sharing (N:M)** (proportional wall-power split with zero double-counting, synchronized Graceful Off across all linked workers, deduplicated Telegram alerts, and hardware Hard Reboot `toggle_after=10`).
 * **Native Linux RGB, Cooler Displays & AIO Control (Zero OpenRGB)** — Built-in native drivers for Gigabyte/AORUS **RTX 50 Blackwell (`I²C 0x75`)** and ITE `IT5711` motherboards, AMD Wraith Prism, ASUS Aura, PWM case fans, **XPG MAESTRO PLUS 62DA (`125f:7601`)** cooler displays, and Linux-optimized **`liquidctl`** AIO watercoolers.
 * **Mobile App & Private Telegram Bot (0 Open Ports)** — Monitor and control your fleet from Wi-Fi or 4G/5G via the Android app with embedded **Tailscale (`tsnet`)** or private outbound-only Telegram bot alerts (GPU/CPU temps, Xids, Solo blocks, Shelly overtemp/overpower).
 * **Simple, Outage-Resilient Pricing** — **1st GPU/CPU worker FREE forever** (no account required) + **free micro Solo ASICs**, then **$1 / month per additional active rig** (billed per active Worker-Day, 3× cheaper than HiveOS), backed by offline-resilient **Ed25519** tokens ([essaimos.com/en/tarifs](https://essaimos.com/en/tarifs)).
@@ -77,16 +77,16 @@ While **Essaim OS** itself is **closed-source commercial software**, our team pu
 
 ---
 
-## Official Downloads & Verification (`v2.0.57`)
+## Official Downloads & Verification (`v2.0.59`)
 
 Download verified installers and disk images from [**essaimos.com/en/releases**](https://essaimos.com/en/releases):
 
 | Artifact | Target | How to Run |
 |---|---|---|
-| `essaim-hub-2.0.57-docker-arm64.tar` | Raspberry Pi / ARM64 SBC | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.57/docker-compose.yml) |
-| `essaim-hub-2.0.57-docker-amd64.tar` | x86_64 Server / NAS / Docker | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.57/docker-compose.yml) |
-| `essaim-hub-2.0.57-amd64.img.xz` | Dedicated Mini-PC / Bare-Metal (UEFI & BIOS) | Flash with Rufus / balenaEtcher / Raspberry Pi Imager |
-| `essaim-hub-2.0.57-amd64.qcow2` | QEMU / Proxmox VE | Import VM disk (`bridge` network to reach local rigs) |
+| `essaim-hub-2.0.59-docker-arm64.tar` | Raspberry Pi / ARM64 SBC | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.59/docker-compose.yml) |
+| `essaim-hub-2.0.59-docker-amd64.tar` | x86_64 Server / NAS / Docker | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.59/docker-compose.yml) |
+| `essaim-hub-2.0.59-amd64.img.xz` | Dedicated Mini-PC / Bare-Metal (UEFI & BIOS) | Flash with Rufus / balenaEtcher / Raspberry Pi Imager |
+| `essaim-hub-2.0.59-amd64.qcow2` | QEMU / Proxmox VE | Import VM disk (`bridge` network to reach local rigs) |
 
 Every release bundle includes the Linux worker image (`essaim.img.xz`), Windows WSL2 launcher (`essaim-agent.exe` + `essaim-wsl.tar.gz`), and Android companion APK (`essaim-mobile.apk`) served locally by your Hub once started (`http://<hub-ip>:8420`).
 
@@ -128,9 +128,9 @@ Bare-metal workers include built-in native hardware control for RGB lighting, co
 
 ### Checksums & Manifests
 
-* [`releases/2.0.57/SHA256SUMS`](releases/2.0.57/SHA256SUMS) — Checksums for release `2.0.57`
-* [`releases/2.0.57/SHA256SUMS.sig`](releases/2.0.57/SHA256SUMS.sig) — Detached Ed25519 signature for `2.0.57`
-* [`releases/2.0.57/VERSIONS.txt`](releases/2.0.57/VERSIONS.txt) — Component versions bundled in `2.0.57`
+* [`releases/2.0.59/SHA256SUMS`](releases/2.0.59/SHA256SUMS) — Checksums for release `2.0.59`
+* [`releases/2.0.59/SHA256SUMS.sig`](releases/2.0.59/SHA256SUMS.sig) — Detached Ed25519 signature for `2.0.59`
+* [`releases/2.0.59/VERSIONS.txt`](releases/2.0.59/VERSIONS.txt) — Component versions bundled in `2.0.59`
 * Full release history and verification instructions are published on [**essaimos.com/en/releases**](https://essaimos.com/en/releases).
 
 ```bash
