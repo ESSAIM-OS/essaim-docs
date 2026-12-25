@@ -1,0 +1,9 @@
+Essaim Hub 2.0.62
+
+hub                  2.0.62
+agent Linux          2.0.62
+essaim-pack.zip      2.0.62
+essaim.img.xz        2.0.62
+essaim-wsl.tar.gz    2.0.62
+essaim-agent.exe     2.0.62
+essaim-mobile.apk    2.0.62

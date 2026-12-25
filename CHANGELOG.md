@@ -6,6 +6,26 @@ Official compiled binaries and disk images (`SHA256SUMS` + detached Ed25519 `SHA
 
 ---
 
+## `v2.0.62` — Driver Reboot Miner Restart Fix, Clock-Skew Normalization & Full Responsive Hub UI
+
+### Reliability & Fleet Telemetry
+- **Planned-Reboot GPU Driver Switch Fix**: Fixed miner launch deferral after planned reboots when hot-switching NVIDIA kernel modules (`nvdriver` <-> official NVIDIA), reloading driver runtime nodes/services and clearing `REBOOT` phase before restarting mining units into the 10-minute supervised trial or rollback.
+- **Agent Clock-Skew Normalization**: Hub poller automatically compensates when a worker host clock drifts beyond `120 s`, normalizing `control.events` timestamps, OC trial countdowns, and `driver.job` times to Hub time while clamping legacy future events during maintenance.
+
+### Hub UI, 8-Language i18n & Synchronization
+- **Responsive Hub Redesign**: Unified *Machine*, *Domotique / Smart Plugs*, *Remote Access (Tailscale)*, *License*, and *Overclock Profiles* layouts across Desktop, Tablet (`<=860px`), and Mobile (`<=600px`), fixed truncated action columns, Tailscale `undefined` badge interpolation, and aligned driver selector controls.
+- **Complete 8-Language UI & Image Version Sync**: Full French/English/Spanish/German/Italian/Portuguese/Chinese/Indonesian coverage and accurate per-image version/SHA-256 sync tracking.
+
+---
+
+## `v2.0.61` — Optional `nvdriver 0.4.0` Kernel Channel, 1-Click Hub OTA & 8-Language Windows Launcher
+
+- **`nvdriver 0.4.0` Kernel Module Channel**: Hot-switchable alongside official NVIDIA branches with 4-step live switch tracking, `hwmon` VRAM rail / `12V-2x6` pin overload telemetry, and pre-Turing fallback detection.
+- **1-Click Signed Bucket OTA**: Self-hosted Hubs verify Ed25519 manifests (`SHA256SUMS.sig`) and upgrade container/appliance binaries and worker images directly from the Hub UI.
+- **8-Language Windows Launcher (`essaim-agent.exe`)**: Automatic Windows locale detection, live in-app language switcher, and bilingual PE `VERSIONINFO`.
+
+---
+
 ## `v2.0.60` — Windows WSL2 Host Power Management (`S4` 0 W Hibernate & ACPI Wake Timer), Tailscale CGNAT & HiDPI Tray Launcher
 
 ### Windows WSL2 Host Power Control (Opt-in & Isolated)
