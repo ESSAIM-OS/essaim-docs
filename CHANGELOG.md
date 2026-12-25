@@ -13,14 +13,14 @@ Official compiled binaries and disk images (`SHA256SUMS` + detached Ed25519 `SHA
 - **Agent Clock-Skew Normalization**: Hub poller automatically compensates when a worker host clock drifts beyond `120 s`, normalizing `control.events` timestamps, OC trial countdowns, and `driver.job` times to Hub time while clamping legacy future events during maintenance.
 
 ### Hub UI, 8-Language i18n & Synchronization
-- **Responsive Hub Redesign**: Unified *Machine*, *Domotique / Smart Plugs*, *Remote Access (Tailscale)*, *License*, and *Overclock Profiles* layouts across Desktop, Tablet (`<=860px`), and Mobile (`<=600px`), fixed truncated action columns, Tailscale `undefined` badge interpolation, and aligned driver selector controls.
+- **Responsive Hub Redesign & Hub OTA Check Polish**: Unified *Machine*, *Domotique / Smart Plugs*, *Remote Access (Tailscale)*, *License*, and *Overclock Profiles* layouts across Desktop, Tablet (`<=860px`), and Mobile (`<=600px`), fixed truncated action columns, Tailscale `undefined` badge interpolation, aligned driver selector controls, cleared stale OTA result badges, surfaced read-only check timestamps, and synced header version badges immediately after updates.
 - **Complete 8-Language UI & Image Version Sync**: Full French/English/Spanish/German/Italian/Portuguese/Chinese/Indonesian coverage and accurate per-image version/SHA-256 sync tracking.
 
 ---
 
 ## `v2.0.61` — Optional `nvdriver 0.4.0` Kernel Channel, 1-Click Hub OTA & 8-Language Windows Launcher
 
-- **`nvdriver 0.4.0` Kernel Module Channel**: Hot-switchable alongside official NVIDIA branches with 4-step live switch tracking, `hwmon` VRAM rail / `12V-2x6` pin overload telemetry, and pre-Turing fallback detection.
+- **Clean-Room Open-Source `nvdriver 0.4.0` (`nvidia_rs.ko`) Channel**: Hot-switchable alongside official NVIDIA open kernel modules (`Settings → Drivers` & rig `Machine` tab) with a **`4-step` live switch tracker**, **`10-minute` supervised trial**, and automatic rollback. Exposes live Linux `hwmon` **GDDR7 VRAM junction temperature** (`58–64 °C` under RTX 5080 load), GPU hotspot, and **`12V-2x6` / `12VHPWR` per-pin & rail currents** (automatic overload fault above **`9.8 A` per pin**); supports direct per-BDF OC sysfs maps; auto-loads on unbound pre-Turing **Maxwell / Pascal / Volta** GPUs (`GTX 9xx`/`10xx`, `P102–P106`, `Tesla P4/P40/P100/V100`, `CMP 100-210`) rejected by `nvidia-kernel-open`; and achieved **`457.05 TH/s`** on `wildrig/pearlhash` on dual **RTX 5080 (`GB203`)** (`100.00%` parity vs `nvidia.ko`, `18.3 W` total `P8` idle, ~75 ms load + `3.27 s` GSP-RM boot, `0` Xid; `810 MHz` static low VRAM lock not yet wired on `GB203`, `+5.5 W` vs `nvidia.ko`, keeping official NVIDIA as default).
 - **1-Click Signed Bucket OTA**: Self-hosted Hubs verify Ed25519 manifests (`SHA256SUMS.sig`) and upgrade container/appliance binaries and worker images directly from the Hub UI.
 - **8-Language Windows Launcher (`essaim-agent.exe`)**: Automatic Windows locale detection, live in-app language switcher, and bilingual PE `VERSIONINFO`.
 

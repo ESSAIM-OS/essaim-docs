@@ -43,8 +43,14 @@ Yes. Bare-metal Linux workers include:
 - **PEARL (PRL / PearlHash) FP8 (PIP-3) readiness** on native NVIDIA Blackwell FP8 Tensor Cores (dual RTX 5080 ~400 MH/s / 200 MH/s per GPU), with 1-click HiveOS / PoWSniper JSON & `.sh`/`.bat` import in the Code Window and rapid miner switching.
 - **Live NVML hardware OC limit probing** (clocks, offsets, and power limits work immediately on new Blackwell cards without requiring a pre-hardcoded table or prior autotune).
 - **Per-model Batch OC, algorithm-adaptive Auto-Tune v2.1** (`balanced`, `eco`, `max`), 48h per-device GPU/CPU history charts, and 10-minute supervised overclock trials with per-GPU `PCI_BUS_ID` Xid fault isolation.
-- **Hot NVIDIA open-kernel driver switching** via [ESSAIM-OS/essaim-drivers](https://github.com/ESSAIM-OS/essaim-drivers) with automatic rollback.
+- **Hot NVIDIA open-kernel driver switching & optional `nvdriver 0.4.0` (`nvidia_rs.ko`) channel** via [ESSAIM-OS/essaim-drivers](https://github.com/ESSAIM-OS/essaim-drivers) with a `4-step` live switch tracker, `10-minute` supervised trial, automatic rollback, and automatic miner restoration after planned reboots (`v2.0.62+`).
 - **Native Gigabyte / AORUS RTX 50-Series RGB control** over NVIDIA I²C `0x75` (also released standalone at [ESSAIM-OS/gigabyte-rtx50-rgb-linux](https://github.com/ESSAIM-OS/gigabyte-rtx50-rgb-linux)).
+
+### What is `nvdriver 0.4.0` (`nvidia_rs.ko`) and when should I use it?
+Starting in **`v2.0.61`**, Essaim OS lets you hot-switch bare-metal Linux workers between the default **Official NVIDIA** open kernel modules and **`nvdriver 0.4.0`** — an optional, clean-room open-source alternative NVIDIA Linux kernel module (`nvidia_rs.ko`) — with **10-minute supervised validation and automatic rollback**:
+- **GDDR7 VRAM & `12V-2x6` Safety Telemetry**: Only `nvdriver` exposes live **GDDR7 VRAM junction temperature** (`58–64 °C` under RTX 5080 load), GPU hotspot temperature, and **`12V-2x6` / `12VHPWR` per-pin & rail currents** via standard Linux `hwmon`, triggering an automatic safety health fault if any connector pin exceeds **`9.8 A`**.
+- **Pre-Turing GPU Revival**: Automatically loads on unbound **Maxwell, Pascal, and Volta** GPUs (`GTX 9xx`, `GTX 10xx`, `P102/P104/P106`, `Tesla P4/P40/P100/V100`, `CMP 100-210`) rejected by `nvidia-kernel-open`, and supports direct per-BDF overclocking via sysfs maps (`gpc_clk_max_map`, `gpc_clk_offset_map`, `mem_clk_offset_map`).
+- **RTX 5080 Silicon Benchmark**: Measured **`457.05 TH/s`** on `wildrig/pearlhash` (**`100.00%` parity** vs official NVIDIA), **`18.3 W` total `P8` idle** across dual RTX 5080, `~75 ms` module load, `3.27 s` GSP-RM boot, and `0` Xid errors (`810 MHz` static low VRAM lock is not yet wired on `GB203`, `+5.5 W` vs `nvidia.ko`, so `nvidia.ko` remains the default channel on RTX 20–50).
 
 ### How does algorithm-adaptive Auto-Tune v2.1 work?
 Starting with **`v2.0.58`**, chained per-GPU Auto-Tune automatically classifies the active mining algorithm and adapts its sweep strategy accordingly:

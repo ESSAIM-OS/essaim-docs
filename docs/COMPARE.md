@@ -18,11 +18,13 @@ An objective technical and cost comparison between **Essaim OS** and major cloud
 | **Per-GPU Xid Fault Isolation** | **Yes** (per `PCI_BUS_ID`, healthy GPUs keep mining) | Rig-wide watchdog reboot | Rig-wide watchdog reboot | Rig-wide actions | Rig-wide reboot |
 | **Supervised OC Trial, Batch OC & Auto-Tune** | **Yes** (10-min trial, per-model Batch OC & algorithm-adaptive Auto-Tune v2.1) | Manual / external scripts | Manual | Manual / ClockTune | Manual |
 | **PEARL FP8 (PIP-3) & RTX 50 Blackwell** | **Native open-kernel NVIDIA** (dual RTX 5080 ~400 MH/s / 200 MH/s/GPU, 1-click HiveOS/PoWSniper import) | Partial / manual | Partial | Partial | Partial |
+| **Hot Driver & `nvdriver` Channel** | **Official NVIDIA + optional open-source `nvdriver 0.4.0` (`nvidia_rs.ko`)** (GDDR7/`12V-2x6` `hwmon`, pre-Turing GTX/Volta fallback, 10-min auto-rollback) | Official NVIDIA only | Fixed image driver | Limited | Limited |
 | **Global Smart Electricity Tariffs** | **Native** (EDF Tempo, HC/HP, TOU, Octopus Agile, PVPC, aWATTar, Tibber + auto-pause, WoL, Windows 0 W `S4` Hibernate/ACPI & Linux/WSL2 `Force power off` no-WoL/RTC) | Manual flat kWh rate | Manual flat kWh rate | Basic electricity cost | None |
 | **Local Shelly Smart Plugs (Gen1–4)** | **Native LAN** (single or multi-worker shared prorata wall W/kWh, synchronized Graceful Off, Hardware Hard Reboot) | Third-party / manual | No | No | No |
 | **Solo Micro ASICs (Bitaxe / NerdQAxe / Avalon Nano 3)** | **Native LAN** (free, AxeOS tuning, Best Diff, Block alerts) | Limited / ASIC Hub | No | Limited | No |
 | **Native Linux RGB, Displays & AIOs** | **Built-in Native** (RTX 50 Blackwell `0x75`, Gigabyte IT5711, Wraith Prism, XPG 62DA, `liquidctl`) | No | No | No | No |
 | **Zero-Port Remote Access** | **Embedded Tailscale Android App + Tailscale CGNAT (`100.64.0.0/10`) Workers + Private Telegram Bot** | Cloud web / app | Cloud web / app | Cloud web / app | Cloud web |
+| **Self-Updating Control Plane & Multi-Lang** | **1-click Ed25519-signed Hub OTA** + **8-language Hub & Windows Launcher** (auto-detected OS locale) + auto-rollback | SaaS (EN-focused) | SaaS (EN/RU) | SaaS (Multi) | SaaS (EN) |
 | **Custom Miner Sandboxing** | **Yes** (Linux namespaces + `nftables` LAN isolation & WSL2 `interop=false` / `automount=false`) | Runs as root | Runs as root | Standard process | Runs as root |
 
 ---

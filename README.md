@@ -70,7 +70,7 @@ While **Essaim OS** itself is **closed-source commercial software**, our team pu
 | [**`ESSAIM-OS/gigabyte-rtx50-rgb-linux`**](https://github.com/ESSAIM-OS/gigabyte-rtx50-rgb-linux) | Gigabyte / AORUS **RTX 5090 / 5080 / 5070 Ti / 5070 Blackwell** (`I²C 0x75`) & ITE **`IT5711` / `IT5702` / `IT8297`** motherboards (`048d:*`) | Pure Python 3 userspace driver, CLI & `systemd` daemon — zero OpenRGB, zero Qt, zero `pip` deps, `.deb` & `.run` kits |
 | [**`ESSAIM-OS/xpg-maestro-62da-linux`**](https://github.com/ESSAIM-OS/xpg-maestro-62da-linux) | **XPG MAESTRO PLUS 62DA** 3-zone 7-segment USB cooler display (`125f:7601`) | Pure Python 3 Linux USB driver & daemon (CPU/GPU/Hybrid/Cycle/Custom modes, `/run/essaim/display.json` live override) |
 | [**`ESSAIM-OS/liquidctl`**](https://github.com/ESSAIM-OS/liquidctl) | **NZXT Kraken**, **Corsair iCUE**, **Aquacomputer**, **ASUS ROG Ryujin/Ryuo**, **MSI CoreLiquid**, **Lian Li** AIOs & USB PSUs | Linux headless-optimized fork: lazy Pillow (no GUI deps), `<0.5 ms` sysfs USB pre-scan, `liquidctl-essaim` JSON bridge |
-| [**`ESSAIM-OS/essaim-drivers`**](https://github.com/ESSAIM-OS/essaim-drivers) | Precompiled **NVIDIA open kernel modules** & **AMD ROCm OpenCL** packages | Automated SHA-256-verified GPU driver packages for hot switching with 10-minute automatic rollback |
+| [**`ESSAIM-OS/essaim-drivers`**](https://github.com/ESSAIM-OS/essaim-drivers) | Precompiled **NVIDIA open kernel modules**, **`nvdriver` (`nvidia_rs.ko`)** & **AMD ROCm OpenCL** packages | Automated SHA-256-verified GPU driver packages for hot switching with 10-minute automatic rollback |
 
 <div align="center">
   <img src="assets/mobile-dashboard.jpg" alt="Essaim Hub mobile dashboard" width="230" />
@@ -79,6 +79,16 @@ While **Essaim OS** itself is **closed-source commercial software**, our team pu
 </div>
 
 ---
+
+## What's New in `v2.0.61` – `v2.0.62` (feat. `nvdriver 0.4.0`)
+
+* **Clean-Room Open-Source `nvdriver 0.4.0` (`nvidia_rs.ko`) Channel (`v2.0.61+`)** — Hot-switchable directly from Hub `Settings → Drivers` and per-rig `Machine` tab alongside default **Official NVIDIA** open kernel modules with a **`4-step` live switch tracker**, **`10-minute` supervised stability trial**, and automatic rollback:
+  * **Exclusive Linux `hwmon` GDDR7 & `12V-2x6` Safety Telemetry**: Exposes live **GDDR7 VRAM junction temperature** (`temp3_input`: `58–64 °C` under load on RTX 5080), **GPU hotspot temperature**, and **`12V-2x6` / `12VHPWR` per-pin & rail currents (`curr1..6`)** with an automatic overload safety health fault above **`9.8 A` per pin**.
+  * **RTX 5080 Silicon Benchmark Parity**: Measured **`457.05 TH/s`** on `wildrig/pearlhash` on dual **RTX 5080 (`GB203`, Linux `6.12.117`)** (**`100.00%` hashrate parity** vs `nvidia.ko`), **`18.3 W` total `P8` idle** (`8.2 W + 10.1 W`), ~75 ms module load + `3.27 s` GSP-RM boot, and **`0` Xid errors** (`810 MHz` static low VRAM lock is not yet wired on `GB203`, `+5.5 W` vs `nvidia.ko`, so Official NVIDIA stays the default channel on RTX 20–50).
+  * **Pre-Turing GPU Revival & Direct Per-BDF Sysfs OC**: Automatically loads `nvdriver` for unbound **Maxwell, Pascal & Volta** GPUs (`GTX 9xx`, `GTX 10xx`, `P102/P104/P106`, `Tesla P4/P40/P100/V100`, `CMP 100-210`) rejected by `nvidia-kernel-open`, with direct per-BDF clock sysfs maps (`gpc_clk_max_map`, `gpc_clk_offset_map`, `mem_clk_offset_map`).
+* **Planned-Reboot Driver Switch Miner Restoration & Clock-Skew Normalization (`v2.0.62`)** — Automatically reloads driver runtime nodes and restarts miners (`load_driver_runtime` + `start_miners`) after planned reboots instead of leaving cards idle; Hub poller compensates worker wall-clock drift (`>120 s`) and clamps legacy future timestamps.
+* **1-Click Signed Ed25519 Hub OTA & Check Polish (`v2.0.61` – `v2.0.62`)** — Upgrade self-hosted Hubs (Raspberry Pi, Docker, mini-PC) directly from signed Ed25519 manifests in `dl.essaimos.com` with read-only check timestamps, stale result cleanup, and automatic health rollback.
+* **Full Responsive UX Redesign & 8-Language Windows Launcher (`v2.0.61` – `v2.0.62`)** — Unified Tailscale, Domotique, License, Machine & OC views across desktop/tablet/mobile (`<=860 px` stacked cards) and full 8-language Windows Launcher (`essaim-agent.exe`) with OS locale auto-detection and dual PE `VERSIONINFO`.
 
 ## What's New in `v2.0.60`
 
