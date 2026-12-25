@@ -1,0 +1,61 @@
+# Changelog — Essaim OS
+
+All notable user-facing enhancements, hardware drivers, Smart Energy features, and security updates in **Essaim OS** official signed releases.
+
+Official compiled binaries and disk images (`SHA256SUMS` + detached Ed25519 `SHA256SUMS.sig`) are distributed exclusively via [**essaimos.com/en/releases**](https://essaimos.com/en/releases).
+
+---
+
+## `v2.0.60` — Windows WSL2 Host Power Management (`S4` 0 W Hibernate & ACPI Wake Timer), Tailscale CGNAT & HiDPI Tray Launcher
+
+### Windows WSL2 Host Power Control (Opt-in & Isolated)
+- **Opt-in Host Power Authorization**: Added *“Allow Essaim to hibernate or power off this PC”* (*« Autoriser l'Essaim à mettre en veille ou éteindre ce PC »*) checkbox in `essaim-agent.exe`.
+- **Isolated `0700` Host Bridge**: Executes authorized power transitions across a `0700 root:root` isolated host bridge while keeping `/etc/wsl.conf` `interop = false` and `automount = false` intact so third-party closed-source mining binaries never access Windows drives (`C:\`) or Windows executables.
+- **0 W `S4` Hibernate for Tariff Guard & Wake Tests**:
+  - Cleanly pauses GPU miners before sleeping to protect WSL2 CUDA (`/dev/dxg`) across suspend/resume cycles.
+  - Preserves open Windows applications and the active user session at **0 W** wall draw; mining resumes automatically behind the Windows lock screen upon wake-up without storing any Windows password.
+  - Wakes automatically via **Wake-on-LAN (WoL)** AND/OR a native **Windows ACPI hardware wake timer** (waking the PC at off-peak hours even on Wi-Fi desktops or motherboards without Ethernet WoL).
+- **20-Second Cancellable On-Screen Countdown**: Displayed on the Windows desktop before any remote hibernate, poweroff, or reboot. Clicking *Cancel* keeps the PC running for desktop use while keeping the miner paused for Tariff Guard.
+- **Tariff Guard `Force power off (no WoL)` on Windows WSL2**: `poweroff_force` now also works on authorized Windows WSL2 workers and **never switches Shelly smart plugs**.
+
+### Tailscale CGNAT & Windows Launcher UX
+- **End-to-End Tailscale CGNAT (`100.64.0.0/10`)**: Supported across Windows WSL2 setup, worker firewall rules, Hub worker registration, and launcher discovery for zero-port remote workers.
+- **Native HiDPI & System Tray Mode**: Full HiDPI scaling (`125%`–`200%` 4K displays) and single-instance System Tray behavior (closing the launcher folds to the Windows notification tray while running; double-clicking or re-launching focuses the existing window).
+- **Readiness Diagnostics & AV Hygiene**: Passive launcher update indicator, read-only Windows Fast Startup / Hibernate / Ethernet WoL diagnostics, signed PE `VERSIONINFO` metadata, and gentle rate-limited LAN Hub discovery.
+
+---
+
+## `v2.0.59` — Tariff Guard `Force power off (no WoL)` Without Smart Plugs
+
+- **Per-Rig `Force power off (no WoL)` (`poweroff_force`)**: Added to *Red Days & Tariff Guard* for rigs on Wi-Fi, non-WoL NICs, or untested BIOS WoL.
+- **Pure Software Shutdown (Zero Shelly Switching)**: Calls `/v1/poweroff` (`require_wake: false`) without ever cutting or toggling Shelly smart plugs (neither on shutdown nor on resume), schedules the motherboard **RTC wake alarm** (`/sys/class/rtc/rtc0/wakealarm`) whenever supported by hardware, and preserves HTTP `409` protection while a 10-minute supervised overclock `trial` is running.
+- **Safe Default Preserved**: The standard *Power off machine* Tariff Guard action retains mandatory verified Wake-on-LAN so unattended rigs are never powered down without a confirmed wake path.
+
+---
+
+## `v2.0.58` — USB GRUB Hardware Diagnostics (Memtest86+ 7.20, Diag & Safe Rescue), GPU Boot Hardening & Auto-Tune v2.1
+
+### Built-in USB GRUB Diagnostics & GPU Boot Hardening
+- **GRUB Diagnostic & Recovery Menu (`essaim.img.xz`)**: Bundled **Memtest86+ 7.20** (UEFI RAM testing with zero extra USB stick), **Diagnostic Mode** (`essaim.diag=1` auto-running `essaim-diag` on console/SSH for PCIe topology, NVIDIA/AMD GPUs, USB/xHCI controllers, NVMe SMART, sensors, network, and memory without starting miners), **Safe Rescue Mode** (`essaim.safe=1` clean SSH boot without loading NVIDIA/AMD GPU drivers or miners), and **Verbose Boot Mode**.
+- **GPU Boot Hardening**: Added transient early-boot NVML retry cache, explicit `nvidia-modprobe` before custom-miner sandbox launch, PCIe ASPM disabled by default, and deferred miner startup while a hot GPU driver switch is in progress.
+
+### Algorithm-Adaptive GPU Auto-Tune v2.1
+- **Automatic Workload Classification**:
+  - **`CoreBound`** (`pearlhash`, `alephium`, `radiant`, `sha3x`, `pyrinhash`, `blake3`, etc.): pre-locks NVIDIA VRAM live to **`810 MHz`** *before* sweeping core clocks so power and thermal telemetry match production, and saves `mem_clock: 810` in the generated OC profile.
+  - **`MemoryBound` DAG** (`kawpow`, `firopow`, `autolykos2`, `etchash`, `ethash`, `fishhash`, `karlsenhashv2`, `octopus`, etc.): never locks memory low; sweeps `+mem_offset` carefully while monitoring VRAM temperature.
+  - **`Hybrid` / Custom** (`nexapow`, `flux`, `xelishashv3`, etc.): optimizes core clock lock + core offset while leaving memory clocks untouched.
+- **Convergence & Plateau Guards**: Adaptive moving-average window waits for slow-averaging miners (such as `WildRig`) to stabilize after large clock jumps, paired with a 2-step anti-false-plateau guard.
+
+---
+
+## `v2.0.57` — Full AMD Radeon RDNA 1–4 & Mixed NVIDIA + AMD Rigs
+
+- **Out-of-the-Box AMD Radeon Support (`essaim.img.xz`)**: Bundled `firmware-amd-graphics` and unlocked AMD OverDrive in GRUB (`amdgpu.ppfeaturemask=0xffffffff`) for Radeon RX 5000 / 6000 / 7000 / 9000 GPUs, with automatic Ryzen AM5 integrated iGPU exclusion and 1-click hot ROCm OpenCL userspace switching (`essaim-rocm-compat`).
+- **Plug-and-Play Mixed NVIDIA + AMD Rigs**: Per-slot OpenCL ICD / CUDA / ROCm environment isolation and automatic GPU device-index translation (`WildRig`, `SRBMiner`, `lolMiner`, `BzMiner`, `Rigel`) so NVIDIA and AMD workloads run side-by-side on the same bare-metal Linux rig with independent per-card OC and telemetry.
+
+---
+
+## Earlier Milestones (`v2.0.55` – `v2.0.56`)
+
+- **`v2.0.56`**: Expanded native Linux RGB/PWM hardware matrix (ASUS Aura 17 PIDs, MSI Mystic Light & `nct6683`, ASRock Polychrome, DeepCool Digital, USB fan hubs), 45-second `systemd` shutdown/reboot watchdog (`ShutdownWatchdogSec=45s` against `Xid 79` PCIe bus hangs), and AM5 + RTX 50-Series multi-GPU BIOS stability guide.
+- **`v2.0.55`**: Multi-worker shared Shelly smart plugs & meters (`N:M` proportional wall-watt split with zero double-counting, synchronized Graceful Off, deduplicated Telegram alerts), NVIDIA RTX 50-Series Blackwell **PEARL FP8 (PIP-3)** readiness (~400 MH/s on dual RTX 5080) with 1-click HiveOS / PoWSniper import, and 8 Hub UI languages (`FR, EN, ES, DE, IT, PT, ZH, ID`).

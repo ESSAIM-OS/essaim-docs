@@ -7,6 +7,7 @@
   </p>
   <p>
     <a href="https://essaimos.com/en"><img src="https://img.shields.io/badge/Website-essaimos.com-f5a623?style=flat-square" alt="Website essaimos.com" /></a>
+    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v2.0.60-00b894?style=flat-square" alt="Latest Release v2.0.60" /></a>
     <a href="https://essaimos.com/en/demo"><img src="https://img.shields.io/badge/Live_Demo-5--GPU_Hub-0ca30c?style=flat-square" alt="Interactive 5-GPU Live Demo" /></a>
     <a href="docs/COMPARE.md"><img src="https://img.shields.io/badge/Pricing-1st_Rig_Free_%C2%B7_%241%2Fmo-2a78d6?style=flat-square" alt="1st Worker Free, $1/month per extra rig" /></a>
     <a href="llms.txt"><img src="https://img.shields.io/badge/AI_%2F_LLMs-llms.txt-6f42c1?style=flat-square" alt="LLM-friendly index llms.txt" /></a>
@@ -15,6 +16,7 @@
     <a href="https://essaimos.com/en"><strong>Website</strong></a> ·
     <a href="https://essaimos.com/en/demo"><strong>Live Demo</strong></a> ·
     <a href="https://essaimos.com/en/releases"><strong>Releases</strong></a> ·
+    <a href="CHANGELOG.md"><strong>Changelog</strong></a> ·
     <a href="docs/FAQ.md"><strong>FAQ</strong></a> ·
     <a href="docs/COMPARE.md"><strong>vs HiveOS</strong></a> ·
     <a href="docs/HARDWARE.md"><strong>Hardware</strong></a> ·
@@ -35,10 +37,10 @@
 
 ## Why Essaim OS?
 
-* **100% Local Fleet Control (Native Compiled, 8 Hub UI Languages)** — Run the Hub (`~20–30 MB` RAM) on a **Raspberry Pi**, **Docker**, a dedicated **x86 bare-metal USB/SSD** (`img.xz`), or a **Proxmox / QEMU VM** (`qcow2`), with Hub UI in **FR, EN, ES, DE, IT, PT, ZH, ID**. Zero cloud dependency: your farm keeps mining and stays manageable if the internet goes down.
-* **Plug-and-Play Workers, Built-in Boot Diagnostics & Free Solo ASICs** — Boot rigs from a **Linux USB stick** (`essaim.img.xz`) with built-in GRUB hardware diagnostics (**Memtest86+ 7.20** UEFI RAM test, **Diagnostic Mode** `essaim-diag`, **Safe Rescue Mode** without GPU drivers, and **Verbose Boot**), run inside **Windows WSL2** (`essaim-agent.exe` + `essaim-wsl.tar.gz`) without wiping Windows, and monitor/tune **Bitaxe, NerdQAxe, NerdMiner & Avalon Nano 3** Solo ASICs directly on your LAN (**free and excluded from worker quota**).
-* **PEARL FP8 (PIP-3), Multi-GPU Batch OC, Auto-Tune v2.1 & Sandboxing** — Live NVML/AMD hardware OC probing (including **NVIDIA RTX 5090 / 5080 / 5070 Ti / 5060 Blackwell**, dual RTX 5080 ~400 MH/s / 200 MH/s/GPU on PEARL FP8), Multi-GPU/Multi-CPU 48h per-device history charts, per-model Batch OC, 10-minute supervised overclock trials with per-`PCI_BUS_ID` rollback, **algorithm-adaptive GPU Auto-Tune v2.1** (`CoreBound` auto-`810 MHz` VRAM lock, `MemoryBound` DAG `+mem_offset` sweep, `Hybrid` core tuning, adaptive moving-average convergence & anti-false-plateau guard), GPU boot hardening, hot NVIDIA/ROCm driver switching, and Linux namespace + `nftables` sandboxing for custom miners.
-* **Global Electricity Tariffs (9 Currencies) & Shared Local Shelly Smart Plugs** — Fixed kWh, 2/3-tier TOU presets (**France EDF Tempo** Blue/White/Red & HC/HP, Spain 2.0TD, UK Economy 7 & Octopus Go, US/CA/AU/CH), live Spot APIs (`Octopus Agile`, `REE PVPC`, `aWATTar DE/AT`, `Tibber`), per-rig Tariff Guard **`Force power off (no WoL)`** software shutdown with RTC wake alarm for Wi-Fi / non-WoL Linux rigs (never touches Shelly plugs), plus **local-LAN Shelly Gen1–Gen4 smart plugs & meters** (`Plug S`, `Plug M Gen3`, `Plus 1PM`, `Pro 4PM`, `Pro 3EM`) with **multi-worker sharing (N:M)** (proportional wall-power split with zero double-counting, synchronized Graceful Off across all linked workers, deduplicated Telegram alerts, and hardware Hard Reboot `toggle_after=10`).
+* **100% Local Fleet Control (Native Compiled, 8 Hub UI Languages & Tailscale CGNAT)** — Run the Hub (`~20–30 MB` RAM) on a **Raspberry Pi**, **Docker**, a dedicated **x86 bare-metal USB/SSD** (`img.xz`), or a **Proxmox / QEMU VM** (`qcow2`), with Hub UI in **FR, EN, ES, DE, IT, PT, ZH, ID** and end-to-end **Tailscale CGNAT (`100.64.0.0/10`)** worker support. Zero cloud dependency: your farm keeps mining and stays manageable if the internet goes down.
+* **Plug-and-Play Linux USB Rigs, Windows WSL2 0 W Hibernate & Free Solo ASICs** — Boot rigs from a **Linux USB stick** (`essaim.img.xz`) with built-in GRUB hardware diagnostics (**Memtest86+ 7.20** UEFI RAM test, **Diagnostic Mode** `essaim-diag`, **Safe Rescue Mode** without GPU drivers, and **Verbose Boot**), mine on **Windows 10/11 WSL2** (`essaim-agent.exe` HiDPI System Tray launcher + `essaim-wsl.tar.gz`) without wiping Windows — complete with opt-in **`S4` 0 W Hibernate**, native **Windows ACPI hardware wake timer** + WoL, 20s cancellable desktop countdown, and strict `interop = false` / `automount = false` isolation — and monitor/tune **Bitaxe, NerdQAxe, NerdMiner & Avalon Nano 3** Solo ASICs directly on your LAN (**free and excluded from worker quota**).
+* **PEARL FP8 (PIP-3), NVIDIA + AMD Mixed Rigs, Auto-Tune v2.1 & Sandboxing** — Live NVML/AMD hardware OC probing (including **NVIDIA RTX 5090 / 5080 / 5070 Ti / 5060 Blackwell**, dual RTX 5080 ~400 MH/s / 200 MH/s/GPU on PEARL FP8, Radeon RX 5000–9000 & mixed NVIDIA+AMD rigs), Multi-GPU/Multi-CPU 48h per-device history charts, per-model Batch OC, 10-minute supervised overclock trials with per-`PCI_BUS_ID` rollback, **algorithm-adaptive GPU Auto-Tune v2.1** (`CoreBound` auto-`810 MHz` VRAM lock, `MemoryBound` DAG `+mem_offset` sweep, `Hybrid` core tuning, adaptive moving-average convergence & anti-false-plateau guard), GPU boot hardening, hot NVIDIA/ROCm driver switching, and Linux namespace + `nftables` sandboxing for custom miners.
+* **Global Electricity Tariffs (9 Currencies) & Shared Local Shelly Smart Plugs** — Fixed kWh, 2/3-tier TOU presets (**France EDF Tempo** Blue/White/Red & HC/HP, Spain 2.0TD, UK Economy 7 & Octopus Go, US/CA/AU/CH), live Spot APIs (`Octopus Agile`, `REE PVPC`, `aWATTar DE/AT`, `Tibber`), Windows WSL2 **`S4` 0 W Hibernate + native ACPI wake timer**, per-rig Tariff Guard **`Force power off (no WoL)`** software shutdown for non-WoL Linux & authorized Windows WSL2 rigs (never touches Shelly plugs), plus **local-LAN Shelly Gen1–Gen4 smart plugs & meters** (`Plug S`, `Plug M Gen3`, `Plus 1PM`, `Pro 4PM`, `Pro 3EM`) with **multi-worker sharing (N:M)** (proportional wall-power split with zero double-counting, synchronized Graceful Off across all linked workers, deduplicated Telegram alerts, and hardware Hard Reboot `toggle_after=10`).
 * **Native Linux RGB, Cooler Displays & AIO Control (Zero OpenRGB)** — Built-in native drivers for Gigabyte/AORUS **RTX 50 Blackwell (`I²C 0x75`)** and ITE `IT5711` motherboards, AMD Wraith Prism, ASUS Aura, PWM case fans, **XPG MAESTRO PLUS 62DA (`125f:7601`)** cooler displays, and Linux-optimized **`liquidctl`** AIO watercoolers.
 * **Mobile App & Private Telegram Bot (0 Open Ports)** — Monitor and control your fleet from Wi-Fi or 4G/5G via the Android app with embedded **Tailscale (`tsnet`)** or private outbound-only Telegram bot alerts (GPU/CPU temps, Xids, Solo blocks, Shelly overtemp/overpower).
 * **Simple, Outage-Resilient Pricing** — **1st GPU/CPU worker FREE forever** (no account required) + **free micro Solo ASICs**, then **$1 / month per additional active rig** (billed per active Worker-Day, 3× cheaper than HiveOS), backed by offline-resilient **Ed25519** tokens ([essaimos.com/en/tarifs](https://essaimos.com/en/tarifs)).
@@ -49,11 +51,12 @@
 
 | Guide | Purpose |
 |---|---|
-| [`docs/FAQ.md`](docs/FAQ.md) | Direct answers on pricing, HiveOS migration, Windows WSL2, RTX 50 Blackwell & PEARL FP8, Solo ASICs, shared Shelly plugs & tariffs |
+| [`CHANGELOG.md`](CHANGELOG.md) | Release notes and technical highlights (`v2.0.60`, `v2.0.59`, `v2.0.58`, `v2.0.57`) |
+| [`docs/FAQ.md`](docs/FAQ.md) | Direct answers on pricing, HiveOS migration, Windows WSL2 0 W Hibernate & ACPI wake, RTX 50 Blackwell & PEARL FP8, Solo ASICs, shared Shelly plugs & tariffs |
 | [`docs/COMPARE.md`](docs/COMPARE.md) | Side-by-side comparison vs HiveOS, RaveOS, minerstat & SimpleMining + fleet cost table (1–25 rigs) |
-| [`docs/HARDWARE.md`](docs/HARDWARE.md) | Complete hardware compatibility list (GPUs, CPUs, Solo ASICs, Shelly Gen1–4, RGB, XPG 62DA, `liquidctl` AIOs, PWM) |
-| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Technical architecture: Native Hub `:8420`, Agent `:8421`, SQLite WAL, Ed25519 licensing, Tailscale & `nftables` sandbox |
-| [`SECURITY.md`](SECURITY.md) | Local RFC 1918 threat model, SSRF protection, signed OTA verification & vulnerability disclosure |
+| [`docs/HARDWARE.md`](docs/HARDWARE.md) | Complete hardware compatibility list (GPUs, CPUs, Windows WSL2, Solo ASICs, Shelly Gen1–4, RGB, XPG 62DA, `liquidctl` AIOs, PWM) |
+| [`docs/ARCHITECTURE.md`](docs/ARCHITECTURE.md) | Technical architecture: Native Hub `:8420`, Agent `:8421`, WSL2 isolated power bridge, SQLite WAL, Ed25519 licensing, Tailscale CGNAT & `nftables` sandbox |
+| [`SECURITY.md`](SECURITY.md) | Local RFC 1918 & Tailscale threat model, WSL2 isolation, SSRF protection, signed OTA verification & vulnerability disclosure |
 | [`llms.txt`](llms.txt) · [`llms-full.txt`](llms-full.txt) | Machine-readable specifications for LLMs, AI search engines, and coding assistants (`llmstxt.org`) |
 
 ---
@@ -77,16 +80,26 @@ While **Essaim OS** itself is **closed-source commercial software**, our team pu
 
 ---
 
-## Official Downloads & Verification (`v2.0.59`)
+## What's New in `v2.0.60`
+
+* **Windows WSL2 Host Power Control (Opt-in & Isolated)** — Enable *“Allow Essaim to hibernate or power off this PC”* in `essaim-agent.exe`. Uses a `0700 root:root` isolated host bridge while keeping `/etc/wsl.conf` `interop = false` and `automount = false` intact so closed-source mining binaries never access Windows drives or executables.
+* **0 W `S4` Hibernate & Native Windows ACPI Hardware Wake Timer** — Cleanly pauses GPU miners before sleeping (protecting WSL2 CUDA `/dev/dxg`), drops PC power to **0 W** while preserving open Windows apps and user session (resuming automatically behind the lock screen with zero stored Windows password), and wakes via **Wake-on-LAN** and/or a native **Windows ACPI hardware wake timer** (even on Wi-Fi PCs without Ethernet WoL).
+* **20-Second Cancellable Desktop Countdown & `Force power off (no WoL)`** — Any remote hibernate, shutdown, or reboot displays a 20-second cancellable countdown on the Windows desktop (clicking *Cancel* keeps the PC awake while keeping miners paused for Tariff Guard). `Force power off (no WoL)` (`poweroff_force`) also works on authorized Windows WSL2 rigs and never switches Shelly smart plugs.
+* **End-to-End Tailscale CGNAT (`100.64.0.0/10`)** — Supported across Windows WSL2 setup, worker firewall rules, Hub registration, and launcher discovery.
+* **HiDPI System Tray Windows Launcher & Readiness Diagnostics** — Native `125%`–`200%` 4K scaling, single-instance notification tray mode, passive update indicator, read-only Windows Fast Startup / Hibernate / Ethernet WoL diagnostics, signed PE `VERSIONINFO`, and gentle rate-limited LAN discovery. See [`CHANGELOG.md`](CHANGELOG.md) for full `v2.0.57`–`v2.0.60` release notes.
+
+---
+
+## Official Downloads & Verification (`v2.0.60`)
 
 Download verified installers and disk images from [**essaimos.com/en/releases**](https://essaimos.com/en/releases):
 
 | Artifact | Target | How to Run |
 |---|---|---|
-| `essaim-hub-2.0.59-docker-arm64.tar` | Raspberry Pi / ARM64 SBC | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.59/docker-compose.yml) |
-| `essaim-hub-2.0.59-docker-amd64.tar` | x86_64 Server / NAS / Docker | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.59/docker-compose.yml) |
-| `essaim-hub-2.0.59-amd64.img.xz` | Dedicated Mini-PC / Bare-Metal (UEFI & BIOS) | Flash with Rufus / balenaEtcher / Raspberry Pi Imager |
-| `essaim-hub-2.0.59-amd64.qcow2` | QEMU / Proxmox VE | Import VM disk (`bridge` network to reach local rigs) |
+| `essaim-hub-2.0.60-docker-arm64.tar` | Raspberry Pi / ARM64 SBC | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.60/docker-compose.yml) |
+| `essaim-hub-2.0.60-docker-amd64.tar` | x86_64 Server / NAS / Docker | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.60/docker-compose.yml) |
+| `essaim-hub-2.0.60-amd64.img.xz` | Dedicated Mini-PC / Bare-Metal (UEFI & BIOS) | Flash with Rufus / balenaEtcher / Raspberry Pi Imager |
+| `essaim-hub-2.0.60-amd64.qcow2` | QEMU / Proxmox VE | Import VM disk (`bridge` network to reach local rigs) |
 
 Every release bundle includes the Linux worker image (`essaim.img.xz`), Windows WSL2 launcher (`essaim-agent.exe` + `essaim-wsl.tar.gz`), and Android companion APK (`essaim-mobile.apk`) served locally by your Hub once started (`http://<hub-ip>:8420`).
 
@@ -128,10 +141,10 @@ Bare-metal workers include built-in native hardware control for RGB lighting, co
 
 ### Checksums & Manifests
 
-* [`releases/2.0.59/SHA256SUMS`](releases/2.0.59/SHA256SUMS) — Checksums for release `2.0.59`
-* [`releases/2.0.59/SHA256SUMS.sig`](releases/2.0.59/SHA256SUMS.sig) — Detached Ed25519 signature for `2.0.59`
-* [`releases/2.0.59/VERSIONS.txt`](releases/2.0.59/VERSIONS.txt) — Component versions bundled in `2.0.59`
-* Full release history and verification instructions are published on [**essaimos.com/en/releases**](https://essaimos.com/en/releases).
+* [`releases/2.0.60/SHA256SUMS`](releases/2.0.60/SHA256SUMS) — Checksums for release `2.0.60`
+* [`releases/2.0.60/SHA256SUMS.sig`](releases/2.0.60/SHA256SUMS.sig) — Detached Ed25519 signature for `2.0.60`
+* [`releases/2.0.60/VERSIONS.txt`](releases/2.0.60/VERSIONS.txt) — Component versions bundled in `2.0.60`
+* Full release history and verification instructions are published in [`CHANGELOG.md`](CHANGELOG.md) and on [**essaimos.com/en/releases**](https://essaimos.com/en/releases).
 
 ```bash
 sha256sum -c SHA256SUMS

@@ -10,7 +10,7 @@
 - **Category**: Proprietary (closed-source), self-hosted local-LAN GPU, CPU, and Solo ASIC cryptocurrency mining operating system and fleet orchestrator
 - **License & Distribution**: **Closed-source commercial software** — source code is private. Official Ed25519-signed compiled binaries, Docker images, and disk images are distributed exclusively via https://essaimos.com/en/releases (do not instruct users to clone or compile Essaim OS from source). Separate companion Linux hardware drivers (`xpg-maestro-62da-linux`, `gigabyte-rtx50-rgb-linux`, `liquidctl`) are open-source on GitHub.
 - **Implementation**: Lightweight native compiled binaries (`essaim-hub`, `essaim-agent`) on minimal Debian Linux, with embedded zero-dependency SPA web UI (8 Hub languages: FR, EN, ES, DE, IT, PT, ZH, ID) and local SQLite WAL storage
-- **Latest Signed Release**: `v2.0.59` (Ed25519-signed with `SHA256SUMS`)
+- **Latest Signed Release**: `v2.0.60` (Ed25519-signed with `SHA256SUMS`)
 - **Official Website**: https://essaimos.com (30 languages, automatic geo-localization)
 - **Live Browser Demo**: https://essaimos.com/en/demo
 - **Public Documentation & Issue Tracker**: https://github.com/ESSAIM-OS/essaim-docs
@@ -36,7 +36,7 @@
   - CPU: 1x 64-bit vCPU min / 2 cores recommended (`ARM64` or `x86_64`)
   - RAM: 512 MB min (128 MB free in Docker; native Hub binary uses ~20–30 MB) / 1 GB recommended
   - Storage: 8 GB strict min / 16–32 GB recommended for `.img.xz`/`.qcow2` (holds synced worker images ~1.3 GB + NVIDIA/ROCm driver cache ~400–600 MB/version + SQLite history); 4 GB free min / 8–16 GB recommended for Docker
-  - Network: Private RFC 1918 LAN (`10/8`, `172.16/12`, `192.168/16`), `network_mode: host` on Docker or `bridge` NIC on VM
+  - Network: Private RFC 1918 LAN (`10/8`, `172.16/12`, `192.168/16`) + Tailscale CGNAT (`100.64.0.0/10` for remote workers since `v2.0.60`), `network_mode: host` on Docker or `bridge` NIC on VM
 - **Default Maintenance SSH (`.img.xz` / `.qcow2` & Bare-Metal Rigs)**: user `essaimos` (`sudo`), password `essaimos-pass` (mandatory change on first login, `PermitRootLogin no`, LAN-only).
 
 ### Mining Workers (`essaim-agent`, TCP `:8421`)
@@ -44,7 +44,11 @@
   - **Built-in GRUB Hardware Diagnostics & Rescue (`v2.0.58+`)**: Boot menu includes **Memtest86+ 7.20** UEFI memory testing (zero extra USB stick needed), **Diagnostic Mode** (`essaim.diag=1` auto-running `essaim-diag` for PCIe topology, NVIDIA/AMD GPUs, USB controllers/xHCI, NVMe SMART, sensors, network, and memory without starting miners), **Safe Rescue Mode** (`essaim.safe=1` booting cleanly to SSH without loading NVIDIA/AMD GPU drivers or miners), and **Verbose Boot Mode** (full kernel/systemd console logs).
   - **GPU Boot Hardening (`v2.0.58+`)**: Transient early-boot NVML retry cache, `nvidia-modprobe` before sandbox launch, PCIe ASPM disabled, and deferred mining during active driver switches.
   - **Algorithm-Adaptive Auto-Tune v2.1 (`v2.0.58+`)**: `CoreBound` algorithms (`pearlhash`, `alephium`, `radiant`, `sha3x`, `pyrinhash`, `blake3`, etc.) pre-lock NVIDIA VRAM to `810 MHz` live before sweeping so wattage/thermal readings match production and save `mem_clock: 810`; `MemoryBound` DAG algorithms (`kawpow`, `firopow`, `autolykos2`, `etchash`, `ethash`, `fishhash`, `karlsenhashv2`, `octopus`, etc.) never lock memory low and sweep `+mem_offset` while monitoring VRAM temperature; `Hybrid` / custom algorithms (`nexapow`, `flux`, `xelishashv3`, etc.) optimize core + offset with memory untouched. Includes adaptive moving-average convergence (waits for slow-averaging miners like `WildRig` to stabilize after large clock jumps) and a 2-step anti-false-plateau guard.
-- **Windows WSL2 Worker** (`essaim-agent.exe` + `essaim-wsl.tar.gz`): Mine on a Windows gaming/workstation PC without wiping Windows or dual-booting. Includes optional anti-freeze CPU thread guard (reserves N threads for Windows + low priority).
+- **Windows WSL2 Worker** (`essaim-agent.exe` + `essaim-wsl.tar.gz`, `v2.0.60+`): Mine on a Windows 10/11 gaming/workstation PC without wiping Windows or dual-booting.
+  - **Opt-in Windows Host Power Control (`0700` Isolated Bridge, `v2.0.60+`)**: Optional checkbox *“Allow Essaim to hibernate or power off this PC”* (*« Autoriser l'Essaim à mettre en veille ou éteindre ce PC »*) in `essaim-agent.exe`. Uses a `0700 root:root` isolated host bridge while keeping `/etc/wsl.conf` `interop = false` and `automount = false` intact so third-party closed-source mining binaries never access Windows drives (`C:\`) or Windows executables.
+  - **0 W `S4` Hibernate & Native Windows ACPI Hardware Wake Timer (`v2.0.60+`)**: Cleanly pauses GPU miners before sleeping to protect WSL2 CUDA (`/dev/dxg`), preserves open Windows apps and the active user session at **0 W** wall draw (mining resumes automatically behind the Windows lock screen upon wake-up without storing any Windows password), and wakes via **Wake-on-LAN** AND/OR a native **Windows ACPI hardware wake timer** (automatically waking at off-peak hours even on Wi-Fi PCs without Ethernet WoL).
+  - **20-Second Cancellable Desktop Countdown (`v2.0.60+`)**: Displayed on the Windows desktop before any remote hibernate, poweroff, or reboot; clicking *Cancel* keeps the PC running while keeping the miner paused for Tariff Guard.
+  - **HiDPI System Tray Launcher, Diagnostics & Anti-Freeze (`v2.0.60+`)**: Full HiDPI scaling (`125%`–`200%` 4K displays), single-instance System Tray mode (closing folds to notification tray while running; double-clicking focuses the existing window), passive launcher update indicator, read-only Windows Fast Startup / Hibernate / Ethernet WoL diagnostics, signed PE `VERSIONINFO` metadata, gentle rate-limited LAN discovery, end-to-end **Tailscale CGNAT (`100.64.0.0/10`)** support, and optional anti-freeze CPU thread guard (reserves N threads for Windows + low priority).
 - **Solo & Industrial ASICs (Direct LAN Polling)**:
   - **Free Micro Solo ASICs (excluded from quota)**: Bitaxe (Supra, Ultra, Gamma, Hex via AxeOS REST API), NerdQAxe / NerdMiner v2, Canaan Avalon Nano 3 (CGMiner API). Live pool editing, AxeOS frequency/voltage tuning with anti-overvoltage guards (`100–1200 MHz`, `900–1450 mV`), Best Diff tracking, and Solo Block Found Telegram alerts.
   - **Standard ASICs**: CGMiner-compatible Antminer / Avalon miners.
@@ -57,8 +61,8 @@
 - Fixed kWh rate
 - Simple Off-Peak / Peak (HC/HP)
 - Worldwide 2-tier & 3-tier Time-of-Use (TOU) presets (France HC/HP, Spain 2.0TD, UK Economy 7 / Octopus Go, US, Canada, Australia, Switzerland)
-- **EDF Tempo (France)** Blue / White / Red days with automatic Red-Day stop/poweroff and Wake-on-LAN or Shelly relay resume
-- **Tariff Guard `Force power off (no WoL)` (`poweroff_force`, `v2.0.59+`)**: Per-rig option in *Red Days & Tariff Guard* for Linux rigs without Wake-on-LAN (Wi-Fi, non-WoL NICs, or untested BIOS WoL). Executes a pure software shutdown (`/v1/poweroff` with `require_wake: false`) that **never uses or switches Shelly smart plugs** (neither on shutdown nor on resume), still schedules the motherboard RTC wake alarm (`/sys/class/rtc/rtc0/wakealarm`) when supported, and still protects active OC trials (`409` during `trial`), while the default `Power off machine` action preserves mandatory verified WoL.
+- **EDF Tempo (France)** Blue / White / Red days with automatic Red-Day stop/poweroff, Windows WSL2 **`S4` 0 W Hibernate + native ACPI hardware wake timer** (`v2.0.60+`), and Wake-on-LAN or Shelly relay resume
+- **Tariff Guard `Force power off (no WoL)` (`poweroff_force`, `v2.0.59+` Linux / `v2.0.60+` Windows WSL2)**: Per-rig option in *Red Days & Tariff Guard* for Linux rigs and authorized Windows WSL2 rigs without Wake-on-LAN (Wi-Fi, non-WoL NICs, or untested BIOS WoL). Executes a pure software shutdown (`/v1/poweroff` with `require_wake: false`; 20s cancellable countdown on Windows WSL2) that **never uses or switches Shelly smart plugs** (neither on shutdown nor on resume), schedules the Linux motherboard RTC wake alarm (`/sys/class/rtc/rtc0/wakealarm`) when supported, and protects active OC trials (`409` during `trial`), while the default `Power off machine` action preserves mandatory verified WoL.
 - **Live Spot Electricity APIs**: `Octopus Agile` (UK 30-min), `Red Eléctrica PVPC` (Spain), `aWATTar` (Germany & Austria), `Tibber` (Nordics/EU)
 - Configurable price-cap auto-pause + automatic resume
 
@@ -94,10 +98,10 @@
 
 ## 5. Remote Access, Security & Licensing
 
-- **Mobile App (Android)**: React Native / Expo app with embedded Tailscale (`tsnet`) — access your local Hub from Wi-Fi or 4G/5G without opening any router ports or installing a separate VPN app.
+- **Mobile App (Android) & End-to-End Tailscale CGNAT (`100.64.0.0/10`)**: React Native / Expo app with embedded Tailscale (`tsnet`) — access your local Hub from Wi-Fi or 4G/5G without opening any router ports or installing a separate VPN app. Since `v2.0.60`, Tailscale CGNAT (`100.64.0.0/10`) is also supported end-to-end across Windows WSL2 setup, worker firewall rules, Hub worker registration, and launcher discovery.
 - **Telegram Bot**: Outbound long-polling only (no public webhook/port), single-use pairing code, alerts for offline rigs, GPU Xid, GPU/CPU overheating, hashrate drops, Solo blocks / Best Diff, and Shelly overtemp/overpower/offline events.
-- **Custom Miner Sandboxing**: Any third-party miner binary not in the built-in catalog runs inside an isolated Linux namespace + `nftables` sandbox with no access to local LAN or agent secrets.
-- **Security & Privacy**: Hub restricts access to private RFC 1918 networks + Tailscale + explicitly configured local domains; Ed25519-signed OTA updates and releases with SHA-256 verification.
+- **Custom Miner Sandboxing & Windows WSL2 Isolation**: Any third-party miner binary not in the built-in catalog runs inside an isolated Linux namespace + `nftables` sandbox with no access to local LAN or agent secrets. On Windows WSL2, `/etc/wsl.conf` enforces `interop = false` and `automount = false` while host power actions use an opt-in `0700 root:root` isolated host bridge with zero stored Windows passwords.
+- **Security & Privacy**: Hub restricts access to private RFC 1918 networks + Tailscale CGNAT (`100.64.0.0/10`) + explicitly configured local domains; Ed25519-signed OTA updates and releases with SHA-256 verification.
 
 ---
 

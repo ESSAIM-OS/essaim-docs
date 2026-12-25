@@ -14,16 +14,16 @@ An objective technical and cost comparison between **Essaim OS** and major cloud
 | **Hub Footprint** | ~20–30 MB RAM (Raspberry Pi, Docker, NAS, VM) | Cloud only | Cloud only | Cloud only | Cloud only |
 | **Free Tier** | **1 GPU/CPU rig free forever** + **unlimited micro Solo ASICs** | 1–4 rigs (pool restrictions apply on 2–4) | 1 rig free | 1 worker free | None (trial only) |
 | **Paid Cost per Rig / Month** | **$1 / month** (billed per active Worker-Day) | $3 / month | $2 / month | ~$2 / month | $2 / month |
-| **Windows Mining (No Dual-Boot)** | **Yes (native WSL2 launcher)** | No (Linux USB only) | No (Linux USB only) | Yes (Windows client) | No (Linux USB only) |
+| **Windows Mining (No Dual-Boot)** | **Yes (isolated WSL2 + HiDPI tray launcher, 0 W `S4` Hibernate & native ACPI wake timer)** | No (Linux USB only) | No (Linux USB only) | Yes (Windows client) | No (Linux USB only) |
 | **Per-GPU Xid Fault Isolation** | **Yes** (per `PCI_BUS_ID`, healthy GPUs keep mining) | Rig-wide watchdog reboot | Rig-wide watchdog reboot | Rig-wide actions | Rig-wide reboot |
 | **Supervised OC Trial, Batch OC & Auto-Tune** | **Yes** (10-min trial, per-model Batch OC & algorithm-adaptive Auto-Tune v2.1) | Manual / external scripts | Manual | Manual / ClockTune | Manual |
 | **PEARL FP8 (PIP-3) & RTX 50 Blackwell** | **Native open-kernel NVIDIA** (dual RTX 5080 ~400 MH/s / 200 MH/s/GPU, 1-click HiveOS/PoWSniper import) | Partial / manual | Partial | Partial | Partial |
-| **Global Smart Electricity Tariffs** | **Native** (EDF Tempo, HC/HP, TOU, Octopus Agile, PVPC, aWATTar, Tibber + auto-pause, WoL & Force power off no-WoL/RTC) | Manual flat kWh rate | Manual flat kWh rate | Basic electricity cost | None |
+| **Global Smart Electricity Tariffs** | **Native** (EDF Tempo, HC/HP, TOU, Octopus Agile, PVPC, aWATTar, Tibber + auto-pause, WoL, Windows 0 W `S4` Hibernate/ACPI & Linux/WSL2 `Force power off` no-WoL/RTC) | Manual flat kWh rate | Manual flat kWh rate | Basic electricity cost | None |
 | **Local Shelly Smart Plugs (Gen1–4)** | **Native LAN** (single or multi-worker shared prorata wall W/kWh, synchronized Graceful Off, Hardware Hard Reboot) | Third-party / manual | No | No | No |
 | **Solo Micro ASICs (Bitaxe / NerdQAxe / Avalon Nano 3)** | **Native LAN** (free, AxeOS tuning, Best Diff, Block alerts) | Limited / ASIC Hub | No | Limited | No |
 | **Native Linux RGB, Displays & AIOs** | **Built-in Native** (RTX 50 Blackwell `0x75`, Gigabyte IT5711, Wraith Prism, XPG 62DA, `liquidctl`) | No | No | No | No |
-| **Zero-Port Remote Access** | **Embedded Tailscale Android App + Private Telegram Bot** | Cloud web / app | Cloud web / app | Cloud web / app | Cloud web |
-| **Custom Miner Sandboxing** | **Yes** (Linux namespaces + `nftables` LAN isolation) | Runs as root | Runs as root | Standard process | Runs as root |
+| **Zero-Port Remote Access** | **Embedded Tailscale Android App + Tailscale CGNAT (`100.64.0.0/10`) Workers + Private Telegram Bot** | Cloud web / app | Cloud web / app | Cloud web / app | Cloud web |
+| **Custom Miner Sandboxing** | **Yes** (Linux namespaces + `nftables` LAN isolation & WSL2 `interop=false` / `automount=false`) | Runs as root | Runs as root | Standard process | Runs as root |
 
 ---
 

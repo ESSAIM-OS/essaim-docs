@@ -27,7 +27,16 @@ Unlike cloud-managed mining OSes, **Essaim Hub runs locally on your LAN (`:8420`
 ## Workers, GPUs & Windows WSL2
 
 ### Can I mine on a Windows gaming PC without wiping Windows?
-Yes. Essaim OS includes a dedicated **Windows WSL2 launcher** (`essaim-agent.exe` + `essaim-wsl.tar.gz`) served directly by your local Hub. It runs CUDA GPU and CPU workloads inside WSL2 while keeping Windows intact, and includes an optional **anti-freeze CPU thread guard** that reserves threads for Windows and lowers miner priority.
+Yes. Essaim OS includes a dedicated **Windows WSL2 launcher** (`essaim-agent.exe` + `essaim-wsl.tar.gz`) served directly by your local Hub. It runs CUDA GPU and CPU workloads inside an isolated WSL2 environment (`/etc/wsl.conf` keeps `interop = false` and `automount = false` so closed-source mining binaries never access Windows drives or executables) while keeping Windows intact.
+- **HiDPI & System Tray Mode (`v2.0.60+`)**: Crisp native scaling (`125%`–`200%` 4K displays) and single-instance System Tray behavior (closing the launcher window folds cleanly into the Windows notification tray while mining runs; double-clicking or re-launching focuses the existing window).
+- **Anti-Freeze & Readiness Diagnostics**: Optional **anti-freeze CPU thread guard** (reserves threads for Windows and lowers miner priority), passive launcher update indicator, read-only Windows **Fast Startup / Hibernate / Ethernet WoL** diagnostics, gentle rate-limited LAN Hub discovery, and end-to-end **Tailscale CGNAT (`100.64.0.0/10`)** support.
+
+### Can Tariff Guard hibernate or power off my Windows WSL2 PC at 0 W and wake it automatically?
+Yes, starting with **`v2.0.60`**, Windows WSL2 workers support opt-in **Windows Host Power Management**:
+- **Opt-in & Strictly Isolated**: Check *“Allow Essaim to hibernate or power off this PC”* (*« Autoriser l'Essaim à mettre en veille ou éteindre ce PC »*) in `essaim-agent.exe`. Commands cross a dedicated `0700 root:root` isolated host bridge while preserving `/etc/wsl.conf` `interop = false` and `automount = false`.
+- **0 W `S4` Hibernate (CUDA-Safe & Session-Preserving)**: Cleanly pauses GPU miners before sleeping to protect WSL2 CUDA (`/dev/dxg`), drops PC wall consumption to **0 W** while preserving all open Windows applications and your desktop session, and resumes mining automatically behind the Windows lock screen upon wake-up — **without storing any Windows password**.
+- **Dual Wake Paths — Ethernet WoL + Native Windows ACPI Hardware Wake Timer**: Wakes automatically via **Wake-on-LAN** AND/OR a native **Windows ACPI hardware wake timer** (so even Wi-Fi PCs or motherboards without Ethernet WoL wake themselves automatically when off-peak rates return).
+- **20-Second Cancellable Desktop Countdown**: Before any remote hibernate, shutdown, or reboot, a 20-second cancellable countdown appears on the Windows desktop. Clicking **Cancel** keeps your PC running while keeping the miner paused for Tariff Guard.
 
 ### Does Essaim OS support NVIDIA RTX 5090, RTX 5080, RTX 5070 Ti, and RTX 5060 (Blackwell)?
 Yes. Bare-metal Linux workers include:
@@ -59,15 +68,17 @@ Essaim Hub supports **9 currencies** and:
 - Fixed kWh rate
 - Simple Off-Peak / Peak (HC/HP)
 - Global 2-tier and 3-tier Time-of-Use (TOU) presets (France, Spain `2.0TD`, UK Economy 7 / Octopus Go, US, Canada, Australia, Switzerland)
-- **EDF Tempo** (France Blue / White / Red days) with automatic Red-Day stop/shutdown, verified Wake-on-LAN or Shelly wake-up, and optional per-rig **`Force power off (no WoL)`** (`v2.0.59+`) for Wi-Fi / non-WoL Linux rigs
+- **EDF Tempo** (France Blue / White / Red days) with automatic Red-Day stop/shutdown, Windows WSL2 **`S4` 0 W Hibernate + native ACPI hardware wake timer** (`v2.0.60+`), verified Wake-on-LAN or Shelly wake-up, and optional per-rig **`Force power off (no WoL)`** (`v2.0.59+`) for non-WoL Linux & authorized Windows WSL2 rigs
 - Live Spot APIs: **Octopus Agile** (UK), **REE PVPC** (Spain), **aWATTar** (DE/AT), and **Tibber**
 - Configurable price-cap auto-pause and automatic resume when rates drop.
 
-### Can Tariff Guard / Red Days shut down a Linux rig without Wake-on-LAN (e.g. Wi-Fi)?
-Yes, starting with **`v2.0.59`**, *Red Days & Tariff Guard* adds a per-rig **`Force power off (no WoL)`** (`poweroff_force`) option for Linux rigs on Wi-Fi, non-WoL NICs, or untested BIOS WoL:
-- Runs a **pure software shutdown** (`/v1/poweroff` with `require_wake: false`) — it **never uses or switches Shelly smart plugs** (neither on shutdown nor on resume).
-- Still schedules the motherboard **RTC wake alarm** (`/sys/class/rtc/rtc0/wakealarm`) whenever supported by hardware.
-- Still protects active overclock trials (the agent refuses shutdown with HTTP `409` while an OC `trial` is running).
+### Can Tariff Guard / Red Days sleep or shut down a rig without Wake-on-LAN (e.g. Wi-Fi)?
+Yes, on both Bare-Metal Linux and Windows WSL2 workers:
+- **Windows WSL2 PCs (`v2.0.60+`)**: With *“Allow Essaim to hibernate or power off this PC”* enabled in `essaim-agent.exe`, Tariff Guard can place the PC into **`S4` 0 W Hibernate** and program a native **Windows ACPI hardware wake timer** so the PC wakes automatically at off-peak hours even on Wi-Fi without Ethernet WoL (preserving open Windows apps and resuming behind the lock screen after a 20-second cancellable countdown). **`Force power off (no WoL)`** (`poweroff_force`) is also supported on authorized Windows WSL2 rigs and **never switches Shelly smart plugs**.
+- **Bare-Metal Linux Rigs (`v2.0.59+`)**: *Red Days & Tariff Guard* provides a per-rig **`Force power off (no WoL)`** (`poweroff_force`) option for Linux rigs on Wi-Fi, non-WoL NICs, or untested BIOS WoL:
+  - Runs a **pure software shutdown** (`/v1/poweroff` with `require_wake: false`) — it **never uses or switches Shelly smart plugs** (neither on shutdown nor on resume).
+  - Still schedules the motherboard **RTC wake alarm** (`/sys/class/rtc/rtc0/wakealarm`) whenever supported by hardware.
+  - Still protects active overclock trials (the agent refuses shutdown with HTTP `409` while an OC `trial` is running).
 - The default **`Power off machine`** action preserves mandatory verified WoL so unattended rigs are never powered off without a verified wake path.
 
 ### How do Shelly smart plugs and energy meters work in Essaim OS?
@@ -92,8 +103,8 @@ Yes:
 
 ## Remote Access & Security
 
-### Do I need to open ports on my router for mobile monitoring?
-No. The Android app embeds **Tailscale (`tsnet`)** directly inside the app (no separate VPN app or port forwarding required), and the Telegram bot uses outbound-only long polling (`getUpdates`) with one-time pairing codes.
+### Do I need to open ports on my router for mobile monitoring or remote Tailscale rigs?
+No. The Android app embeds **Tailscale (`tsnet`)** directly inside the app (no separate VPN app or port forwarding required), **`v2.0.60+`** supports end-to-end **Tailscale CGNAT (`100.64.0.0/10`)** across Windows WSL2 setup, worker firewall rules, Hub worker registration, and launcher discovery, and the Telegram bot uses outbound-only long polling (`getUpdates`) with one-time pairing codes.
 
 ### What are the default SSH credentials for Hub disk images and bare-metal rigs?
 Username `essaimos` (with `sudo`), default password `essaimos-pass` (forced change on first login). Direct `root` SSH is disabled and SSH is restricted to the local LAN.
