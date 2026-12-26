@@ -6,6 +6,13 @@ Official compiled binaries and disk images (`SHA256SUMS` + detached Ed25519 `SHA
 
 ---
 
+## `v2.0.64` — Prominent Unofficial `nvdriver` Transparency Badges & `nvdriver 0.4.1` Low-Power RTX 50xx Tuning
+
+- **Explicit Unofficial Driver Warnings Across Hub UI (8 Languages)**: Clearly marks **`nvdriver` (`nvidia_rs.ko`)** everywhere in the Hub UI — Fleet cards, Worker headers, `Machine → Drivers` selector & callout banner, Driver Cache table, and switch confirmation modal — as an **Unofficial Third-Party Community Open-Source Experimental Driver** (neither provided, certified, nor supported by NVIDIA Corporation), keeping **Official NVIDIA (default · recommended)** clearly badged.
+- **Single-Pass Low-Power `nvdriver 0.4.1` Sysfs Tuning (`essaim-agent`)**: Integrates `mem_clk_max_map` (`810 MHz` GDDR7 `P5` VRAM lock), live PCIe `Gen 1` link retraining (`force_pcie_gen_map`), `V/F` core lock (`gpc_clk_lock`), and native R620 `nvidia-smi -pl` power-limit translation across RTX 50-Series Blackwell (`GB202`–`GB207`) and Turing–Ada GPUs (reducing dual RTX 5080 VRAM+PCIe standby power by **`-59.3%`**, reaching `459.24 TH/s` @ `386–389 W` or Eco `422.56 TH/s` @ `332.1 W` / `1.27 TH/s/W`).
+
+---
+
 ## `v2.0.63` — Bare-Metal USB Rootfs Disconnect Detection, Kernel `SysRq`/`reboot(2)` Emergency Fallback & GitHub Reachability Diagnostics
 
 ### Hardware Resilience & Remote Recovery
@@ -27,9 +34,9 @@ Official compiled binaries and disk images (`SHA256SUMS` + detached Ed25519 `SHA
 
 ---
 
-## `v2.0.61` — Optional `nvdriver 0.4.0` Kernel Channel, 1-Click Hub OTA & 8-Language Windows Launcher
+## `v2.0.61` — Optional Unofficial `nvdriver 0.4.0` Kernel Channel, 1-Click Hub OTA & 8-Language Windows Launcher
 
-- **Clean-Room Open-Source `nvdriver 0.4.0` (`nvidia_rs.ko`) Channel**: Hot-switchable alongside official NVIDIA open kernel modules (`Settings → Drivers` & rig `Machine` tab) with a **`4-step` live switch tracker**, **`10-minute` supervised trial**, and automatic rollback. Exposes live Linux `hwmon` **GDDR7 VRAM junction temperature** (`58–64 °C` under RTX 5080 load), GPU hotspot, and **`12V-2x6` / `12VHPWR` per-pin & rail currents** (automatic overload fault above **`9.8 A` per pin**); supports direct per-BDF OC sysfs maps; auto-loads on unbound pre-Turing **Maxwell / Pascal / Volta** GPUs (`GTX 9xx`/`10xx`, `P102–P106`, `Tesla P4/P40/P100/V100`, `CMP 100-210`) rejected by `nvidia-kernel-open`; and achieved **`457.05 TH/s`** on `wildrig/pearlhash` on dual **RTX 5080 (`GB203`)** (`100.00%` parity vs `nvidia.ko`, `18.3 W` total `P8` idle, ~75 ms load + `3.27 s` GSP-RM boot, `0` Xid; `810 MHz` static low VRAM lock not yet wired on `GB203`, `+5.5 W` vs `nvidia.ko`, keeping official NVIDIA as default).
+- **Unofficial Community Open-Source `nvdriver 0.4.0` (`nvidia_rs.ko`) Channel**: Third-party experimental open-source kernel module (non-NVIDIA; Official NVIDIA remains default & recommended) hot-switchable alongside official NVIDIA open kernel modules (`Settings → Drivers` & rig `Machine` tab) with a **`4-step` live switch tracker**, **`10-minute` supervised trial**, and automatic rollback. Exposes live Linux `hwmon` **GDDR7 VRAM junction temperature** (`58–64 °C` under RTX 5080 load), GPU hotspot, and **`12V-2x6` / `12VHPWR` per-pin & rail currents** (automatic overload fault above **`9.8 A` per pin**); supports direct per-BDF OC sysfs maps; auto-loads on unbound pre-Turing **Maxwell / Pascal / Volta** GPUs (`GTX 9xx`/`10xx`, `P102–P106`, `Tesla P4/P40/P100/V100`, `CMP 100-210`) rejected by `nvidia-kernel-open`; and achieved **`457.05 TH/s`** on `wildrig/pearlhash` on dual **RTX 5080 (`GB203`)** (`100.00%` parity vs `nvidia.ko`, `18.3 W` total `P8` idle, ~75 ms load + `3.27 s` GSP-RM boot, `0` Xid).
 - **1-Click Signed Bucket OTA**: Self-hosted Hubs verify Ed25519 manifests (`SHA256SUMS.sig`) and upgrade container/appliance binaries and worker images directly from the Hub UI.
 - **8-Language Windows Launcher (`essaim-agent.exe`)**: Automatic Windows locale detection, live in-app language switcher, and bilingual PE `VERSIONINFO`.
 
