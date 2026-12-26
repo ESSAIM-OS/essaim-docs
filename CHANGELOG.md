@@ -6,6 +6,34 @@ Official compiled binaries and disk images (`SHA256SUMS` + detached Ed25519 `SHA
 
 ---
 
+## `v2.0.68` — 2-Card Driver Architecture UX & Verified `nvdriver 0.4.2` Live A/B Hardware Benchmark
+
+- **2-Card Driver Architecture Summary (`Machine → Drivers`)**: Eliminates visual ambiguity when the optional unofficial `nvdriver` (`nvidia_rs.ko`) kernel module is active alongside NVIDIA userspace packages. Separates **`1 · Active Kernel Driver (GPU Hardware)`** (active kernel module owning `/dev/nvidia*`) from **`2 · CUDA / NVML Runtime & GSP Firmware`** (explicitly displaying **`CUDA / GSP only (nvidia.ko unloaded)`** when `nvdriver` is active, vs **`Kernel + CUDA / GSP`** when Official NVIDIA is active), reorders the active GPU kernel driver row first, and widens version dropdowns across all 8 Hub languages.
+- **Verified Live A/B Silicon Benchmark (`nvdriver 0.4.2` vs `nvidia.ko 620.70.10`)**: Measured apples-to-apples on dual **RTX 5080 (`GB203`)** running **`WildRig NG 1.0.16`** (`pearlhash`, `2685 / 810 MHz`): **`457.80 TH/s`** rock-solid steady-state (`457.69–457.94 TH/s`, **`+1.52 TH/s`** over `nvidia.ko 620.70.10`'s `456.28 TH/s` with zero periodic CILP preemption dips) at **`370.8–373.4 W`** (`1.226–1.234 TH/W`), **`18.1–19.2 W` `P8` idle** (both companion PCI audio functions suspended in `D3hot`), and **`14.9 MB` vs `22.1 MB` kernel module RAM (`-32%`)**, `0` Xid errors.
+
+---
+
+## `v2.0.67` — Multi-Repository SemVer Miner Update Discovery (`WildRig NG 1.0.16`) & Hub LAN `SHA-256` Archive Cache
+
+- **Multi-Repository SemVer Miner Discovery**: Tracks miner lineages across successor repositories (e.g. **`andru-kun/wildrig-ng`** `1.0.16` + legacy `andru-kun/wildrig-multi` unified under `WildRig`) using semantic version ordering (`1.0.16 > 0.52.3`, `1.98a > 1.98`, `v6.27.0 == 6.27.0`), `ETag` / `If-None-Match` (`304 Not Modified`), quota-free `releases.atom` + `expanded_assets` HTML fallback when GitHub REST API rate limits are exhausted, background 2-hour auto-refresh, and `POST /api/miner-releases/refresh-all`.
+- **Hub LAN `SHA-256` Miner Archive Cache (`/miner-cache/...`) & Paused-Worker Updates**: The Hub downloads and `SHA-256`-verifies upstream miner archives once onto local storage and serves them over LAN to every worker (falling back cleanly to direct GitHub download if needed). Updating a miner on a paused or stopped worker installs and activates the new version without waking the miner.
+- **Instant Miner API Socket Release**: Eliminates idle HTTP keep-alive socket retention on local miner telemetry ports (`18421+`) so rapid version switches bind immediately with zero port contention.
+
+---
+
+## `v2.0.66` — Unofficial `nvdriver 0.4.2` (`ESSAIM-OS/nvdriver`) R620 Fan Control, `16 ms` WFI `mining_mode` & `D3hot` Audio Power-Down
+
+- **Public Mining-Optimized Fork ([`ESSAIM-OS/nvdriver`](https://github.com/ESSAIM-OS/nvdriver) `0.4.2`, Unofficial Non-NVIDIA)**: Adds native R620 GSP fan speed & curve RPCs (`NV_RM_RPC_GSP_MSG_FAN_CONTROL`), `mining_mode=1` interrupt-driven `16 ms` `WFI` polling scheduler (cutting host CPU kthread wakeups without starving GSP RPC queues), automatic `D3hot` PCI power-state transition on companion GPU HD-Audio functions (`-0.65 W` idle saving per card), and faster `P8` idle power decay (`0` Xid errors; Official NVIDIA remains default & recommended).
+
+---
+
+## `v2.0.65` — Per-Machine Host/Miner Uptime & Autonomous 24/7 Miner Watchdog
+
+- **Live Per-Machine & Miner Uptime**: Displays host uptime and active miner session uptime across Fleet cards, Worker Control headers, and `Machine` system cards in all 8 Hub languages.
+- **Autonomous 24/7 Miner Watchdog**: Continuously supervises active workloads outside 10-minute OC trials, Auto-Tune sweeps, active driver switches, and manual/tariff pauses — automatically restarting crashed miners, `0 H/s` stalls (`45 s` default after `90 s` post-start warmup), low-hashrate degradation (`< 50%` of observed peak hashrate), or optional new NVIDIA Xid faults, governed by a `300 s` cooldown and `4 restarts/hour` anti-loop circuit breaker (with optional bare-metal host reboot escalation and Hub/Telegram `watchdog_relance` events).
+
+---
+
 ## `v2.0.64` — Prominent Unofficial `nvdriver` Transparency Badges & `nvdriver 0.4.1` Low-Power RTX 50xx Tuning
 
 - **Explicit Unofficial Driver Warnings Across Hub UI (8 Languages)**: Clearly marks **`nvdriver` (`nvidia_rs.ko`)** everywhere in the Hub UI — Fleet cards, Worker headers, `Machine → Drivers` selector & callout banner, Driver Cache table, and switch confirmation modal — as an **Unofficial Third-Party Community Open-Source Experimental Driver** (neither provided, certified, nor supported by NVIDIA Corporation), keeping **Official NVIDIA (default · recommended)** clearly badged.
