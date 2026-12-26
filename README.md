@@ -7,7 +7,7 @@
   </p>
   <p>
     <a href="https://essaimos.com/en"><img src="https://img.shields.io/badge/Website-essaimos.com-f5a623?style=flat-square" alt="Website essaimos.com" /></a>
-    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v2.0.62-00b894?style=flat-square" alt="Latest Release v2.0.62" /></a>
+    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v2.0.63-00b894?style=flat-square" alt="Latest Release v2.0.63" /></a>
     <a href="https://essaimos.com/en/demo"><img src="https://img.shields.io/badge/Live_Demo-5--GPU_Hub-0ca30c?style=flat-square" alt="Interactive 5-GPU Live Demo" /></a>
     <a href="docs/COMPARE.md"><img src="https://img.shields.io/badge/Pricing-1st_Rig_Free_%C2%B7_%241%2Fmo-2a78d6?style=flat-square" alt="1st Worker Free, $1/month per extra rig" /></a>
     <a href="llms.txt"><img src="https://img.shields.io/badge/AI_%2F_LLMs-llms.txt-6f42c1?style=flat-square" alt="LLM-friendly index llms.txt" /></a>
@@ -51,7 +51,7 @@
 
 | Guide | Purpose |
 |---|---|
-| [`CHANGELOG.md`](CHANGELOG.md) | Release notes and technical highlights (`v2.0.62`, `v2.0.61`, `v2.0.60`, `v2.0.59`, `v2.0.58`, `v2.0.57`) |
+| [`CHANGELOG.md`](CHANGELOG.md) | Release notes and technical highlights (`v2.0.63`, `v2.0.62`, `v2.0.61`, `v2.0.60`, `v2.0.59`, `v2.0.58`, `v2.0.57`) |
 | [`docs/FAQ.md`](docs/FAQ.md) | Direct answers on pricing, HiveOS migration, Windows WSL2 0 W Hibernate & ACPI wake, RTX 50 Blackwell & PEARL FP8, Solo ASICs, shared Shelly plugs & tariffs |
 | [`docs/COMPARE.md`](docs/COMPARE.md) | Side-by-side comparison vs HiveOS, RaveOS, minerstat & SimpleMining + fleet cost table (1–25 rigs) |
 | [`docs/HARDWARE.md`](docs/HARDWARE.md) | Complete hardware compatibility list (GPUs, CPUs, Windows WSL2, Solo ASICs, Shelly Gen1–4, RGB, XPG 62DA, `liquidctl` AIOs, PWM) |
@@ -80,7 +80,9 @@ While **Essaim OS** itself is **closed-source commercial software**, our team pu
 
 ---
 
-## What's New in `v2.0.61` – `v2.0.62` (feat. `nvdriver 0.4.0`)
+## What's New in `v2.0.61` – `v2.0.63` (feat. `nvdriver 0.4.0` & USB Rootfs Recovery)
+
+* **Bare-Metal USB Rootfs Disconnect Detection & Kernel `SysRq`/`reboot(2)` Fallback (`v2.0.63`)** — Detects mid-run USB root filesystem disconnects or I/O errors while keeping the active profile and miner index cached in RAM, surfaces an 8-language **System USB / disk offline** banner + Telegram alert (`disque_hors_ligne`), clarifies local DNS/network vs HTTP 404 GitHub miner errors, and falls back to in-memory kernel Magic SysRq + `reboot(2)` so rigs can still be rebooted remotely from the Hub even if the boot USB stick dropped offline.
 
 * **Clean-Room Open-Source `nvdriver 0.4.0` (`nvidia_rs.ko`) Channel (`v2.0.61+`)** — Hot-switchable directly from Hub `Settings → Drivers` and per-rig `Machine` tab alongside default **Official NVIDIA** open kernel modules with a **`4-step` live switch tracker**, **`10-minute` supervised stability trial**, and automatic rollback:
   * **Exclusive Linux `hwmon` GDDR7 & `12V-2x6` Safety Telemetry**: Exposes live **GDDR7 VRAM junction temperature** (`temp3_input`: `58–64 °C` under load on RTX 5080), **GPU hotspot temperature**, and **`12V-2x6` / `12VHPWR` per-pin & rail currents (`curr1..6`)** with an automatic overload safety health fault above **`9.8 A` per pin**.
@@ -100,16 +102,16 @@ While **Essaim OS** itself is **closed-source commercial software**, our team pu
 
 ---
 
-## Official Downloads & Verification (`v2.0.62`)
+## Official Downloads & Verification (`v2.0.63`)
 
 Download verified installers and disk images from [**essaimos.com/en/releases**](https://essaimos.com/en/releases):
 
 | Artifact | Target | How to Run |
 |---|---|---|
-| `essaim-hub-2.0.62-docker-arm64.tar` | Raspberry Pi / ARM64 SBC | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.62/docker-compose.yml) |
-| `essaim-hub-2.0.62-docker-amd64.tar` | x86_64 Server / NAS / Docker | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.62/docker-compose.yml) |
-| `essaim-hub-2.0.62-amd64.img.xz` | Dedicated Mini-PC / Bare-Metal (UEFI & BIOS) | Flash with Rufus / balenaEtcher / Raspberry Pi Imager |
-| `essaim-hub-2.0.62-amd64.qcow2` | QEMU / Proxmox VE | Import VM disk (`bridge` network to reach local rigs) |
+| `essaim-hub-2.0.63-docker-arm64.tar` | Raspberry Pi / ARM64 SBC | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.63/docker-compose.yml) |
+| `essaim-hub-2.0.63-docker-amd64.tar` | x86_64 Server / NAS / Docker | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.63/docker-compose.yml) |
+| `essaim-hub-2.0.63-amd64.img.xz` | Dedicated Mini-PC / Bare-Metal (UEFI & BIOS) | Flash with Rufus / balenaEtcher / Raspberry Pi Imager |
+| `essaim-hub-2.0.63-amd64.qcow2` | QEMU / Proxmox VE | Import VM disk (`bridge` network to reach local rigs) |
 
 Every release bundle includes the Linux worker image (`essaim.img.xz`), Windows WSL2 launcher (`essaim-agent.exe` + `essaim-wsl.tar.gz`), and Android companion APK (`essaim-mobile.apk`) served locally by your Hub once started (`http://<hub-ip>:8420`).
 

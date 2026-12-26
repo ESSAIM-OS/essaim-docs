@@ -6,6 +6,15 @@ Official compiled binaries and disk images (`SHA256SUMS` + detached Ed25519 `SHA
 
 ---
 
+## `v2.0.63` — Bare-Metal USB Rootfs Disconnect Detection, Kernel `SysRq`/`reboot(2)` Emergency Fallback & GitHub Reachability Diagnostics
+
+### Hardware Resilience & Remote Recovery
+- **Bare-Metal USB Rootfs Offline Detection & RAM State Cache**: Detects mid-run USB flash drive / root filesystem disconnects (`/etc/os-release` or `/var/lib/essaim-agent` I/O errors) while retaining the last valid `state.json`, `image` version, and installed miner index in RAM. Surfaces a critical **System USB / disk offline** badge, red dashboard banner (8 languages), deduplicated `disque_hors_ligne` Hub event, and Telegram alert instead of misleading *"No active workload"* or *"Miner not installed"* prompts.
+- **RAM Kernel `SysRq` + `reboot(2)` Remote Power Fallback**: When a bare-metal Linux worker's root USB drive drops offline and `systemd-run` / `systemctl` cannot execute from disk, remote **Reboot PC** and manual **Power Off** commands automatically fall back to in-memory kernel sync + Magic SysRq (`/proc/sysrq-trigger` `s`, `u`, `b`/`o`) and direct `reboot(2)` syscall so rigs remain remotely rebootable from the Hub.
+- **Accurate GitHub Miner Reachability Diagnostics**: Blocks miner installation attempts cleanly when `rootfs_error` is active and distinguishes local DNS/TLS/network reachability failures from actual `HTTP 404` missing releases on GitHub.
+
+---
+
 ## `v2.0.62` — Driver Reboot Miner Restart Fix, Clock-Skew Normalization & Full Responsive Hub UI
 
 ### Reliability & Fleet Telemetry
