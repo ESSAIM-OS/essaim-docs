@@ -6,6 +6,13 @@ Official compiled binaries and disk images (`SHA256SUMS` + detached Ed25519 `SHA
 
 ---
 
+## `v2.0.69` — `12V-2x6` / `12VHPWR` Connector Current, Voltage & Per-Pin Safety Monitoring
+
+- **Automatic `12V-2x6` / `12VHPWR` Telemetry (`PMGR` + Linux `hwmon` 6-Pin)**: Dynamically reports live connector current (`A`), bus voltage (`V`), connector wattage (`W`), and individual 6-pin currents (`B1..B6`) whenever supported by the GPU hardware (native NVIDIA Blackwell RTX 50-series `PMGR` connector shunts with Official NVIDIA drivers or `nvdriver`, plus Ada RTX 40-series & `nvdriver` Linux `hwmon` per-pin sensors) and stays cleanly hidden on legacy 8-pin cards.
+- **PCI-SIG / ATX 3.1 Safety Thresholds & 30-Day History**: Evaluates live load & balance limits (warning `>= 42 A`, `>= 8.8 A`/pin, or `< 11.55 V`; critical `>= 48 A`, `>= 9.5 A`/pin, or `< 11.40 V`), displaying status in Fleet strips, Worker tables & alert banners, Comparator cards, 30-day GPU history charts (`rail_12v_a`, `rail_12v_v`), Machine 6-pin meters, and deduplicated Telegram **`alerte_12v2x6`** alerts.
+
+---
+
 ## `v2.0.68` — 2-Card Driver Architecture UX & Verified `nvdriver 0.4.2` Live A/B Hardware Benchmark
 
 - **2-Card Driver Architecture Summary (`Machine → Drivers`)**: Eliminates visual ambiguity when the optional unofficial `nvdriver` (`nvidia_rs.ko`) kernel module is active alongside NVIDIA userspace packages. Separates **`1 · Active Kernel Driver (GPU Hardware)`** (active kernel module owning `/dev/nvidia*`) from **`2 · CUDA / NVML Runtime & GSP Firmware`** (explicitly displaying **`CUDA / GSP only (nvidia.ko unloaded)`** when `nvdriver` is active, vs **`Kernel + CUDA / GSP`** when Official NVIDIA is active), reorders the active GPU kernel driver row first, and widens version dropdowns across all 8 Hub languages.
