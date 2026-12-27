@@ -83,6 +83,13 @@ Yes. Essaim Hub polls Solo and CGMiner ASICs directly over your local LAN:
 
 ## Smart Energy & Shelly Smart Plugs
 
+### Can Essaim OS auto-tune a Bitaxe or another ASIC?
+Yes, starting in **`v2.0.70`**, from the device's **ASIC Tuning** page. Choose a goal (**Eco**, **Balanced**, or **Maximum**) and start; allow about 40 minutes on a Bitaxe, while mining continues.
+- **AxeOS devices (Bitaxe, NerdAxe, NerdQAxe+)**: frequency and core voltage, within the chip's official range. **Extended** mode adds at most `+15%` frequency and never exceeds the official maximum voltage.
+- **Avalon and Antminer on LuxOS**: experimental, by comparing power modes or firmware profiles. Watch the first run.
+- **Power reading**: Eco and Balanced need a power measurement, from the device itself or from a linked Shelly plug. Without one, only Maximum is available.
+- **Safety**: the original setting comes back at `70 °C`, at the end, on cancel, or after a power cut. Nothing changes until you click **Apply this setting**.
+
 ### Which electricity tariffs and Spot APIs are built in?
 Essaim Hub supports **9 currencies** and:
 - Fixed kWh rate

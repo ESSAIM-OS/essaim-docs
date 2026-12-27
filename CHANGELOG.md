@@ -6,6 +6,18 @@ Official compiled binaries and disk images (`SHA256SUMS` + detached Ed25519 `SHA
 
 ---
 
+## `v2.0.70` — ASIC Auto-Tune, 28 Prefilled Pools with Backup Pool & Pool-Side Stats
+
+- **Hub-Driven ASIC Auto-Tune**: Finds the best frequency and core voltage for **AxeOS** devices (Bitaxe, NerdAxe, NerdQAxe+) for a chosen goal (**Eco**, **Balanced**, or **Maximum**) in about 40 minutes, while mining continues. Each step is measured, steps with hashing errors are rejected, and the winner is validated before being offered. Results are kept on the Hub and applied in one click.
+- **Safety Limits**: Stays within the chip's official AxeOS range. Optional **Extended** mode adds at most `+15%` frequency and never exceeds the official maximum voltage. The sweep stops climbing at `66 °C` (chip) or `85 °C` (VRM) and returns to the original setting at once at `70 °C`. The original setting is saved before the first step and always restored at the end, on cancel, or after a Hub restart or power cut.
+- **Avalon & LuxOS (Experimental)**: Compares the manufacturer power modes on Avalon and the firmware profiles on Antminer running **LuxOS**. These two paths have only been validated against simulated devices so far: watch the first run.
+- **28 Prefilled ASIC Pools (BTC, BCH, DGB, LTC, KAS)**: Solo and shared pools with their published fees, custom entry, and an optional **backup pool**. The Hub warns when a pool expects an account name instead of a wallet address.
+- **ASIC Mining Profiles**: Mining profiles can now target ASICs, so the same pool, wallet, and backup pool can be applied to several devices.
+- **Pool-Side Stats**: The device page shows the hashrate seen by the pool, last share, and best difficulty for CKPool, Braiins Solo, Public Pool, NerdMiners, FindMyBlock, Ocean, and Parasite. The mining address is only sent to the pool the device already mines on.
+- **ASIC Page**: Rename a device, change its address, and reboot it from the same header as GPU rigs. Fixes: manual fan speed is now applied, and the target temperature is limited to the `35–66 °C` range accepted by AxeOS.
+
+---
+
 ## `v2.0.69` — `12V-2x6` / `12VHPWR` Connector Current, Voltage & Per-Pin Safety Monitoring
 
 - **Automatic `12V-2x6` / `12VHPWR` Telemetry (`PMGR` + Linux `hwmon` 6-Pin)**: Dynamically reports live connector current (`A`), bus voltage (`V`), connector wattage (`W`), and individual 6-pin currents (`B1..B6`) whenever supported by the GPU hardware (native NVIDIA Blackwell RTX 50-series `PMGR` connector shunts with Official NVIDIA drivers or `nvdriver`, plus Ada RTX 40-series & `nvdriver` Linux `hwmon` per-pin sensors) and stays cleanly hidden on legacy 8-pin cards.
