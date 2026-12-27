@@ -13,7 +13,7 @@ An objective technical and cost comparison between **Essaim OS** and major cloud
 | **Works if Cloud / Internet is Down** | **Yes** (LAN Hub + 10-day offline Ed25519 token) | Partial (no dashboard / control) | Partial (no dashboard / control) | Partial (no dashboard / control) | Partial (no dashboard / control) |
 | **Hub Footprint** | ~20–30 MB RAM (Raspberry Pi, Docker, NAS, VM) | Cloud only | Cloud only | Cloud only | Cloud only |
 | **Free Tier** | **1 GPU/CPU rig free forever** + **unlimited micro Solo ASICs** | 1–4 rigs (pool restrictions apply on 2–4) | 1 rig free | 1 worker free | None (trial only) |
-| **Paid Cost per Rig / Month** | **$1 / month** (billed per active Worker-Day) | $3 / month | $2 / month | ~$2 / month | $2 / month |
+| **Paid Cost per Rig / Month** | **$1 / month** (billed per active Worker-Day) | $0.50 / GPU, up to $3 / month | $2 / month | ~$2 / month | $2 / month |
 | **Windows Mining (No Dual-Boot)** | **Yes (isolated WSL2 + HiDPI tray launcher, 0 W `S4` Hibernate & native ACPI wake timer)** | No (Linux USB only) | No (Linux USB only) | Yes (Windows client) | No (Linux USB only) |
 | **Per-GPU Xid Fault Isolation** | **Yes** (per `PCI_BUS_ID`, healthy GPUs keep mining) | Rig-wide watchdog reboot | Rig-wide watchdog reboot | Rig-wide actions | Rig-wide reboot |
 | **Supervised OC Trial, Batch OC & Auto-Tune** | **Yes** (10-min trial, per-model Batch OC & algorithm-adaptive Auto-Tune v2.1) | Manual / external scripts | Manual | Manual / ClockTune | Manual |
@@ -31,9 +31,9 @@ An objective technical and cost comparison between **Essaim OS** and major cloud
 
 ## Monthly Fleet Cost Comparison (Active GPU/CPU Rigs)
 
-*Assuming rigs mine on any pool of your choice (no forced dev-fee pool lock-in):*
+*Assuming 6+ GPUs per rig and any pool of your choice (no forced dev-fee pool lock-in). HiveOS charges $0.50 per GPU, up to $3 per rig, so it is cheaper with a single GPU per rig:*
 
-| Active GPU/CPU Rigs | **Essaim OS** | **HiveOS** ($3/rig) | **RaveOS / SMOS** ($2/rig) | **Annual Savings vs HiveOS** |
+| Active GPU/CPU Rigs | **Essaim OS** | **HiveOS** ($3/rig, 6+ GPUs) | **RaveOS / SMOS** ($2/rig) | **Annual Savings vs HiveOS** |
 |---:|---:|---:|---:|---:|
 | **1 rig** (+ Solo ASICs) | **$0 / mo** | $0 / mo | $0–$2 / mo | $0 |
 | **3 rigs** | **$2 / mo** | $9 / mo | $4–$6 / mo | **$84 / yr** |

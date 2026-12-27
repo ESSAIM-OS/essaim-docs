@@ -67,7 +67,7 @@
 
   <!-- Main copy -->
   <text x="154" y="47" fill="#a8a69d" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">OS DE MINAGE LOCAL AUTO-HÉBERGÉ</text>
-  <text x="154" y="84" fill="#f5f4f0" font-family="Segoe UI, system-ui, sans-serif" font-size="21" font-weight="800">Contrôlez vos rigs <tspan fill="#fab219">sans cloud · 3× moins cher</tspan></text>
+  <text x="154" y="84" fill="#f5f4f0" font-family="Segoe UI, system-ui, sans-serif" font-size="19.3" font-weight="800">Contrôlez vos rigs <tspan fill="#fab219">sans cloud · 3× moins cher (6+ GPU)</tspan></text>
 
   <!-- Value pills -->
   <g transform="translate(154, 106)">

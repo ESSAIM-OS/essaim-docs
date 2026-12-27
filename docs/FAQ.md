@@ -16,7 +16,8 @@ However, this repository (`ESSAIM-OS/essaim-docs`) publishes public documentatio
 ### How much does Essaim OS cost compared to HiveOS?
 - **1st GPU/CPU worker**: **Free forever** per Hub (no account or credit card required).
 - **Micro Solo ASICs** (Bitaxe, NerdQAxe, NerdMiner, Avalon Nano 3): **Free forever** and excluded from worker quota.
-- **Additional active GPU/CPU workers**: **$1/month** per active rig (vs **$3/rig/month** on HiveOS — 3× cheaper), counted in **Worker-Days** so powered-off or idle rigs do not consume credits.
+- **Additional active GPU/CPU workers**: **$1/month** per active rig, counted in **Worker-Days** so powered-off or idle rigs do not consume credits.
+- **HiveOS**: **$0.50 per GPU per month, up to $3 per rig**. Essaim OS is about 3× cheaper for farms of 3+ rigs with 6+ GPUs each; HiveOS is cheaper with a single GPU per rig.
 - See the detailed breakdown in [Comparison vs HiveOS, RaveOS, minerstat & SimpleMining](COMPARE.md) or [essaimos.com/en/tarifs](https://essaimos.com/en/tarifs).
 
 ### What happens if my Internet connection goes down?
