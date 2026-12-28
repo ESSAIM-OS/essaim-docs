@@ -1,93 +1,26 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 176" role="img" aria-label="Essaim OS — OS DE MINAGE LOCAL AUTO-HÉBERGÉ">
-  <defs>
-    <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#171715"/>
-      <stop offset="55%" stop-color="#111110"/>
-      <stop offset="100%" stop-color="#171510"/>
-    </linearGradient>
-    <linearGradient id="ctaGrad" x1="0%" y1="0%" x2="0%" y2="100%">
-      <stop offset="0%" stop-color="#ffcb48"/>
-      <stop offset="100%" stop-color="#f3a208"/>
-    </linearGradient>
-    <radialGradient id="glowGold" cx="84%" cy="35%" r="48%">
-      <stop offset="0%" stop-color="#fab219" stop-opacity="0.22"/>
-      <stop offset="100%" stop-color="#fab219" stop-opacity="0"/>
-    </radialGradient>
-    <radialGradient id="glowBlue" cx="14%" cy="90%" r="45%">
-      <stop offset="0%" stop-color="#3987e5" stop-opacity="0.18"/>
-      <stop offset="100%" stop-color="#3987e5" stop-opacity="0"/>
-    </radialGradient>
-  </defs>
-
-  <rect x="1" y="1" width="958" height="174" rx="18" fill="url(#bg)" stroke="#ffffff" stroke-opacity="0.14" stroke-width="1.5"/>
-  <rect x="1" y="1" width="958" height="174" rx="18" fill="url(#glowGold)"/>
-  <rect x="1" y="1" width="958" height="174" rx="18" fill="url(#glowBlue)"/>
-
-  <!-- Animated background honeycomb accent -->
-  <g fill="none" stroke-width="1.4" opacity="0.8">
-    <polygon points="710,32 736,17 762,32 762,62 736,77 710,62" stroke="#ffffff" stroke-opacity="0.08"/>
-    <polygon points="772,32 798,17 824,32 824,62 798,77 772,62" fill="#fab219" fill-opacity="0.05" stroke="#fab219" stroke-opacity="0.32">
-      <animate attributeName="stroke-opacity" values="0.18;0.55;0.18" dur="3.6s" repeatCount="indefinite"/>
-    </polygon>
-    <polygon points="834,32 860,17 886,32 886,62 860,77 834,62" stroke="#ffffff" stroke-opacity="0.08"/>
-    <polygon points="741,85 767,70 793,85 793,115 767,130 741,115" fill="#fab219" fill-opacity="0.06" stroke="#fab219" stroke-opacity="0.35">
-      <animate attributeName="stroke-opacity" values="0.45;0.15;0.45" dur="4.2s" repeatCount="indefinite"/>
-    </polygon>
-    <polygon points="803,85 829,70 855,85 855,115 829,130 803,115" stroke="#ffffff" stroke-opacity="0.08"/>
-    <polygon points="865,85 891,70 917,85 917,115 891,130 865,115" fill="#3987e5" fill-opacity="0.07" stroke="#3987e5" stroke-opacity="0.3">
-      <animate attributeName="stroke-opacity" values="0.2;0.55;0.2" dur="3.1s" repeatCount="indefinite"/>
-    </polygon>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 176" role="img" aria-label="Essaim OS — OS de minage local auto-hébergé (1er rig gratuit à vie)" lang="fr">
+  <style>
+    text { font-family: Segoe UI, Microsoft YaHei, Microsoft JhengHei, Yu Gothic UI, Malgun Gothic, Nirmala UI, Leelawadee UI, Tahoma, system-ui, sans-serif; fill: #0b0b0b; }
+    .ink { fill: #0b0b0b; } .cut { fill: #3987e5; } .stripe { stroke: #3987e5; }
+    .line { stroke: #0b0b0b; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wing { fill: #3987e5; stroke: #0b0b0b; stroke-width: 1.5; } .wing .ink { stroke: none; }
+    .bee { animation: hover 3s ease-in-out infinite; }
+    .pickaxe { transform-origin: 18px 18px; animation: dig 1.5s ease-in-out infinite; }
+    .beam { animation: lamp 3s ease-in-out infinite; }
+    @keyframes hover { 50% { transform: translateY(-1.2px); } }
+    @keyframes dig { 0%, 60%, 100% { transform: none; } 35% { transform: rotate(-16deg); } }
+    @keyframes lamp { 50% { opacity: 0.35; } }
+    @media (prefers-reduced-motion: reduce) { .bee, .pickaxe, .beam { animation: none; } }
+  </style>
+  <rect width="960" height="176" fill="#3987e5"/>
+  <g>
+    <path d="M 796 0 H 960 V 176 H 752 Z" class="ink"/>
+    <g transform="translate(654 30) scale(2.9)"><g class="bee"><g class="wing wing-back"><path d="M 16 15 C 10 5, 3 4, 4 10 C 5 14, 11 16, 16 16 Z"/></g><g class="wing wing-front"><path d="M 15 15 C 7 2, 1 3, 2 11 C 3 16, 9 18, 15 16 Z"/><path d="M 5 8 L 9 10 L 12 13 M 7 6 L 11 9" class="line" stroke-width="1.1"/><circle cx="5" cy="8" r="1.1" class="ink"/><circle cx="7" cy="6" r="1" class="ink"/></g><g><path d="M 6 29.5 L 2.8 32.5 L 8 28 Z" class="ink"/><ellipse cx="11" cy="24" rx="6.4" ry="4.6" transform="rotate(-36 11 24)" class="ink"/><path d="M 7.2 22.8 L 12.6 26.8 M 9.2 20.6 L 14.5 24.6 M 11.4 18.6 L 16 22.2" class="stripe" stroke-width="1.6" stroke-linecap="round"/><circle cx="16.5" cy="18.5" r="4.1" class="ink"/><path d="M 13.5 21.5 L 11.5 26.5 L 13 29.5 M 16 22 L 15.5 27.5 L 17 30.5" class="line" stroke-width="1.6"/><circle cx="21.8" cy="14.2" r="3.7" class="ink"/><ellipse cx="22.8" cy="14.4" rx="1.2" ry="0.8" transform="rotate(-20 22.8 14.4)" class="cut"/><path d="M 17.5 12.6 C 17.5 8.2, 24.8 8.2, 25.2 12.6 L 27 13.3 L 17 12.9 Z" class="ink"/><path d="M 19.2 11 C 20.2 9.5, 22.6 9.5, 23.4 11" class="stripe" fill="none" stroke-width="1.1" stroke-linecap="round"/><rect x="24.2" y="9.4" width="2.5" height="2.3" rx="0.6" class="ink"/></g><g class="beam"><path d="M 28 9.2 L 31.2 7.6 M 28.4 10.8 L 32 10.8 M 28 12.4 L 31.2 13.8" class="line" stroke-width="1.5"/></g><g class="pickaxe"><path d="M 18 18.5 L 22.5 20.2 M 19 16.8 L 24.5 18.6" class="line" stroke-width="1.6"/><path d="M 17.5 25.5 L 28.5 15" class="line" stroke-width="2"/><path d="M 24.5 11.2 Q 29 14.2 31.5 19.5 Q 27.8 16 25.8 14.4 Q 24 12.8 24.5 11.2 Z" class="ink"/></g>
+</g></g>
   </g>
-
-  <!-- Crisp vector Essaim OS hexagon logo -->
-  <g transform="translate(30, 38)">
-    <rect x="0" y="0" width="100" height="100" rx="22" fill="#0b0b0b" stroke="#ffffff" stroke-opacity="0.16" stroke-width="1.5"/>
-    <polygon points="50,15 80,32.5 80,67.5 50,85 20,67.5 20,32.5" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
-    <polyline points="50,30 33,40 33,60 50,70" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <line x1="67" y1="39" x2="67" y2="61" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>
-    <g stroke="#ffffff" stroke-width="1.2" opacity="0.45">
-      <line x1="50" y1="15" x2="50" y2="30"/><line x1="80" y1="32.5" x2="67" y2="39"/>
-      <line x1="80" y1="67.5" x2="67" y2="61"/><line x1="50" y1="85" x2="50" y2="70"/>
-      <line x1="20" y1="67.5" x2="33" y2="60"/><line x1="20" y1="32.5" x2="33" y2="40"/>
-    </g>
-    <g fill="#ffffff" stroke="#ffffff" stroke-width="2.6" stroke-linecap="round">
-      <ellipse cx="44" cy="54" rx="5.5" ry="3.2" transform="rotate(-34 44 54)" fill="none"/>
-      <ellipse cx="56" cy="46" rx="5.5" ry="3.2" transform="rotate(-34 56 46)" fill="none"/>
-      <line x1="46" y1="52.5" x2="54" y2="47.5"/>
-    </g>
-    <circle cx="50" cy="15" r="4.2" fill="#ffffff"/>
-    <circle cx="80" cy="32.5" r="4.2" fill="#fab219">
-      <animate attributeName="r" values="3.8;5.4;3.8" dur="2.6s" repeatCount="indefinite"/>
-    </circle>
-    <circle cx="80" cy="67.5" r="4.2" fill="#ffffff"/>
-    <circle cx="50" cy="85" r="4.2" fill="#ffffff"/>
-    <circle cx="20" cy="67.5" r="4.2" fill="#ffffff"/>
-    <circle cx="20" cy="32.5" r="4.2" fill="#ffffff"/>
-  </g>
-
-  <!-- Main copy -->
-  <text x="154" y="47" fill="#a8a69d" font-family="Segoe UI, system-ui, sans-serif" font-size="12" font-weight="700" letter-spacing="1.4">OS DE MINAGE LOCAL AUTO-HÉBERGÉ</text>
-  <text x="154" y="84" fill="#f5f4f0" font-family="Segoe UI, system-ui, sans-serif" font-size="19.3" font-weight="800">Contrôlez vos rigs <tspan fill="#fab219">sans cloud · 3× moins cher (6+ GPU)</tspan></text>
-
-  <!-- Value pills -->
-  <g transform="translate(154, 106)">
-    <rect x="0" y="0" width="160" height="30" rx="15" fill="#0ca30c" fill-opacity="0.16" stroke="#4ade80" stroke-opacity="0.5"/>
-    <text x="80" y="20" text-anchor="middle" fill="#6ee787" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">1er rig GRATUIT à vie</text>
-
-    <rect x="172" y="0" width="136" height="30" rx="15" fill="#3987e5" fill-opacity="0.16" stroke="#60a5fa" stroke-opacity="0.5"/>
-    <text x="240" y="20" text-anchor="middle" fill="#7cc0ff" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">1 $/mois par rig</text>
-
-    <rect x="320" y="0" width="232" height="30" rx="15" fill="#fab219" fill-opacity="0.14" stroke="#fab219" stroke-opacity="0.5"/>
-    <text x="436" y="20" text-anchor="middle" fill="#ffd166" font-family="Segoe UI, system-ui, sans-serif" font-size="13" font-weight="700">Auto-Tune · Tempo &amp; Spot · WSL2</text>
-  </g>
-
-  <!-- CTA block -->
-  <g transform="translate(744, 52)">
-    <rect x="0" y="0" width="182" height="50" rx="12" fill="url(#ctaGrad)"/>
-    <rect x="0" y="0" width="182" height="50" rx="12" fill="none" stroke="#ffe59a" stroke-width="1.5" stroke-opacity="0.4">
-      <animate attributeName="stroke-opacity" values="0.25;0.9;0.25" dur="2.8s" repeatCount="indefinite"/>
-    </rect>
-    <text x="91" y="31" text-anchor="middle" fill="#111110" font-family="Segoe UI, system-ui, sans-serif" font-size="18" font-weight="800">Installer →</text>
-    <text x="91" y="74" text-anchor="middle" fill="#b7b5ac" font-family="Consolas, ui-monospace, monospace" font-size="13" font-weight="700">essaimos.com</text>
-  </g>
+  <image x="30" y="38" width="100" height="100" href="data:image/png;base64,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"/>
+  <text x="150" y="75" text-anchor="start" font-size="25.5" font-weight="700">Gérez vos rigs de minage sans cloud.</text>
+  <text x="150" y="106" text-anchor="start" font-size="17" font-weight="400">GPU, CPU et ASIC, sur un hub installé chez vous.</text>
+  <text x="150" y="133" text-anchor="start" font-size="16" font-weight="600">1er rig gratuit, puis 1 $/mois par rig ajouté.</text>
+  <text x="868" y="95" text-anchor="middle" font-size="20" font-weight="700" style="fill:#fff">essaimos.com</text>
 </svg>
