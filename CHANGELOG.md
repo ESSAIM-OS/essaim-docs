@@ -6,6 +6,18 @@ Official compiled binaries and disk images (`SHA256SUMS` + detached Ed25519 `SHA
 
 ---
 
+## `v2.0.72` — ASIC Firmware Updates from the Hub, AxeOS 2.15 Pools & ROCm 10
+
+- **ASIC Firmware Updates from the Hub (Bitaxe, NerdAxe, NerdQAxe+)**: The **ASIC Tuning** page shows the installed version, the exact file the device expects, and a link to the official releases. Choose the file and the Hub checks its integrity and target model, sends it, then waits for the device to come back. Other changes to that device are blocked during the update.
+- **AxeOS 2.15+ Pools**: Recent AxeOS versions store pools in a new list and silently ignore the older settings, so a pool change could appear to succeed without being applied. The Hub now uses the new format, keeps the other pools saved on the device, and reads the setting back to confirm it was applied.
+- **Stratum V2 Cleanup**: Switching a device from a Stratum V2 pool to a standard pool now also clears the old protocol, key, and TLS settings.
+- **NerdAxe Fan**: Automatic fan mode now uses the device's temperature control instead of a mode that NerdOS 2 runs at 100%.
+- **Kryptex Logins**: Kryptex expects `wallet/worker` with a slash. The Hub (ASIC) and the agent (GPU and CPU miners) now send this format automatically; other pools are unchanged.
+- **AMD ROCm 10**: The driver page now lists **ROCm 10.2.0**, which AMD publishes on a new repository. Installation, version switching, and removal are tested automatically, but it has not been tested on a physical Radeon card yet: ROCm 7.2.4 remains available.
+- **Optional unofficial `nvdriver 0.5.1`**: Added to the driver catalog on December 31, 2026, also for Hubs on earlier versions. In a 10-minute mining test on RTX 5080, 5060, and 5050 cards (WildRig, `pearlhash`), hashrate and power were level with `0.4.2`, with no rejected shares. Official NVIDIA drivers remain the recommended default.
+
+---
+
 ## `v2.0.70` — ASIC Auto-Tune, 28 Prefilled Pools with Backup Pool & Pool-Side Stats
 
 - **Hub-Driven ASIC Auto-Tune**: Finds the best frequency and core voltage for **AxeOS** devices (Bitaxe, NerdAxe, NerdQAxe+) for a chosen goal (**Eco**, **Balanced**, or **Maximum**) in about 40 minutes, while mining continues. Each step is measured, steps with hashing errors are rejected, and the winner is validated before being offered. Results are kept on the Hub and applied in one click.

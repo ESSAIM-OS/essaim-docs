@@ -7,7 +7,7 @@
   </p>
   <p>
     <a href="https://essaimos.com/en"><img src="https://img.shields.io/badge/Website-essaimos.com-f5a623?style=flat-square" alt="Website essaimos.com" /></a>
-    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v2.0.70-00b894?style=flat-square" alt="Latest Release v2.0.70" /></a>
+    <a href="CHANGELOG.md"><img src="https://img.shields.io/badge/Release-v2.0.72-00b894?style=flat-square" alt="Latest Release v2.0.72" /></a>
     <a href="https://essaimos.com/en/demo"><img src="https://img.shields.io/badge/Live_Demo-5--GPU_Hub-0ca30c?style=flat-square" alt="Interactive 5-GPU Live Demo" /></a>
     <a href="docs/COMPARE.md"><img src="https://img.shields.io/badge/Pricing-1st_Rig_Free_%C2%B7_%241%2Fmo-2a78d6?style=flat-square" alt="1st Worker Free, $1/month per extra rig" /></a>
     <a href="llms.txt"><img src="https://img.shields.io/badge/AI_%2F_LLMs-llms.txt-6f42c1?style=flat-square" alt="LLM-friendly index llms.txt" /></a>
@@ -51,7 +51,7 @@
 
 | Guide | Purpose |
 |---|---|
-| [`CHANGELOG.md`](CHANGELOG.md) | Release notes and technical highlights (`v2.0.70` – `v2.0.57`) |
+| [`CHANGELOG.md`](CHANGELOG.md) | Release notes and technical highlights (`v2.0.72` – `v2.0.57`) |
 | [`docs/FAQ.md`](docs/FAQ.md) | Direct answers on pricing, HiveOS migration, Windows WSL2 0 W Hibernate & ACPI wake, RTX 50 Blackwell & PEARL FP8, Solo ASICs, shared Shelly plugs & tariffs |
 | [`docs/COMPARE.md`](docs/COMPARE.md) | Side-by-side comparison vs HiveOS, RaveOS, minerstat & SimpleMining + fleet cost table (1–25 rigs) |
 | [`docs/HARDWARE.md`](docs/HARDWARE.md) | Complete hardware compatibility list (GPUs, CPUs, Windows WSL2, Solo ASICs, Shelly Gen1–4, RGB, XPG 62DA, `liquidctl` AIOs, PWM) |
@@ -81,8 +81,9 @@ While **Essaim OS** itself is **closed-source commercial software**, our team pu
 
 ---
 
-## What's New in `v2.0.61` – `v2.0.70` (feat. ASIC Auto-Tune, `12V-2x6` Monitoring, Unofficial `nvdriver 0.4.2`, 2-Card Driver UX, `WildRig 1.0.16` LAN Cache & 24/7 Watchdog)
+## What's New in `v2.0.61` – `v2.0.72` (feat. ASIC Firmware Updates, ROCm 10, ASIC Auto-Tune, `12V-2x6` Monitoring, Unofficial `nvdriver 0.4.2`, 2-Card Driver UX, `WildRig 1.0.16` LAN Cache & 24/7 Watchdog)
 
+* **ASIC Firmware Updates, AxeOS 2.15 Pools & ROCm 10 (`v2.0.72`)** — The Hub updates the firmware of Bitaxe, NerdAxe, and NerdQAxe+ devices from a file you choose: it checks the file's integrity and target model, sends it, and waits for the device to come back. Pool changes now work on AxeOS 2.15+, Kryptex logins are sent as `wallet/worker` for GPUs, CPUs, and ASICs, and the driver catalog lists AMD ROCm 10.2.0 (not tested on a physical Radeon card yet; ROCm 7.2.4 remains available) and the optional unofficial `nvdriver 0.5.1`.
 * **ASIC Auto-Tune, 28 Prefilled Pools & Pool-Side Stats (`v2.0.70`)** — The Hub finds the best frequency and voltage for AxeOS devices (Bitaxe, NerdAxe, NerdQAxe+) for an Eco, Balanced, or Maximum goal, within the chip's official range (Extended mode: at most `+15%` frequency, never above the official maximum voltage), and always restores the original setting. Avalon and Antminer on LuxOS are supported experimentally. Also adds 28 prefilled ASIC pools (BTC, BCH, DGB, LTC, KAS) with an optional backup pool, ASIC mining profiles, and the hashrate, last share, and best difficulty as seen by the pool.
 * **`12V-2x6` / `12VHPWR` Connector Current, Voltage & Per-Pin Safety Monitoring (`v2.0.69`)** — Automatically monitors live connector current (`A`), bus voltage (`V`), connector wattage (`W`), and individual 6-pin currents (`B1..B6`) whenever exposed by the GPU (native NVIDIA Blackwell **RTX 50-series `PMGR`** connector shunts under Official NVIDIA or `nvdriver`, plus Ada RTX 40-series & `nvdriver` Linux `hwmon` 6-pin sensors — cleanly hidden on standard 8-pin cards). Applies continuous **PCI-SIG / ATX 3.1** thresholds (warning `>= 42 A`, `>= 8.8 A`/pin, or `< 11.55 V`; critical `>= 48 A`, `>= 9.5 A`/pin, or `< 11.40 V`) across Fleet strips, Worker pills & alert banners, 30-day GPU charts (`rail_12v_a` / `rail_12v_v`), Machine 6-pin bar meters, and deduplicated Telegram **`alerte_12v2x6`** safety notifications.
 
@@ -114,16 +115,16 @@ While **Essaim OS** itself is **closed-source commercial software**, our team pu
 
 ---
 
-## Official Downloads & Verification (`v2.0.70`)
+## Official Downloads & Verification (`v2.0.72`)
 
 Download verified installers and disk images from [**essaimos.com/en/releases**](https://essaimos.com/en/releases):
 
 | Artifact | Target | How to Run |
 |---|---|---|
-| `essaim-hub-2.0.70-docker-arm64.tar` | Raspberry Pi / ARM64 SBC | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.70/docker-compose.yml) |
-| `essaim-hub-2.0.70-docker-amd64.tar` | x86_64 Server / NAS / Docker | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.70/docker-compose.yml) |
-| `essaim-hub-2.0.70-amd64.img.xz` | Dedicated Mini-PC / Bare-Metal (UEFI & BIOS) | Flash with Rufus / balenaEtcher / Raspberry Pi Imager |
-| `essaim-hub-2.0.70-amd64.qcow2` | QEMU / Proxmox VE | Import VM disk (`bridge` network to reach local rigs) |
+| `essaim-hub-2.0.72-docker-arm64.tar` | Raspberry Pi / ARM64 SBC | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.72/docker-compose.yml) |
+| `essaim-hub-2.0.72-docker-amd64.tar` | x86_64 Server / NAS / Docker | `docker load -i ...` + [`docker-compose.yml`](releases/2.0.72/docker-compose.yml) |
+| `essaim-hub-2.0.72-amd64.img.xz` | Dedicated Mini-PC / Bare-Metal (UEFI & BIOS) | Flash with Rufus / balenaEtcher / Raspberry Pi Imager |
+| `essaim-hub-2.0.72-amd64.qcow2` | QEMU / Proxmox VE | Import VM disk (`bridge` network to reach local rigs) |
 
 Every release bundle includes the Linux worker image (`essaim.img.xz`), Windows WSL2 launcher (`essaim-agent.exe` + `essaim-wsl.tar.gz`), and Android companion APK (`essaim-mobile.apk`) served locally by your Hub once started (`http://<hub-ip>:8420`).
 
@@ -165,9 +166,9 @@ Bare-metal workers include built-in native hardware control for RGB lighting, co
 
 ### Checksums & Manifests
 
-* [`releases/2.0.70/SHA256SUMS`](releases/2.0.70/SHA256SUMS) — Checksums for release `2.0.70`
-* [`releases/2.0.70/SHA256SUMS.sig`](releases/2.0.70/SHA256SUMS.sig) — Detached Ed25519 signature for `2.0.70`
-* [`releases/2.0.70/VERSIONS.txt`](releases/2.0.70/VERSIONS.txt) — Component versions bundled in `2.0.70`
+* [`releases/2.0.72/SHA256SUMS`](releases/2.0.72/SHA256SUMS) — Checksums for release `2.0.72`
+* [`releases/2.0.72/SHA256SUMS.sig`](releases/2.0.72/SHA256SUMS.sig) — Detached Ed25519 signature for `2.0.72`
+* [`releases/2.0.72/VERSIONS.txt`](releases/2.0.72/VERSIONS.txt) — Component versions bundled in `2.0.72`
 * Full release history and verification instructions are published in [`CHANGELOG.md`](CHANGELOG.md) and on [**essaimos.com/en/releases**](https://essaimos.com/en/releases).
 
 ```bash

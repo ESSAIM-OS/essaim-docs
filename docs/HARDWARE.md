@@ -36,7 +36,7 @@ Complete hardware compatibility reference for **Essaim OS** (Hub, GPU/CPU worker
 
 | Family | Supported Models | Protocol | Capabilities | Quota |
 |---|---|---|---|---|
-| **AxeOS Solo Miners** | Bitaxe Supra, Ultra, Gamma, Hex, NerdAxe, NerdQAxe | Local HTTP REST (`/api/system/info`, `PATCH /api/system`) | Live hashrate, J/TH, chip/VRM temps, pool/wallet editing, ASIC Auto-Tune (`v2.0.70+`), safe freq/voltage tuning (`100–1200 MHz`, `900–1450 mV`), Best Diff & Solo Block alerts | **Free** |
+| **AxeOS Solo Miners** | Bitaxe Supra, Ultra, Gamma, Hex, NerdAxe, NerdQAxe | Local HTTP REST (`/api/system/info`, `PATCH /api/system`) | Live hashrate, J/TH, chip/VRM temps, pool/wallet editing, ASIC Auto-Tune (`v2.0.70+`), firmware updates (`v2.0.72+`), safe freq/voltage tuning (`100–1200 MHz`, `900–1450 mV`), Best Diff & Solo Block alerts | **Free** |
 | **NerdMiner** | NerdMiner v2 | Local HTTP | Hashrate, shares, Best Diff, uptime | **Free** |
 | **Canaan Avalon Nano** | Avalon Nano 3 | CGMiner TCP `:4028` | Hashrate, power, temperatures, fan RPM | **Free** |
 | **Industrial CGMiner ASICs** | Antminer / Avalon CGMiner-compatible | CGMiner TCP `:4028` | Multi-hashboard monitoring, power, temps, fans, Auto-Tune on LuxOS profiles (experimental) | Standard |

@@ -91,6 +91,9 @@ Yes, starting in **`v2.0.70`**, from the device's **ASIC Tuning** page. Choose a
 - **Power reading**: Eco and Balanced need a power measurement, from the device itself or from a linked Shelly plug. Without one, only Maximum is available.
 - **Safety**: the original setting comes back at `70 °C`, at the end, on cancel, or after a power cut. Nothing changes until you click **Apply this setting**.
 
+### Can I update the firmware of a Bitaxe or NerdQAxe+ from the Hub?
+Yes, starting in **`v2.0.72`**, from the device's **ASIC Tuning** page. The Hub shows the installed version and the file to download from the manufacturer's official releases, then checks the file, sends it, and waits for the device to restart. Mining stops for about a minute: do not cut the power during that time. The Hub never installs a firmware on its own.
+
 ### Which electricity tariffs and Spot APIs are built in?
 Essaim Hub supports **9 currencies** and:
 - Fixed kWh rate
